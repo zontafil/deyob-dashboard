@@ -223,6 +223,7 @@ module.exports = function (grunt) {
         flow: {
           html: {
             steps: {
+              // js: ['concat'],
               js: ['concat', 'uglifyjs'],
               css: ['cssmin']
             },
@@ -269,11 +270,18 @@ module.exports = function (grunt) {
 
     imagemin: {
       dist: {
-        files: [{
+        files: 
+        [{
           expand: true,
           cwd: '<%= yeoman.app %>/content/images',
           src: '{,*/}*.{png,jpg,jpeg,gif}',
           dest: '<%= yeoman.dist %>/content/images'
+        },
+        {
+          expand: true,
+          cwd: '<%= yeoman.app %>/content/images_api',
+          src: '{,*/}*.{png,jpg,jpeg,gif}',
+          dest: '<%= yeoman.dist %>/content/images_api'
         }]
       }
     },
@@ -306,6 +314,37 @@ module.exports = function (grunt) {
         }]
       }
     },
+
+    'sails-linker':{
+        mock:{
+          options: {
+            startTag: '<!--SCRIPTS-->',
+            endTag: '<!--SCRIPTS END-->',
+            fileTmpl: '<script src="%s"></script>',
+            appRoot: 'app/'
+          },
+          files: {
+            'app/index.html': [
+              'app/mock/mockbackend.js',
+            ],
+          }
+        },
+        noMock:{
+          options: {
+            startTag: '<!--SCRIPTS-->',
+            endTag: '<!--SCRIPTS END-->',
+            fileTmpl: '<script src="%s"></script>',
+            appRoot: 'app/'
+          },
+          files: {
+            'app/index.html': [
+              'app/mock/mockbackend.empty.js'
+            ],
+          }
+        },
+    },
+
+
 
     // ng-annotate tries to make the code safe for minification automatically
     // by using the Angular long form for dependency injection.
@@ -340,8 +379,10 @@ module.exports = function (grunt) {
             '.htaccess',
             '*.html',
             'views/{,*/}*.html',
+            'languages/*.json',
             '**/*.html',
             'content/images/{,*/}*.{webp}',
+            'content/images_api/{,*/}*.{webp}',
             'fonts/*'
           ]
         }, {
@@ -393,6 +434,12 @@ module.exports = function (grunt) {
     if (target === 'dist') {
       return grunt.task.run(['build', 'connect:dist:keepalive']);
     }
+    
+    if (target === 'mock') {
+      grunt.task.run(['sails-linker:mock']);
+    }
+    else grunt.task.run(['sails-linker:noMock']); 
+
 
     grunt.task.run([
       'clean:server',
@@ -400,7 +447,7 @@ module.exports = function (grunt) {
       'concurrent:server',
       'autoprefixer',
       'connect:livereload',
-      'watch'
+      'watch' 
     ]);
   });
 
@@ -417,22 +464,29 @@ module.exports = function (grunt) {
     'karma'
   ]);
 
-  grunt.registerTask('build', [
-    'clean:dist',
-    'wiredep',
-    'useminPrepare',
-    'concurrent:dist',
-    'autoprefixer',
-    'concat',
-    'ngAnnotate',
-    'copy:dist',
-    'cdnify',
-    'cssmin',
-    'uglify',
-    'filerev',
-    'usemin',
-    'htmlmin'
-  ]);
+  grunt.registerTask('build', function(target){
+    if (target === 'mock') {
+      grunt.task.run(['sails-linker:mock']);
+    }
+    else grunt.task.run(['sails-linker:noMock']); 
+
+    grunt.task.run([
+      'clean:dist',
+      'wiredep',
+      'useminPrepare',
+      'concurrent:dist',
+      'autoprefixer',
+      'concat',
+      'ngAnnotate',
+      'copy:dist',
+      'cdnify',
+      'cssmin',
+      'uglify',
+      'filerev',
+      'usemin',
+      'htmlmin'
+    ]);
+  });
 
   grunt.registerTask('default', [
     'newer:jshint',

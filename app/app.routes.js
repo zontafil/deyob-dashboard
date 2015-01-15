@@ -1,15 +1,11 @@
-// (function(){
+(function(){
   angular
-    .module('caseificioSanRoccoApp')
+    .module('app')
     .config(function ($routeProvider) {
       $routeProvider
         .when('/', {
-          templateUrl: 'pages/main.html',
-          controller: 'Main',
-          controllerAs: 'main'
+          templateUrl: 'pages/home.html',
+          controller: 'Home',
         })
-        .otherwise({
-          redirectTo: '/'
-        });
     });  
-// })()
+})();

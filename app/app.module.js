@@ -2,20 +2,26 @@
 
 /**
  * @ngdoc overview
- * @name caseificioSanRoccoApp
+ * @name uauaoApp
  * @description
- * # caseificioSanRoccoApp
+ * # uauaoApp
  *
  * Main module of the application.
  */
 (function(){
   angular
-    .module('caseificioSanRoccoApp', [
+    .module('app', [
       'ngAnimate',
       'ngCookies',
       'ngResource',
       'ngRoute',
       'ngSanitize',
-      'ngTouch'
+      'ngTouch',
+      'ui.bootstrap',
+      'pascalprecht.translate',
+      'ngMockE2E',
+      'angular-data.DS',
+      'angular-data.DSCacheFactory',
+      'angularMoment'
     ])
-})()
+})();

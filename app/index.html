@@ -5,6 +5,10 @@
     <title></title>
     <meta name="description" content="">
     <meta name="viewport" content="width=device-width">
+    <meta name="fragment" content="!" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, 
+    initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0">    
+
     <!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
     <!-- build:css(.) styles/vendor.css -->
     <!-- bower:css -->
@@ -13,30 +17,20 @@
     <!-- endbuild -->
     <!-- build:css(.tmp) styles/main.css -->
     <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/home.css" />
     <!-- endbuild -->
   </head>
-  <body ng-app="caseificioSanRoccoApp">
+  <body ng-app="app">
     <!--[if lt IE 7]>
       <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
     <![endif]-->
 
     <!-- Add your site or application content here -->
-    <div class="container">
-      <div class="header">
-        <ul class="nav nav-pills pull-right">
-          <li class="active"><a ng-href="#">Home</a></li>
-          <li><a ng-href="#/about">About</a></li>
-          <li><a ng-href="#">Contact</a></li>
-        </ul>
-        <h3 class="text-muted">caseificioSanRocco</h3>
-      </div>
+    <div class="header" ng-include="'layout/header.html'" ng-controller="Header"></div>
 
-      <div ng-view=""></div>
+    <div class="container" id="view" ng-view></div>
 
-      <div class="footer">
-        <p><span class="glyphicon glyphicon-heart"></span> from the Yeoman team</p>
-      </div>
-    </div>
+    <div class="footer" ng-include="'layout/footer.html'"></div>
 
 
     <!-- Google Analytics: change UA-XXXXX-X to be your site's ID -->
@@ -68,12 +62,42 @@
     <script src="bower_components/angular-animate/angular-animate.js"></script>
     <script src="bower_components/angular-touch/angular-touch.js"></script>
     <script src="bower_components/angular-route/angular-route.js"></script>
+    <script src="bower_components/angular-bootstrap/ui-bootstrap-tpls.js"></script>
+    <script src="bower_components/angular-translate/angular-translate.js"></script>
+    <script src="bower_components/angular-mocks/angular-mocks.js"></script>
+    <script src="bower_components/angular-data/dist/angular-data.min.js"></script>
+    <script src="bower_components/angular-cache/dist/angular-cache.min.js"></script>
+    <script src="bower_components/angular-translate-loader-static-files/angular-translate-loader-static-files.js"></script>
+    <script src="bower_components/moment/moment.js"></script>
+    <script src="bower_components/angular-moment/angular-moment.js"></script>
     <!-- endbower -->
     <!-- endbuild -->
 
-        <!-- build:js({.tmp,app}) scripts/scripts.js -->
-        <script src="app.module.js"></script>
-        <script src="app.routes.js"></script>
-        <!-- endbuild -->
+    <!-- build:js({.tmp,app}) scripts/scripts.js -->
+    <script src="app.module.js"></script>
+    <script src="app.routes.js"></script>
+    <script src="app.config.js"></script>
+    <script src="layout/header.controller.js"></script>
+    <script src="layout/footer.controller.js"></script>
+    <script src="pages/home.controller.js"></script>
+    <script src="languages/italian.config.js"></script>
+    <script src="languages/langdetect.run.js"></script>
+    <script src="log/log.http-interceptor.js"></script>
+    <script src="models/angulardata.config.js"></script>
+    <script src="models/video.model.js"></script>
+    <script src="security/auth.http-interceptor.js"></script>
+    <script src="security/auth.routes.js"></script>
+    <script src="security/security.service.js"></script>
+    <script src="services/commonData.service.js"></script>
+    <script src="services/langUtils.service.js"></script>
+    <!-- endbuild -->
+
+    <!-- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker -->
+    <!--SCRIPTS-->
+    <script src="mock/mockbackend.empty.js"></script>
+    <!--SCRIPTS END-->
+    
+    <!-- endbuild -->   
+
 </body>
 </html>
