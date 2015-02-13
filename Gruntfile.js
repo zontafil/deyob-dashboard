@@ -326,6 +326,7 @@ module.exports = function (grunt) {
           files: {
             'app/index.html': [
               'app/mock/mockbackend.js',
+              'app/mock/testData.js',
             ],
           }
         },
