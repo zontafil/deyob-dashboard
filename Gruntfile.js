@@ -21,6 +21,9 @@ module.exports = function (grunt) {
     dist: 'dist'
   };
 
+
+  appConfig.useminConfig = (process.env.UGLIFY=='false') ? ['concat'] : ['concat','uglifyjs'];
+
   // Define the configuration for all the tasks
   grunt.initConfig({
 
@@ -224,7 +227,8 @@ module.exports = function (grunt) {
           html: {
             steps: {
               // js: ['concat'],
-              js: ['concat', 'uglifyjs'],
+              js: appConfig.useminConfig,
+              // js: ['concat', 'uglifyjs'],
               css: ['cssmin']
             },
             post: {}
@@ -466,12 +470,10 @@ module.exports = function (grunt) {
   ]);
 
   grunt.registerTask('build', function(target){
-    if (target === 'mock') {
-      grunt.task.run(['sails-linker:mock']);
-    }
-    else grunt.task.run(['sails-linker:noMock']); 
 
-    grunt.task.run([
+    var tasks = (target==='mock') ? ['sails-linker:mock'] : ['sails-linker:noMock'];
+
+    tasks = tasks.concat([
       'clean:dist',
       'wiredep',
       'useminPrepare',
@@ -487,6 +489,10 @@ module.exports = function (grunt) {
       'usemin',
       'htmlmin'
     ]);
+
+    if (process.env.UGLIFY=='false') tasks.splice(tasks.indexOf('uglify'),1);
+
+    grunt.task.run(tasks);
   });
 
   grunt.registerTask('default', [
