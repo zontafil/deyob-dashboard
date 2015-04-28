@@ -204,6 +204,22 @@ module.exports = function (grunt) {
       }
     },
 
+    // "less"-task configuration
+    less: {
+        compile:{
+          // production config is also available
+          options: {
+              // Specifies directories to scan for @import directives when parsing. 
+              // Default value is the directory of the source, which is probably what you want.
+              paths: ['<%= yeoman.app %>/content/styles/angulr/'],
+          },
+          files: {
+              // compilation.css  :  source.less
+              '.tmp/styles/angulr.css': '<%= yeoman.app %>/content/styles/angulr/app.less'
+          }
+        }
+    },
+
     // Renames files for browser caching purposes
     filerev: {
       dist: {
@@ -388,7 +404,7 @@ module.exports = function (grunt) {
             '**/*.html',
             'content/images/{,*/}*.{webp}',
             'content/images_api/{,*/}*.{webp}',
-            'fonts/*'
+            'fonts/*',
           ]
         }, {
           expand: true,
@@ -404,7 +420,7 @@ module.exports = function (grunt) {
       },
       styles: {
         expand: true,
-        cwd: '<%= yeoman.app %>/styles',
+        cwd: '<%= yeoman.app %>/content/styles',
         dest: '.tmp/styles/',
         src: '{,*/}*.css'
       }
@@ -413,13 +429,17 @@ module.exports = function (grunt) {
     // Run some tasks in parallel to speed up the build process
     concurrent: {
       server: [
-        'compass:server'
+        'compass:server',
+        'less',
+        'copy:styles'
       ],
       test: [
         'compass'
       ],
       dist: [
         'compass:dist',
+        'less',
+        'copy:styles',
         'imagemin',
         'svgmin'
       ]

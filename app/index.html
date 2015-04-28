@@ -13,24 +13,54 @@
     <!-- build:css(.) styles/vendor.css -->
     <!-- bower:css -->
     <link rel="stylesheet" href="bower_components/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.css" />
+    <link rel="stylesheet" href="bower_components/simple-line-icons/css/simple-line-icons.css" />
+    <link rel="stylesheet" href="bower_components/animate.css/animate.css" />
+    <link rel="stylesheet" href="bower_components/angular-ui-grid-unstable/ui-grid.css" />
+    <link rel="stylesheet" href="bower_components/flag-icons/flags.css" />
+    <link rel="stylesheet" href="bower_components/flag-icon-css/css/flag-icon.min.css" />
     <!-- endbower -->
     <!-- endbuild -->
     <!-- build:css(.tmp) styles/main.css -->
     <link rel="stylesheet" href="styles/main.css" />
     <link rel="stylesheet" href="styles/home.css" />
+    <link rel="stylesheet" href="styles/aside.css" />
+    <link rel="stylesheet" href="styles/header.css" />
+    <link rel="stylesheet" href="styles/angulr.css" />
+    <link rel="stylesheet" href="styles/angulr-font.css" />
+    <link rel="stylesheet" href="styles/jvector.css" />
     <!-- endbuild -->
   </head>
-  <body ng-app="app">
+  <body ng-app="app" class="app" ng-controller="App" ng-class="{'app-header-fixed':app.settings.headerFixed, 'app-aside-fixed':app.settings.asideFixed, 'app-aside-folded':config.aside.folded, 'app-aside-dock':app.settings.asideDock, 'container':app.settings.container}">
     <!--[if lt IE 7]>
       <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
     <![endif]-->
 
     <!-- Add your site or application content here -->
-    <div class="header" ng-include="'layout/header.html'" ng-controller="Header"></div>
 
-    <div class="container" id="view" ng-view></div>
+          <!-- navbar -->
+          <div ng-include=" 'layout/header.html' " class="app-header navbar"></div>
+          <!-- / navbar -->
 
-    <div class="footer" ng-include="'layout/footer.html'"></div>
+          <!-- menu -->
+          <div ng-controller="Aside" data-ng-include=" 'layout/aside.html' " class="app-aside hidden-xs {{config.theme.asideColor}}" ng-class="{'hide': app.hideAside }"></div>
+          <!-- / menu -->
+
+          <!-- content -->
+          <div class="app-content">
+            <div ui-butterbar></div>
+            <a href class="off-screen-toggle hide" ui-toggle-class="off-screen" data-target=".app-aside" ></a>
+            <div class="app-content-body fade-in-up" ng-view></div>
+          </div>
+          <!-- /content -->
+
+
+          <!-- navbar -->
+          <!-- <div class="app-footer navbar navbar-fixed-bottom bg-light lt b-t" ng-class="{'m-n': app.hideAside, 'hide': app.hideFooter}" ui-view="footer"> -->
+            
+          <!-- </div> -->
+          <!-- /navbar -->
+
 
 
     <!-- Google Analytics: change UA-XXXXX-X to be your site's ID -->
@@ -70,26 +100,55 @@
     <script src="bower_components/angular-translate-loader-static-files/angular-translate-loader-static-files.js"></script>
     <script src="bower_components/moment/moment.js"></script>
     <script src="bower_components/angular-moment/angular-moment.js"></script>
+    <script src="bower_components/angular-ui-grid-unstable/ui-grid.js"></script>
+    <script src="bower_components/angular-ui-utils/ui-utils.js"></script>
+    <!-- // <script src="bower_components/requirejs/require.js"></script> -->
+    <script src="bower_components/jquery.easy-pie-chart/dist/jquery.easypiechart.js"></script>
+    <script src="bower_components/bower-jvectormap/jquery-jvectormap-1.2.2.min.js"></script>
+    <script src="bower_components/flot/jquery.flot.js"></script>
     <!-- endbower -->
+    
+    <script src="bower_components/flot.orderbars/js/jquery.flot.orderBars.js"></script>
+    <script src="bower_components/flot/jquery.flot.pie.js"></script>
+    <script src="bower_components/flot/jquery.flot.resize.js"></script>
+    <script src="bower_components/flot/jquery.flot.tooltip.js"></script>
+    <script src="bower_components/flot/jquery.flot.spline.js"></script>
     <!-- endbuild -->
 
     <!-- build:js({.tmp,app}) scripts/scripts.js -->
     <script src="app.module.js"></script>
     <script src="app.routes.js"></script>
     <script src="app.config.js"></script>
+    <script src="app.controller.js"></script>
     <script src="layout/header.controller.js"></script>
     <script src="layout/footer.controller.js"></script>
+    <script src="layout/aside.controller.js"></script>
+    <script src="layout/nav.controller.js"></script>
     <script src="pages/home.controller.js"></script>
+    <script src="pages/brands.controller.js"></script>
+    <script src="pages/brand.controller.js"></script>
+    <script src="pages/dashboard.controller.js"></script>
+    <script src="pages/campaigns.controller.js"></script>
+    <script src="pages/campaign.controller.js"></script>
+    <script src="pages/codes.controller.js"></script>
+    <script src="pages/codesBulk.controller.js"></script>
     <script src="languages/italian.config.js"></script>
     <script src="languages/langdetect.run.js"></script>
     <script src="log/log.http-interceptor.js"></script>
     <script src="models/angulardata.config.js"></script>
     <script src="models/video.model.js"></script>
+    <script src="models/user.model.js"></script>
+    <script src="models/brand.model.js"></script>
+    <script src="models/campaign.model.js"></script>
+    <script src="models/campaignType.model.js"></script>
+    <script src="models/code.model.js"></script>
     <script src="security/auth.http-interceptor.js"></script>
     <script src="security/auth.routes.js"></script>
     <script src="security/security.service.js"></script>
     <script src="services/commonData.service.js"></script>
     <script src="services/langUtils.service.js"></script>
+    <script src="services/utils.service.js"></script>
+    <script src="components/jquery-jvectormap-it-mill-en.js"></script>
 
     <!-- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker -->
     <!--SCRIPTS-->

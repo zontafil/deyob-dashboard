@@ -22,6 +22,9 @@
       'ngMockE2E',
       'angular-data.DS',
       'angular-data.DSCacheFactory',
-      'angularMoment'
+      'angularMoment',
+      'ui.grid',
+      'ui.jq',
+      // 'ui.utils',
     ])
 })();

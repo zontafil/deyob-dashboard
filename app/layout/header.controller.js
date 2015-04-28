@@ -3,9 +3,9 @@
         .module('app')
         .controller('Header',Header);
 
-        Header.$inject = ['$scope'];
+        Header.$inject = ['$scope','config'];
 
-        function Header($scope){
-            
+        function Header($scope,config){
+            $scope.config = config;
         }
 })();

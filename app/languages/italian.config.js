@@ -13,9 +13,17 @@
 
             $translateProvider.translations('it', {
 
-                //CONTATTI
-                    CHI_SIAMO: 'Chi Siamo',
-                    CONTATTACI: 'Contattaci',
+                //ASIDE
+                "aside":{
+                    "dashboard": "Dashboard",
+                    "brands": "Brands",
+                    "prodotti": "Prodotti",
+                    "codici": "Codici",
+                    "campagne": "Campagne",
+                    "produzione": "Produzione",
+                    "milestone": "Milestone",
+                    "release": "Release"
+                }
 
 
             })            

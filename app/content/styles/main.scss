@@ -2,3 +2,25 @@
 // endbower
 
 @import 'vars';
+
+html{
+	// background-image: url('/content/images/bg.jpg') !important;
+	// background: url('/content/images/bg.jpg') !important;
+}
+
+body .app-content{
+	height: auto;
+	.app-content-body{
+		// width: 100% !important;
+		// padding-top: 40px !important;
+		padding-left: 10px !important;
+	}
+
+	.id-range{
+		background: #dff0d8;
+		margin-bottom: -17px;
+		margin-top: -15px;
+		padding-top: 15px;
+		padding-bottom: 17px;
+	}
+}

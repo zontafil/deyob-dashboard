@@ -4,7 +4,7 @@
           http: true
         },
         API:{
-          baseUrl: '/apiv1/',
+          baseUrl: 'http://localhost:1337/apiv1/',
           baseUrlAssets: 'http://localhost:1337/',
           idAttribute: 'id',
         },
@@ -14,6 +14,12 @@
         },
         url:{
           prefix: '/#!'
+        },
+        theme:{
+          asideColor: 'bg-black'
+        },
+        aside:{
+          folded: false
         }
     }
 
