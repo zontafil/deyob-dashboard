@@ -46,10 +46,8 @@
 					})
 				}
 				else{
-					console.log('2')
-
 					//FIXME --- HARDCODING OF BRAND ID
-					$scope.campaign.user = 1;
+					$scope.campaign.brand = 1;
 
 					campaignModel.create($scope.campaign)
 					.then(function(){

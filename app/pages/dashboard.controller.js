@@ -55,20 +55,47 @@
 						];
 
 						var datesFull = [];
+
+						var dateTest = [
+							"2015-04-29T10:06:00.000Z",
+							"2015-04-28T10:06:00.000Z",
+							"2015-04-28T10:06:00.000Z",
+							"2015-04-26T10:06:00.000Z",
+							"2015-04-25T10:06:00.000Z",
+							"2015-04-25T10:06:00.000Z",
+							"2015-04-25T10:06:00.000Z",
+							"2015-04-22T10:06:00.000Z",
+							"2015-04-22T10:06:00.000Z",
+							"2015-04-22T10:06:00.000Z",
+							"2015-04-22T10:06:00.000Z",
+							"2015-04-21T10:06:00.000Z",
+							"2015-04-21T10:06:00.000Z",
+							"2015-04-20T10:06:00.000Z",
+						];
+
+						data.dates = data.dates.concat(dateTest);
+
 						data.dates.forEach(function(date){
 							var trunc = new Date(0);
 							var untrunc = new Date(date)
+							// debugger
 							trunc.setFullYear(untrunc.getFullYear());
-							trunc.setFullMonth(untrunc.getFullMonth());
-							trunc.setFullDate(untrunc.getFullDate());
+							trunc.setMonth(untrunc.getMonth());
+							trunc.setDate(untrunc.getDate());
 							var ts = trunc.getTime();
 							
+							var add = true;
 							datesFull.forEach(function(d){
-								if (d[0]==ts) d[1]++;
-								else datesFull.push([ts,1]);
+								if (d[0]==ts) {
+									d[1]++;
+									add = false;
+								}
 							})
+							if (add) datesFull.push([ts,1]);
 
 						})
+
+						// debugger
 
 						$scope.datesFull = datesFull;
 					}

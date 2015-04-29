@@ -53,12 +53,12 @@
 	  	      <div ui-jq="plot" ui-options="
 	  	        [
 	  	          { data: {{datesFull}}, label: 'Scansioni totali', points: { show: true }, lines: { show: true, fill: true, fillColor: { colors: [{ opacity: 0.1 }, { opacity: 0.1}] } } }, 
-	  	          { data: {{d0_2}}, label: 'Nuovi utenti', points: { show: true, radius: 4 } }
+	  	          { data: {{datesFull}}, label: 'Nuovi utenti', points: { show: true, radius: 4 } }
 	  	        ],
 	  	        {
 	  	          colors: [ '#23b7e5','#fad733' ],
 	  	          series: { shadowSize: 2 },
-	  	          xaxis:{ font: { color: '#ccc' } },
+	  	          xaxis:{ mode: 'time',minTickSize: [1,'day'],font: { color: '#ccc' } },
 	  	          yaxis:{ font: { color: '#ccc' } },
 	  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },
 	  	          tooltip: true,
