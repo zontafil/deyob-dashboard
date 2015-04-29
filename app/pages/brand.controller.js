@@ -11,6 +11,7 @@
 			$scope.save = save;
 
 			function save(){
+				var id='';
 				if ((id=$routeParams.id)!='new'){
 					brandModel.save($scope.brand)
 					.then(function(){
@@ -26,6 +27,7 @@
 			}
 
 			function initialize(){
+				var id;
 				if ((id=$routeParams.id)!='new'){
 					//fetch brand
 					brandModel.find(id);

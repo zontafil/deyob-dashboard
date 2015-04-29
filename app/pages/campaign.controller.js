@@ -37,7 +37,7 @@
 
 
 			function save(){
-				console.log('saving')
+				var id;
 				if ((id=$routeParams.id)!='new'){
 					console.log('1')
 					campaignModel.save($scope.campaign)
@@ -57,6 +57,7 @@
 			}
 
 			function initialize(){
+				var id;
 				if ((id=$routeParams.id)!='new'){
 					//fetch campaign
 					campaignModel.find(id);

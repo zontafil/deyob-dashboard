@@ -4,8 +4,8 @@
           http: true
         },
         API:{
-          baseUrl: 'http://localhost:1337/apiv1/',
-          baseUrlAssets: 'http://localhost:1337/',
+          baseUrl: 'http://52.11.63.46:14050/apiv1/',
+          baseUrlAssets: 'http://52.11.63.46:14050/',
           idAttribute: 'id',
         },
         lang:{

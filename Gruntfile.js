@@ -1,4 +1,4 @@
-b// Generated on 2014-10-23 using generator-angular 0.9.8
+// Generated on 2014-10-23 using generator-angular 0.9.8
 'use strict';
 
 // # Globbing
@@ -405,6 +405,7 @@ module.exports = function (grunt) {
             'content/images/{,*/}*.{webp}',
             'content/images_api/{,*/}*.{webp}',
             'fonts/*',
+            'fonts/{,*/}*',
           ]
         }, {
           expand: true,
@@ -416,7 +417,26 @@ module.exports = function (grunt) {
           cwd: 'bower_components/bootstrap/dist',
           src: 'fonts/*',
           dest: '<%= yeoman.dist %>'
-        }]
+        },
+        {
+          expand: true,
+          cwd: 'bower_components/font-awesome',
+          src: 'fonts/*',
+          dest: '<%= yeoman.dist %>'
+        },
+        {
+          expand: true,
+          cwd: 'bower_components/simple-line-icons',
+          src: 'fonts/*',
+          dest: '<%= yeoman.dist %>'
+        },
+        {
+          expand: true,
+          cwd: 'bower_components/flag-icon-css',
+          src: 'flags/{,*/}*',
+          dest: '<%= yeoman.dist %>'
+        }
+      ]
       },
       styles: {
         expand: true,
