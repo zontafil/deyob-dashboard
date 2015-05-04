@@ -1,14 +1,14 @@
 (function(){
     angular
         .module('app')
-        .factory('UserModel',UserModel);
+        .factory('userModel',userModel);
 
-        UserModel.$inject = ['DS'];
+        userModel.$inject = ['DS'];
 
-        function UserModel(DS){
+        function userModel(DS){
 
             return DS.defineResource({
-                name: 'user',
+                name: 'user'
             });
         }
 })();

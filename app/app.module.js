@@ -25,6 +25,8 @@
       'angularMoment',
       'ui.grid',
       'ui.jq',
+      'ngImgCrop',
+      'ngFileUpload'
       // 'ui.utils',
     ])
 })();

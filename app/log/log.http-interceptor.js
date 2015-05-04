@@ -9,9 +9,9 @@
         .module('app')
         .config(configInterceptor);
 
-    logHttpInterceptor.$inject = ['$log','$q', 'config']
+    logHttpInterceptor.$inject = ['$log','$q', 'config', 'logService']
 
-    function logHttpInterceptor($log,$q,config){
+    function logHttpInterceptor($log,$q,config,logService){
         return {
             request: function(req){
                 if (config.logging.http){
@@ -30,9 +30,8 @@
                 return req;
             },
             response: function(response){
-                // console.log(response.status+' lol')
-                if (response.status=='400') $log.error(response.data)
-                else if (response.status=='401') $log.error('401: Unauthorized')
+                if (response.status=='400') logService.log.error(response.data);
+                else if (response.status=='401') logService.log.error('401: Unauthorized');
                 return response;
             },
             responseError: function(res){

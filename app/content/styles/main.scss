@@ -24,3 +24,12 @@ body .app-content{
 		padding-bottom: 17px;
 	}
 }
+
+body.unauthenticated{
+	.app-content{
+		margin-left: 0px;
+	}
+	.app-header .navbar-collapse{
+		margin-left: 0px;
+	}
+}

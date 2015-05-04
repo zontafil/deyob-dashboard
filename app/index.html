@@ -19,31 +19,38 @@
     <link rel="stylesheet" href="bower_components/angular-ui-grid-unstable/ui-grid.css" />
     <link rel="stylesheet" href="bower_components/flag-icons/flags.css" />
     <link rel="stylesheet" href="bower_components/flag-icon-css/css/flag-icon.min.css" />
+    <link rel="stylesheet" href="bower_components/ngImgCrop/compile/minified/ng-img-crop.css" />
     <!-- endbower -->
     <!-- endbuild -->
     <!-- build:css(.tmp) styles/main.css -->
     <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/login.css" />
     <link rel="stylesheet" href="styles/home.css" />
     <link rel="stylesheet" href="styles/aside.css" />
     <link rel="stylesheet" href="styles/header.css" />
     <link rel="stylesheet" href="styles/angulr.css" />
     <link rel="stylesheet" href="styles/angulr-font.css" />
     <link rel="stylesheet" href="styles/jvector.css" />
+    <link rel="stylesheet" href="styles/form.css" />
+    <link rel="stylesheet" href="styles/alertMessage.css" />
     <!-- endbuild -->
   </head>
-  <body ng-app="app" class="app" ng-controller="App" ng-class="{'app-header-fixed':app.settings.headerFixed, 'app-aside-fixed':app.settings.asideFixed, 'app-aside-folded':config.aside.folded, 'app-aside-dock':app.settings.asideDock, 'container':app.settings.container}">
+
+  <body ng-app="app" class="app" ng-controller="App" ng-class="{'app-header-fixed':app.settings.headerFixed, 'app-aside-fixed':app.settings.asideFixed, 'app-aside-folded':config.aside.folded, 'app-aside-dock':app.settings.asideDock, 'container':app.settings.container,'unauthenticated':!security.isAuthenticated}">
     <!--[if lt IE 7]>
       <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
     <![endif]-->
 
-    <!-- Add your site or application content here -->
 
+    <!-- ****** -->
+    <!-- CONTENT -->
+    <!-- ****** -->
           <!-- navbar -->
-          <div ng-include=" 'layout/header.html' " class="app-header navbar"></div>
+          <div ng-controller="Aside" ng-include="'layout/header.html' " class="app-header navbar"></div>
           <!-- / navbar -->
 
           <!-- menu -->
-          <div ng-controller="Aside" data-ng-include=" 'layout/aside.html' " class="app-aside hidden-xs {{config.theme.asideColor}}" ng-class="{'hide': app.hideAside }"></div>
+          <div ng-if="security.isAuthenticated" ng-controller="Aside" data-ng-include=" 'layout/aside.html' " class="app-aside hidden-xs {{config.theme.asideColor}}" ng-class="{'hide': app.hideAside }"></div>
           <!-- / menu -->
 
           <!-- content -->
@@ -53,13 +60,9 @@
             <div class="app-content-body fade-in-up" ng-view></div>
           </div>
           <!-- /content -->
-
-
-          <!-- navbar -->
-          <!-- <div class="app-footer navbar navbar-fixed-bottom bg-light lt b-t" ng-class="{'m-n': app.hideAside, 'hide': app.hideFooter}" ui-view="footer"> -->
-            
-          <!-- </div> -->
-          <!-- /navbar -->
+    <!-- ****** -->
+    <!-- CONTENT -->
+    <!-- ****** -->
 
 
 
@@ -102,10 +105,13 @@
     <script src="bower_components/angular-moment/angular-moment.js"></script>
     <script src="bower_components/angular-ui-grid-unstable/ui-grid.js"></script>
     <script src="bower_components/angular-ui-utils/ui-utils.js"></script>
+    <!-- // <script src="bower_components/requirejs/require.js"></script> -->
     <script src="bower_components/jquery.easy-pie-chart/dist/jquery.easypiechart.js"></script>
     <script src="bower_components/bower-jvectormap/jquery-jvectormap-1.2.2.min.js"></script>
     <script src="bower_components/flot/jquery.flot.js"></script>
     <script src="bower_components/flot-spline/js/jquery.flot.spline.js"></script>
+    <script src="bower_components/ngImgCrop/compile/minified/ng-img-crop.js"></script>
+    <script src="bower_components/ng-file-upload/ng-file-upload.js"></script>
     <!-- endbower -->
     
     <script src="bower_components/flot.orderbars/js/jquery.flot.orderBars.js"></script>
@@ -133,13 +139,15 @@
     <script src="pages/campaign.controller.js"></script>
     <script src="pages/codes.controller.js"></script>
     <script src="pages/codesBulk.controller.js"></script>
+    <script src="admin/login.controller.js"></script>
     <script src="languages/italian.config.js"></script>
     <script src="languages/langdetect.run.js"></script>
     <script src="log/log.http-interceptor.js"></script>
+    <script src="log/log.service.js"></script>
     <script src="models/angulardata.config.js"></script>
     <script src="models/video.model.js"></script>
     <script src="models/user.model.js"></script>
-    <script src="models/brand.model.js"></script>
+    <script src="models/user.model.js"></script>
     <script src="models/campaign.model.js"></script>
     <script src="models/campaignType.model.js"></script>
     <script src="models/code.model.js"></script>
@@ -150,6 +158,7 @@
     <script src="services/langUtils.service.js"></script>
     <script src="services/utils.service.js"></script>
     <script src="components/jquery-jvectormap-it-mill-en.js"></script>
+    <script src="components/alert.directive.js"></script>
 
     <!-- ADDITIONAL SCRIPTS TO BE INJECTED BY grunt-sails-linker -->
     <!--SCRIPTS-->

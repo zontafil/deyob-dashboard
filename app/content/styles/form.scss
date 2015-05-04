@@ -1,0 +1,23 @@
+form{
+	.no-padding{
+		padding: 0px;
+	}
+	input[type='file'] {
+	  color: transparent;
+	}
+	input[type="file"]{
+	   -webkit-appearance: none;
+	   text-align: left;
+	   -webkit-rtl-ordering:  left;
+	}
+	input[type="file"]::-webkit-file-upload-button{
+	   -webkit-appearance: none;
+	   float: right;
+	   margin: 0 0 0 10px;
+	   border: 1px solid #aaaaaa;
+	   border-radius: 4px;
+	   padding: 5px 9px;
+	   font-size: 13px;
+	   margin-top: 5px;
+	}
+}

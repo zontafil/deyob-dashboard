@@ -30,7 +30,9 @@
     "bower-jvectormap": "~1.2.2",
     "flot": "~0.8.3",
     "flot.orderbars": "*",
-    "flot-spline": "*"
+    "flot-spline": "*",
+    "ngImgCrop": "~0.3.2",
+    "ng-file-upload": "~4.1.2"
   },
   "devDependencies": {
     "angular-mocks": "~1.3.0",
@@ -49,6 +51,7 @@
     "tests"
   ],
   "resolutions": {
-    "angular": "1.3.15"
+    "angular": "1.3.15",
+    "es5-shim": ">=3.4.0"
   }
 }

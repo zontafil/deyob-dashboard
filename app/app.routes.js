@@ -6,30 +6,55 @@
         .when('/dashboard', {
           templateUrl: 'pages/dashboard.html',
           controller: 'Dashboard',
+          data:{
+            roles: ['admin','brand']
+          }
         })
         .when('/brands/:id', {
           templateUrl: 'pages/brand.html',
           controller: 'Brand',
+          data:{
+            roles: ['admin']
+          }
         })
         .when('/brands', {
           templateUrl: 'pages/brands.html',
           controller: 'Brands',
+          data:{
+            roles: ['admin']
+          }
         })
         .when('/campaigns/:id', {
           templateUrl: 'pages/campaign.html',
           controller: 'Campaign',
+          data:{
+            roles: ['admin','brand']
+          }
         })
         .when('/campaigns', {
           templateUrl: 'pages/campaigns.html',
           controller: 'Campaigns',
+          data:{
+            roles: ['admin','brand']
+          }
         })
         .when('/codes/bulk', {
           templateUrl: 'pages/codesBulk.html',
           controller: 'CodesBulk',
+          data:{
+            roles: ['admin','brand']
+          }
         })
         .when('/codes', {
           templateUrl: 'pages/codes.html',
           controller: 'Codes',
+          data:{
+            roles: ['admin','brand']
+          }
+        })
+        .when('/login', {
+          templateUrl: 'admin/login.html',
+          controller: 'Login',
         })
         .otherwise({
           redirectTo: '/dashboard'

@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Brands',Brands);
 
-		Brands.$inject = ['$scope','brandModel'];
+		Brands.$inject = ['$scope','userModel'];
 
-		function Brands($scope,brandModel){
+		function Brands($scope,userModel){
 
 
 			$scope.gridOptions = {
@@ -30,7 +30,7 @@
 			initialize();
 
 			function initialize(){
-				brandModel.findAll()
+				userModel.findAll()
 				.then(function(brands){
 					$scope.gridOptions.data = brands;
 				})

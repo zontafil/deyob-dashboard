@@ -49,6 +49,7 @@
               localStorage.setItem("uid",response.id);
               localStorage.setItem("user_role",response.role);
               localStorage.setItem("username",response.username);
+              localStorage.setItem("name",response.name);
               localStorage.setItem("email",response.email);
               fetchLocalStorage();
               $http.defaults.headers.common['Authorization']='bearer '+localStorage.getItem("token");
@@ -66,6 +67,7 @@
         localStorage.removeItem('uid');
         localStorage.removeItem('user_role');
         localStorage.removeItem('username');
+        localStorage.removeItem('name');
         localStorage.removeItem('email');
       }
 
@@ -73,6 +75,7 @@
         //fill the factory from localstorage.
         service.user = {
           username: localStorage.getItem('username'),
+          name: localStorage.getItem('name'),
           role: localStorage.getItem('user_role'),
           uid: localStorage.getItem('uid'),
           email: localStorage.getItem('email'),
