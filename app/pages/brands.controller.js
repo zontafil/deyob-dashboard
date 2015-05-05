@@ -3,19 +3,11 @@
 		.module('app')
 		.controller('Brands',Brands);
 
-		Brands.$inject = ['$scope','$window', 'userModel'];
+		Brands.$inject = ['$scope','$window','$location', 'userModel', '$timeout'];
 
-		function Brands($scope,$window,userModel){
+		function Brands($scope,$window,$location, userModel, $timeout){
 
-			// $scope.getTableHeight = function() {
-			//        var rowHeight = 36; // your row height
-			//        var headerHeight = 77; // your header height
-
-			//        return {
-			//           height: ($scope.gridOptions.data.length * rowHeight + headerHeight) + "px"
-			//        };
-			//     };
-
+			$scope.editSelected = editSelected;
 
 			$scope.gridOptions = {
 			  enableFiltering: true,
@@ -25,6 +17,8 @@
 			  offsetTop: 75,
 			  enableRowSelection: true,
 			  enableRowHeaderSelection: false,
+			  multiSelect: false,
+			  onRegisterApi: onRegisterApi,
 			  columnDefs: [
 			    { name: 'Nome', field:'name' },
 			    { name: 'Username', field:'username' },
@@ -35,17 +29,27 @@
 			  data: []
 			};
 
-			// $scope.gridOptions.multiSelect = false;
-			// $scope.gridOptions.modifierKeysToMultiSelect = false;
-			$scope.gridOptions.noUnselect = true;
+			function editSelected(){
+				var sel = $scope.gridApi.selection.getSelectedRows()
+				if (sel.length){
+					$location.path('/brands/'+sel[0].id);
+				}
+			}
+
+			function onRegisterApi(gridApi){
+			      //set gridApi on scope
+			      $scope.gridApi = gridApi;
+			      gridApi.selection.on.rowSelectionChanged($scope,function(row){
+			        var msg = 'row selected ' + row.isSelected;
+			      });
+			 };
+
 
 			initialize();
 
 			function initialize(){
-				userModel.findAll()
-				.then(function(brands){
-					$scope.gridOptions.data = brands;
-				})
+				userModel.findAll({role:'brand'});
+				userModel.bindAll($scope,'gridOptions.data',{role:'brand'});
 			}
 
 		}

@@ -6,6 +6,7 @@
 html{
 	// background-image: url('/content/images/bg.jpg') !important;
 	// background: url('/content/images/bg.jpg') !important;
+	background-image: none ! important;
 }
 
 body .app-content{
@@ -13,7 +14,8 @@ body .app-content{
 	.app-content-body{
 		// width: 100% !important;
 		// padding-top: 40px !important;
-		padding-left: 10px !important;
+		padding-left: 0px !important;
+		padding-bottom: 0px;
 	}
 
 	.id-range{
@@ -22,6 +24,36 @@ body .app-content{
 		margin-top: -15px;
 		padding-top: 15px;
 		padding-bottom: 17px;
+	}
+
+	.option-bar-container{
+		height: 40px;
+		.option-bar{
+			padding-top: 0px;
+			padding-bottom: 0px;
+			height: 0px;
+			transition: height 0.5s;
+			overflow: hidden;
+			padding-left: 23px;
+			&.active{
+				height: 40px;
+			}
+			.option-bar-content{
+				padding-top: 0px;
+				padding-bottom: 0px;
+
+				li:hover{
+					cursor: pointer;
+				}
+				li{
+					display: inline-block;
+					padding: 11px;
+					border-right: 1px solid #eee;
+					border-left: 1px solid #eee;
+					margin-right: -4px;
+				}
+			}
+		}		
 	}
 }
 
@@ -32,4 +64,9 @@ body.unauthenticated{
 	.app-header .navbar-collapse{
 		margin-left: 0px;
 	}
+}
+
+.ui-grid-row.ui-grid-row-selected > [ui-grid-row] > .ui-grid-cell{
+	background-color: #AFE5F6;
+	background-color: #D7F2FA;
 }

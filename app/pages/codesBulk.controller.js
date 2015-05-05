@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('CodesBulk',CodesBulk);
 
-		CodesBulk.$inject = ['$scope','$http', 'codeModel', 'campaignModel', 'config'];
+		CodesBulk.$inject = ['$scope','$http', 'codeModel', 'campaignModel','userModel', 'config','security'];
 
-		function CodesBulk($scope,$http, codeModel, campaignModel, config){
+		function CodesBulk($scope,$http, codeModel, campaignModel,userModel, config, security){
 
 			$scope.doBulk = doBulk;
 			$scope.alert = {};
@@ -13,8 +13,22 @@
 			initialize();
 
 			function initialize(){
-				campaignModel.findAll();
-				campaignModel.bindAll($scope,'campaigns');
+
+				userModel.findAll({role:'brand'});
+				userModel.bindAll($scope,'brands',{role:'brand'});
+
+				// repopulate campaigns when a brand is selected
+				if (security.user.role=='admin') $scope.$watch('codeParams.brand',function(newv,oldv){
+					if (newv!=oldv){
+						campaignModel.findAll({brand:newv});
+						campaignModel.bindAll($scope,'campaigns',{brand:newv});
+					}
+				})
+				else{
+					//we are a brand, bind only our campaigns
+					campaignModel.findAll({brand:security.user.id});
+					campaignModel.bindAll({brand:security.user.id});
+				}
 			}
 
 			function doBulk(){

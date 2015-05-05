@@ -46,11 +46,13 @@
     <!-- CONTENT -->
     <!-- ****** -->
           <!-- navbar -->
-          <div ng-controller="Aside" ng-include="'layout/header.html' " class="app-header navbar"></div>
+          <div ng-controller="Nav" ng-include="'layout/header.html' " class="app-header navbar"></div>
           <!-- / navbar -->
 
           <!-- menu -->
-          <div ng-if="security.isAuthenticated" ng-controller="Aside" data-ng-include=" 'layout/aside.html' " class="app-aside hidden-xs {{config.theme.asideColor}}" ng-class="{'hide': app.hideAside }"></div>
+          <div ng-controller="Nav" ng-if="security.isAuthenticated" class="app-aside hidden-xs {{config.theme.asideColor}}" ng-class="{'hide': app.hideAside }">
+              <div class="aside-wrap"><nav ui-nav class="navi clearfix" ng-include="'/layout/nav.html'"></nav></div>
+          </div>
           <!-- / menu -->
 
           <!-- content -->
@@ -129,7 +131,6 @@
     <script src="app.controller.js"></script>
     <script src="layout/header.controller.js"></script>
     <script src="layout/footer.controller.js"></script>
-    <script src="layout/aside.controller.js"></script>
     <script src="layout/nav.controller.js"></script>
     <script src="pages/home.controller.js"></script>
     <script src="pages/brands.controller.js"></script>
@@ -139,6 +140,7 @@
     <script src="pages/campaign.controller.js"></script>
     <script src="pages/codes.controller.js"></script>
     <script src="pages/codesBulk.controller.js"></script>
+    <script src="pages/codesNew.controller.js"></script>
     <script src="admin/login.controller.js"></script>
     <script src="languages/italian.config.js"></script>
     <script src="languages/langdetect.run.js"></script>

@@ -13,6 +13,10 @@
                     campaign:{
                         localField: 'campaignObj',
                         localKey: 'campaign',
+                    },
+                    user:{
+                        localField: 'brandObj',
+                        localKey: 'brand',
                     }
                 },
             });

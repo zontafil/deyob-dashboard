@@ -25,6 +25,7 @@
       'angularMoment',
       'ui.grid',
       'ui.grid.autoResize',
+      'ui.grid.selection',
       'ui.jq',
       'ngImgCrop',
       'ngFileUpload',
