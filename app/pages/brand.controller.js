@@ -39,14 +39,13 @@
 					if (!!$scope.myCroppedImage){
 	                	var blob = dataURItoBlob($scope.myCroppedImage)
 	                    Upload.upload({
-	                      url: config.API.baseUrl+'brands/'+$scope.brand.id+'/image', // upload.php script, node.js route, or servlet url
+	                      url: config.API.baseUrl+'user/'+$scope.brand.id+'/image', // upload.php script, node.js route, or servlet url
 	                      method: 'POST',
 	                      headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
 	                      file: blob, // single file or a list of files. list is only for html5,
 	                    }).success(function(data, status, headers, config) {
-	                        if (status==200){
-	                        	if (!!data) userModel.inject(data);
-					        }
+	                        // if (status==200){
+					        // }
 					        $location.path('/brands');
 	                    });
 					}

@@ -10,7 +10,9 @@
 			$scope.gridOptions = {
 			  enableFiltering: true,
 			  showFooter: true,
-			  rowHeight: 36,
+		      rowHeight: 36,
+			  headerHeight: 77,
+			  offsetTop: 75,
 			  enableRowSelection: true,
 			  enableRowHeaderSelection: false,
 			  columnDefs: [

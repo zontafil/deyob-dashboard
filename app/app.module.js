@@ -24,9 +24,10 @@
       'angular-data.DSCacheFactory',
       'angularMoment',
       'ui.grid',
+      'ui.grid.autoResize',
       'ui.jq',
       'ngImgCrop',
-      'ngFileUpload'
+      'ngFileUpload',
       // 'ui.utils',
     ])
 })();
