@@ -30,8 +30,9 @@
                 return req;
             },
             response: function(response){
-                if (response.status=='400') logService.log.error(response.data);
-                else if (response.status=='401') logService.log.error('401: Unauthorized');
+                if (response.status=='401') logService.log.error('401: Unauthorized');
+                else if (response.status=='500') logService.log.error('Errore del server');
+                else if (response.status!="200") logService.log.error(response.data);
                 return response;
             },
             responseError: function(res){
