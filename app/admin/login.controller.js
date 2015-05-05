@@ -14,7 +14,7 @@
 			initialize();
 
 			function initialize(){
-				security.logout();
+				if (security.isAuthenticated) security.logout();
 			}
 
 			function login(){
