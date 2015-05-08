@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Codes',Codes);
 
-		Codes.$inject = ['$scope','codeModel', 'campaignModel','userModel', 'security'];
+		Codes.$inject = ['$scope','codeModel', 'campaignModel','userModel', 'security', '$timeout'];
 
-		function Codes($scope,codeModel, campaignModel,userModel, security){
+		function Codes($scope,codeModel, campaignModel,userModel, security, $timeout){
 
 			$scope.gridOptions = {
 			  enableFiltering: true,
@@ -14,12 +14,12 @@
 			  headerHeight: 77,
 			  offsetTop: 75,
 			  enableRowSelection: true,
-			  enableRowHeaderSelection: true,
-			  multiSelect: false,
-			  enableSelectAll: true,
-			  selectionRowHeaderWidth: 35,
+			  // enableRowHeaderSelection: false,
+			  // enableSelectAll: true,
+			  // selectionRowHeaderWidth: 35,
 			  multiSelect: true,
 			  showGridFooter: true,
+			  onRegisterApi: onRegisterApi,
 			  columnDefs: [
 			    { name: 'ID', field:'id' },
 			    { name: 'Tracking Code',field: 'trackingCode' },
@@ -33,6 +33,13 @@
 			// $scope.gridOptions.noUnselect = true;
 
 			initialize();
+
+			function onRegisterApi(gridApi){
+			      //set gridApi on scope
+			      $scope.gridApi = gridApi;
+			      gridApi.selection.on.rowSelectionChanged($scope,function(row){});
+
+			 };
 
 			function initialize(){
 

@@ -22,7 +22,7 @@
 					var headerHeight = scope.gridOptions.headerHeight; // your row height
 
 					var computedHeight = (scope.gridOptions.data.length * rowHeight + headerHeight);
-					var windowHeight = $window.innerHeight - scope.gridOptions.offsetTop - 50;
+					var windowHeight = $window.innerHeight - scope.gridOptions.offsetTop - 70;
 					var height = (computedHeight>windowHeight) ? windowHeight : computedHeight;
 
 					element.attr('style','height: '+height+'px');
