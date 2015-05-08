@@ -1,5 +1,13 @@
-<div class="bg-light lter b-b wrapper-md">
+<div class="bg-light lter b-b wrapper-md relative">
   <h1 class="m-n font-thin h3">Dashboard</h1>
+  <div class="center">
+  	<i class="glyphicon glyphicon-filter"></i>
+  	<select ng-options="campaign.id as campaign.name for campaign in campaigns" ng-model="campaign" class="form-control m-b range-select"></select>
+  </div>
+  <div class="right">
+  	<i class="glyphicon glyphicon-calendar"></i>
+  	<select ng-options="range.value as range.name for range in ranges" ng-model="range" class="form-control m-b range-select"></select>
+  </div>
 </div>
 
 <div id="dashboard-page" class="wrapper-md">
@@ -27,7 +35,6 @@
 		      <div class="panel-heading">
 		        <div class="clearfix">
 		          <div class="clear">
-		            <!-- <div class="h3 m-t-xs m-b-xs font-thin"> -->
 		            <div class="b-b b-light">
 		              Paese
 		            </div>
@@ -45,64 +52,31 @@
 		  </div>
 
 	  <!-- USER CHART -->
-	  	<div class="col-md-12" ng-if="datesFull.length">
+	  	<div class="col-md-12" ang-if="dates.length">
 	  	  <div class="panel panel-default">
 	  	    <div class="panel-heading b-b b-light">Andamento scansioni</div>
-	  	    <!-- <div class="panel-heading font-bold">Andamento scansioni</div> -->
 	  	    <div class="panel-body">
-	  	      <div ui-jq="plot" ui-options="
-	  	        [
-	  	          { data: {{datesFull}}, label: 'Scansioni totali', points: { show: true }, lines: { show: true, fill: true, fillColor: { colors: [{ opacity: 0.1 }, { opacity: 0.1}] } } }, 
-	  	          { data: {{datesFull}}, label: 'Nuovi utenti', points: { show: true, radius: 4 } }
-	  	        ],
-	  	        {
-	  	          colors: [ '#23b7e5','#fad733' ],
-	  	          series: { shadowSize: 2 },
-	  	          xaxis:{ mode: 'time',minTickSize: [1,'day'],font: { color: '#ccc' } },
-	  	          yaxis:{ font: { color: '#ccc' } },
-	  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },
-	  	          tooltip: true,
-	  	          tooltipOpts: { content: '%s of %x.1 is %y.4',  defaultTheme: false, shifts: { x: 0, y: 20 } }
-	  	        }
-	  	      " style="height:240px"></div>
-	  	    </div>                  
+	  	    <div id="scan-plot" style="height:240px"></div>
 	  	  </div>
 	  	</div>
 
 	  <!-- DONUTS -->
 		  <div class="row">	
 		  	
-		  	<div ng-if="genderChart.length" class="col-md-6">
+		  	<div class="col-md-6">
 		  	  <div class="panel panel-default">
-		  	    <div class="panel-heading font-bold">Sesso</div>
+		  	    <div class="panel-heading b-b b-light">Sesso</div>
 		  	    <div class="panel-body">
-		  	      <div ui-jq="plot" ui-options="
-		  	        {{genderChart}},
-		  	        {
-		  	          series: { pie: { show: true, innerRadius: 0.5, stroke: { width: 0 }, label: { show: true, threshold: 0.05 } } },
-		  	          colors: ['#27c24c','#23b7e5'],
-		  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },   
-		  	          tooltip: true,
-		  	          tooltipOpts: { content: '%s: %p.0%' }
-		  	        }
-		  	      " style="height:240px"></div>
+		  	      <div id="gender-chart" style="height:240px"></div>
 		  	    </div>
 		  	  </div>
 		  	</div>
-		  	<div ng-if="osChart.length" class="col-md-6">
+
+		  	<div class="col-md-6">
 		  	  <div class="panel panel-default">
-		  	    <div class="panel-heading font-bold">Piattaforma</div>
+		  	    <div class="panel-heading b-b b-light">Piattaforma</div>
 		  	    <div class="panel-body">
-		  	      <div ui-jq="plot" ui-options="
-		  	        {{osChart}},
-		  	        {
-		  	          series: { pie: { show: true, innerRadius: 0.5, stroke: { width: 0 }, label: { show: true, threshold: 0.05 } } },
-		  	          colors: ['#27c24c','#23b7e5','#f05050'],
-		  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },   
-		  	          tooltip: true,
-		  	          tooltipOpts: { content: '%s: %p.0%' }
-		  	        }
-		  	      " style="height:240px"></div>
+		  	      <div id="os-chart" style="height:240px"></div>
 		  	    </div>
 		  	  </div>
 		  	</div>
@@ -111,34 +85,19 @@
 		  </div>
 
 	  <!-- MAP -->
-	  	  <div class="col-sm-12">
+	  	  <div class="col-sm-12 map-container">
 		  <div class="panel b-a">
-		    <div class="panel-heading b-b b-light">Geolocalizzazione</div>
+		    <div class="panel-heading b-b b-light relative">
+		    	<span>Geolocalizzazione</span>
+		    	<div class="right">
+		    		<button class="btn btn-default btn-sm" ng-click="changeMap('world_mill_en')" ng-class="{'btn-info':mapOptions.map=='world_mill_en'}">Mondo</button>
+		    		<button class="btn btn-default btn-sm" ng-click="changeMap('it_mill_en')" ng-class="{'btn-info':mapOptions.map=='it_mill_en'}">Italia</button>
+		    	</div>
+		    </div>
 		    <div class="panel-body">
 		      <div class="row">
 		        <div class="col-sm-8">
-		          <div ng-if="locations.length" style="height:300px;" ui-jq="vectorMap" ui-options="{            
-		            map: 'it_mill_en',
-		            markers: {{locations}},
-		            normalizeFunction: 'polynomial',
-		            backgroundColor: '#fff',
-		            regionStyle: {
-		              initial: {
-		                _fill: '#e8eff0',
-		                fill: '#E5EAEB'
-		              },
-		             hover: {
-		                fill: '#8d83c6'
-		              },
-		            },
-		            markerStyle: {
-		              initial: {
-		                fill: '#23b7e5',
-		                stroke: '#23b7e5'
-		              }
-		            }
-		          }" >
-		          </div>
+		          <div id="geo-map" style="height:300px;"></div>
 		        </div>
 
 		        <div class="col-sm-4">

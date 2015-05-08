@@ -3,104 +3,193 @@
 		.module('app')
 		.controller('Dashboard',Dashboard);
 
-		Dashboard.$inejct = ['$scope','$http', 'config'];
+		Dashboard.$inject = ['$scope','$http', 'config', 'dashboardModel','campaignModel', 'security'];
 
-		function Dashboard($scope,$http, config){
+		function Dashboard($scope,$http, config, dashboardModel,campaignModel, security){
 
+			$scope.filter = {};
+			$scope.campaign = 'all';
 			$scope.range = 'day';
+			$scope.ranges = [
+				{
+					value:'day',
+					name:'ultimo giorno'
+				},
+				{
+					value:'week',
+					name:'ultima settimana'
+				},
+				{
+					value:'month',
+					name:'ultimo mese'
+				},
+				{
+					value:'year',
+					name:'ultimo anno'
+				}
+			];
 			$scope.scanTotal = 0;
 			$scope.locations = [];
-			$scope.genderChart = [];
-			$scope.osChart = [];
+			$scope.changeMap = changeMap;
 
-			$scope.d = [ [1,6.5],[2,6.5],[3,7],[4,8],[5,7.5],[6,7],[7,6.8],[8,7],[9,7.2],[10,7],[11,6.8],[12,7] ];
 
-			$scope.d0_1 = [ [0,7],[1,6.5],[2,12.5],[3,7],[4,9],[5,6],[6,11],[7,6.5],[8,8],[9,7] ];
+			//CHARTS OPTIONS
+				$scope.genderData = [];
+				$scope.osData = [];
+				$scope.plotData = [];
+		  	    $scope.plotOptions = {
+		  	          colors: [ '#23b7e5','#fad733' ],
+		  	          series: { shadowSize: 2 },
+		  	          xaxis:{ mode: 'time',minTickSize: [1,'day'],font: { color: '#ccc' } },
+		  	          yaxis:{ font: { color: '#ccc' } },
+		  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },
+		  	          tooltip: true,
+		  	          tooltipOpts: { content: '%s of %x.1 is %y.4',  defaultTheme: false, shifts: { x: 0, y: 20 } }
+		  	        };
+		  	    $scope.genderOptions = {
+			  	          series: { pie: { show: true, innerRadius: 0.5, stroke: { width: 0 }, label: { show: true, threshold: 0.05 } } },
+			  	          colors: ['#27c24c','#23b7e5'],
+			  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },   
+			  	          tooltip: true,
+			  	          tooltipOpts: { content: '%s: %p.0%' }
+			  	};
+			  	$scope.osOptions = {
+			  	          series: { pie: { show: true, innerRadius: 0.5, stroke: { width: 0 }, label: { show: true, threshold: 0.05 } } },
+			  	          colors: ['#27c24c','#23b7e5','#f05050'],
+			  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },   
+			  	          tooltip: true,
+			  	          tooltipOpts: { content: '%s: %p.0%' }
+			  	};
+			  	$scope.mapOptions = {
+			  		container: $('#geo-map'),            
+		            map: 'world_mill_en',
+		            markers: [],
+		            normalizeFunction: 'polynomial',
+		            backgroundColor: '#fff',
+		            regionStyle: {
+		              initial: {
+		                _fill: '#e8eff0',
+		                fill: '#E5EAEB'
+		              },
+		             hover: {
+		                fill: '#8d83c6'
+		              },
+		            },
+		            markerStyle: {
+		              initial: {
+		                fill: '#23b7e5',
+		                stroke: '#23b7e5'
+		              }
+		        	},
+		        };
 
-			$scope.d0_2 = [ [0,4],[1,4.5],[2,7],[3,4.5],[4,3],[5,3.5],[6,6],[7,3],[8,4],[9,3] ];
 
-			$scope.d1_1 = [ [10, 120], [20, 70], [30, 70], [40, 60] ];
-
-			$scope.d1_2 = [ [10, 50],  [20, 60], [30, 90],  [40, 35] ];
-
-			$scope.d1_3 = [ [10, 80],  [20, 40], [30, 30],  [40, 20] ];
-
-			$scope.d2 = [];
 
 			initialize();
 
 			function initialize(){
-				loadStats($scope.range);
+				$scope.filter.range = rangeToTime('day');
+				loadStats($scope.filter);
 
+				$scope.$watch('range',function(newv,oldv){
+					if (newv!=oldv) {
+						$scope.filter.range = rangeToTime(newv);
+						loadStats($scope.filter);
+					}
+				})
+				$scope.$watch('campaign',function(newv,oldv){
+					if (newv!=oldv){
+						if (newv=='all') delete $scope.filter.campaign;
+						else $scope.filter.campaign = newv;
+						loadStats($scope.filter);
+					}
+				})
 
+				var filter = (security.user.role=='brand') ? {brand:security.user.uid} : {};
+
+				campaignModel.ejectAll();
+				campaignModel.findAll(filter);
+				campaignModel.inject({
+					id:'all',
+					name:'Tutte le campagne'
+				})
+				campaignModel.bindAll($scope,'campaigns');
 			}
 
-			function loadStats(range){
-				var scope = $scope;
-				scope.countries = [];
-				return $http.get(config.API.baseUrl+'dashboard/'+range)
-				.success(function(data,status){
-					if (status==200){
-						$scope.countries = data.countries;
-						$scope.scanTotal = data.total;
-						$scope.locations = data.locations;
-						$scope.genderChart = [ 
+			function changeMap(mapType){
+				if (!!mapType){
+					$scope.mapOptions.map = mapType;
+					$scope.map = $('#geo-map').vectorMap('get','mapObject');
+					$scope.map.remove();
+					$('#geoMap').empty();
+					$scope.map = $('#geo-map').vectorMap($scope.mapOptions);
+				}
+			}
+
+			function rangeToTime(range){
+				//convert string range to timestamp range
+				var to = new Date();
+				var from = new Date();
+				if (range=='day') from.setDate(from.getDate()-1);
+				else if (range=='week') from.setDate(from.getDate()-7);
+				else if (range=='month') from.setMonth(from.getMonth()-1);
+				else if (range=='year') from.setFullYear(from.getFullYear()-1);
+				else from = null;
+
+				var time = '';
+				if (!!from) time = from.getTime()+'-'+to.getTime();
+
+				return time;
+			}
+
+			function loadStats(filter){
+
+				dashboardModel.ejectAll();
+				dashboardModel.findAll(filter)
+				.then(function(data){
+
+					data = (data.length) ? data[0] : {};
+
+					$scope.countries = data.countries;
+					$scope.scanTotal = data.total;
+
+					//rebuild gender Chart
+						$scope.genderData = [ 
 							{label: 'Uomo', data: data.male},
 							{label: 'Donna', data: data.female},
 						];
-						$scope.osChart = [ 
-							{label: 'iOS', data: data.ios},
-							{label: 'android', data: data.android},
-							{label: 'Windows Phone', data: data.winphone},
+						$.plot('#gender-chart',$scope.genderData,$scope.genderOptions);
+
+					//rebuild os Chart
+						$scope.osData = [ 
+							{label: 'iOS', data: data.os.ios},
+							{label: 'android', data: data.os.android},
+							{label: 'Windows Phone', data: data.os.winphone},
 						];
+						$.plot('#os-chart',$scope.osData,$scope.osOptions);
 
-						var datesFull = [];
+					//rebuild plot chart
+						$scope.plotData = [
+			  	          { data: data.dates, label: 'Scansioni totali', points: { show: true }, lines: { show: true, fill: true, fillColor: { colors: [{ opacity: 0.1 }, { opacity: 0.1}] } } }, 
+			  	          { data: data.dates, label: 'Nuovi utenti', points: { show: true, radius: 4 } }
+			  	        ];
+						if ($scope.range=='day') $scope.plotOptions.xaxis.minTickSize = [1,'hour'];
+						else $scope.plotOptions.xaxis.minTickSize = [1,'day'];
+						$.plot('#scan-plot',$scope.plotData,$scope.plotOptions);
 
-						var dateTest = [
-							"2015-04-29T10:06:00.000Z",
-							"2015-04-28T10:06:00.000Z",
-							"2015-04-28T10:06:00.000Z",
-							"2015-04-26T10:06:00.000Z",
-							"2015-04-25T10:06:00.000Z",
-							"2015-04-25T10:06:00.000Z",
-							"2015-04-25T10:06:00.000Z",
-							"2015-04-22T10:06:00.000Z",
-							"2015-04-22T10:06:00.000Z",
-							"2015-04-22T10:06:00.000Z",
-							"2015-04-22T10:06:00.000Z",
-							"2015-04-21T10:06:00.000Z",
-							"2015-04-21T10:06:00.000Z",
-							"2015-04-20T10:06:00.000Z",
-						];
+					//rebuild geo map
+						if (!$scope.map){
+							$scope.mapOptions.markers = data.locations;
+							$scope.map = $('#geo-map').vectorMap($scope.mapOptions);
+						}
+						else{
+							$scope.map = $('#geo-map').vectorMap('get','mapObject');
+							$scope.map.removeAllMarkers();
+							$scope.map.addMarkers(data.locations);
+						}
 
-						data.dates = data.dates.concat(dateTest);
-
-						data.dates.forEach(function(date){
-							var trunc = new Date(0);
-							var untrunc = new Date(date)
-							// debugger
-							trunc.setFullYear(untrunc.getFullYear());
-							trunc.setMonth(untrunc.getMonth());
-							trunc.setDate(untrunc.getDate());
-							var ts = trunc.getTime();
-							
-							var add = true;
-							datesFull.forEach(function(d){
-								if (d[0]==ts) {
-									d[1]++;
-									add = false;
-								}
-							})
-							if (add) datesFull.push([ts,1]);
-
-						})
-
-						// debugger
-
-						$scope.datesFull = datesFull;
-					}
 				})
-				.error(function(err,status){
+				.catch(function(err,status){
 
 				})
 			}

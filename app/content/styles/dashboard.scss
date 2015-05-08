@@ -1,0 +1,21 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+body .app-content{
+
+	.range-select{
+		margin-bottom: 0px;
+	}
+
+	.map-container{
+		.panel-heading{
+			button{
+				margin-left: -3px;
+			}
+		}
+	}
+
+
+}
