@@ -60,6 +60,15 @@
 			  	          tooltip: true,
 			  	          tooltipOpts: { content: '%s: %p.0%' }
 			  	};
+			  	$scope.ageOptions = {                
+	                colors: [ '#23b7e5'],
+	                series: { shadowSize: 2 },
+	                xaxis:{ font: { color: '#ccc' } },
+	                yaxis:{ font: { color: '#ccc' }, min:0 },
+	                grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },
+	                // tooltip: true,
+	                // tooltipOpts: { content: '%s of %x.1 is %y.4',  defaultTheme: false, shifts: { x: 0, y: 20 } }
+                };
 			  	$scope.mapOptions = {
 			  		container: $('#geo-map'),            
 		            map: 'world_mill_en',
@@ -167,6 +176,12 @@
 							{label: 'Windows Phone', data: data.os.winphone},
 						];
 						$.plot('#os-chart',$scope.osData,$scope.osOptions);
+
+					//rebuild age Chart
+						$scope.ageData = [
+			                { data: data.ages, bars: { show: true, barWidth: 10, fillColor: { colors: [{ opacity: 0.2 }, { opacity: 0.4}] } } }
+						];
+						$.plot('#age-chart',$scope.ageData,$scope.ageOptions);
 
 					//rebuild plot chart
 						$scope.plotData = [
