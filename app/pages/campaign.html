@@ -59,6 +59,38 @@
 		      </div>
 		    </div>
 
+	    <!-- BRAND -->
+		    <div class="line line-dashed b-b line-lg pull-in"></div>
+		    <div class="form-group">
+		      <label class="col-sm-2 control-label">Brand</label>
+		      <div class="col-sm-10">
+		      	<select ng-options="brand.id as brand.name for brand in brands" ng-model="campaign.brand" class="form-control m-b" ng-required="true"></select>
+		      </div>
+		    </div>
+
+		<!-- IMAGE -->
+			<div class="line line-dashed b-b line-lg pull-in"></div>
+			<div class="form-group">
+			  <div class="col-sm-2">
+			  	<label class="col-sm-12 control-label no-padding">Seleziona un'immagine</label>
+			  	<input class="col-sm-12 no-padding" type="file" id="fileInput" />
+			  </div>
+			  <div class="col-sm-6">
+			    <div class="col">
+			      <div class="wrapper-sm b-a bg-white m-r-xs m-b-xs">
+			        <div class="bg-light" style="height:320px">
+			          <img-crop 
+			            image="myImage" 
+			            result-image="myCroppedImage"
+			            result-image-size="160"
+			            area-type="square"
+			          ></img-crop>
+			        </div>
+			      </div>
+			    </div>
+			  </div>
+			</div>
+
 	      <div class="line line-dashed b-b line-lg pull-in"></div>
 	      <div class="form-group">
 	        <div class="col-sm-4 col-sm-offset-2">
