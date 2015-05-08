@@ -44,8 +44,9 @@
 	                      headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
 	                      file: blob, // single file or a list of files. list is only for html5,
 	                    }).success(function(data, status, headers, config) {
-	                        // if (status==200){
-					        // }
+	                        if (status==200){
+	                        	$scope.brand.image = data;
+					        }
 					        $location.path('/brands');
 	                    });
 					}
