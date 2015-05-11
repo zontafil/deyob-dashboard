@@ -162,6 +162,35 @@
 					$scope.countries = data.countries;
 					$scope.scanTotal = data.total;
 
+					//build countries and cities data
+						var countries = {}, cities = {};
+						if (!!data.locations) data.locations.forEach(function(loc){
+							if (!countries[loc.countryCode]){
+								countries[loc.countryCode] = {
+									countryCode:loc.countryCode,
+									country: loc.country,
+									value: 1
+								}
+							}
+							else countries[loc.countryCode].value++;
+
+							if (!cities[loc.name]){
+								cities[loc.name] = {
+									name:loc.name,
+									value: 1
+								}
+							}
+							else cities[loc.name].value++;
+						})
+
+						$scope.countries = [], $scope.cities = [];
+						for (var i in countries){
+							$scope.countries.push(countries[i]);
+						}
+						for (var i in cities){
+							$scope.cities.push(cities[i]);
+						}
+
 					//rebuild gender Chart
 						$scope.genderData = [ 
 							{label: 'Uomo', data: data.male},
