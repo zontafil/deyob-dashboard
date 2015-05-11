@@ -15,8 +15,7 @@
 				replace: 'true',
 				template: "<div class='alert alert-message alert-{{message.type}}' ng-class='{&quot;active&quot;:!!message.text}'>"+
 					'<span ng-show="!!message.text" type="{{message.type}}" close="closeAlert($index)">{{message.text}}</span>'+
-					'<span ng-show="!!message.errorCode"> (<strong>{{message.errorCode}}</strong>)</span>',
-				link: link
+					'<span ng-show="!!message.errorCode"> (<strong>{{message.errorCode}}</strong>)</span>'
 			};
 
 			return directive;
