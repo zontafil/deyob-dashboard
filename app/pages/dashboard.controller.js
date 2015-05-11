@@ -201,6 +201,7 @@
 							$scope.map = $('#geo-map').vectorMap('get','mapObject');
 							$scope.map.removeAllMarkers();
 							$scope.map.addMarkers(data.locations);
+							$scope.mapOptions.markers = data.locations;
 						}
 
 				})
