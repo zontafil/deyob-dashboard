@@ -3,17 +3,20 @@
 		.module('app')
 		.controller('Campaign',Campaign);
 
-		Campaign.$inject = ['$scope','$routeParams','$location', 'campaignModel', 'campaignTypeModel', 'userModel', 'Upload', 'config'];
+		Campaign.$inject = ['$scope','$routeParams','$location', 'campaignModel', 'userModel', 'Upload', 'config'];
 
-		function Campaign($scope,$routeParams,$location, campaignModel, campaignTypeModel, userModel, Upload, config){
+		function Campaign($scope,$routeParams,$location, campaignModel, userModel, Upload, config){
 			initialize();
 
+			$scope.baseUrlAssets = config.API.baseUrlAssets;
 			$scope.myImage='';
 			$scope.myCroppedImage='';
+			$scope.imageEdited = false;
 			$scope.dtStart = new Date();
 			$scope.dtStop = new Date();
 			$scope.campaign = {};
 			$scope.save = save;
+			$scope.campaignTypes = config.campaignTypes;
 			$scope.format = 'dd.MM.yyyy';
 			$scope.openDateStart = openDateStart;
 			$scope.openDateStop = openDateStop;
@@ -40,17 +43,21 @@
 
 			function save(){
 				var id;
+
+				//rebuild typeName
+				config.campaignTypes.forEach(function(type){
+					if (type.type==$scope.campaign.type) $scope.campaign.typeName = type.typeName;
+				})
+
+
 				if ((id=$routeParams.id)!='new'){
 					campaignModel.save($scope.campaign)
-					.then(function(){
-						$location.path('/campaigns');
-					})
+					.then(postSave);
 				}
 				else{
 					campaignModel.create($scope.campaign)
 					.then(function(campaign){
 						$scope.campaign = campaign;
-						// userModel.bindOne($scope,'brand', brand.id);
 						postSave();
 					})					
 				}
@@ -58,7 +65,7 @@
 
 			function postSave(){
 				//upload image
-				if (!!$scope.myCroppedImage){
+				if  (($scope.imageEdited) && (!!$scope.myCroppedImage)){
                 	var blob = dataURItoBlob($scope.myCroppedImage)
                     Upload.upload({
                       url: config.API.baseUrl+'campaign/'+$scope.campaign.id+'/image', // upload.php script, node.js route, or servlet url
@@ -81,6 +88,7 @@
 			  var reader = new FileReader();
 			  reader.onload = function (evt) {
 			    $scope.$apply(function($scope){
+			    	$scope.imageEdited = true;
 			      $scope.myImage=evt.target.result;
 			    });
 			  };
@@ -111,8 +119,6 @@
 				userModel.ejectAll();
 				userModel.findAll({role:'brand'});
 				userModel.bindAll($scope,'brands');
-				campaignTypeModel.findAll();
-				campaignTypeModel.bindAll($scope,'campaignTypes');
 
 				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
 

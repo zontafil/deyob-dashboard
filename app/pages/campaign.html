@@ -28,7 +28,7 @@
 	        <label class="col-sm-2 control-label">Data di inizio</label>
 	        <div class="col-sm-10">
 	          <div class="input-group w-md">
-	            <input type="text" class="form-control" datepicker-popup="{{format}}" ng-model="campaign.dateStart" is-open="openedStart" datepicker-options="dateOptions" ng-required="true" close-text="Close" />
+	            <input type="text" class="form-control" datepicker-popup="{{format}}" ng-model="campaign.dateStart" is-open="openedStart" datepicker-options="dateOptions" close-text="Close" />
 	            <span class="input-group-btn">
 	              <button type="button" class="btn btn-default" ng-click="openDateStart($event)"><i class="glyphicon glyphicon-calendar"></i></button>
 	            </span>
@@ -41,7 +41,7 @@
 	        <label class="col-sm-2 control-label">Data di fine</label>
 	        <div class="col-sm-10">
 	          <div class="input-group w-md">
-	            <input type="text" class="form-control" datepicker-popup="{{format}}" ng-model="campaign.dateEnd" is-open="openedStop" datepicker-options="dateOptions" ng-required="true" close-text="Close" />
+	            <input type="text" class="form-control" datepicker-popup="{{format}}" ng-model="campaign.dateEnd" is-open="openedStop" datepicker-options="dateOptions" close-text="Close" />
 	            <span class="input-group-btn">
 	              <button type="button" class="btn btn-default" ng-click="openDateStop($event)"><i class="glyphicon glyphicon-calendar"></i></button>
 	            </span>
@@ -55,7 +55,7 @@
 		    <div class="form-group">
 		      <label class="col-sm-2 control-label">Tipologia</label>
 		      <div class="col-sm-10">
-		      	<select ng-options="type.id as type.name for type in campaignTypes" ng-model="campaign.type" class="form-control m-b" ng-required="true">{{type.name}}</select>
+		      	<select ng-options="type.type as type.typeName for type in campaignTypes" ng-model="campaign.type" class="form-control m-b" ng-required="true">{{campaignType.typeName}}</select>	
 		      </div>
 		    </div>
 
@@ -69,6 +69,14 @@
 		    </div>
 
 		<!-- IMAGE -->
+			<div class="form-group" ng-if="!!campaign.image" >
+			  <label class="col-sm-2 control-label">Immagine</label>
+			  <div class="col-sm-4">
+					<img ng-src="{{baseUrlAssets}}{{campaign.image}}">
+			  </div>
+			</div>
+
+		<!-- IMAGE CROP -->
 			<div class="line line-dashed b-b line-lg pull-in"></div>
 			<div class="form-group">
 			  <div class="col-sm-2">

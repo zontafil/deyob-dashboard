@@ -1,7 +1,24 @@
-<div id="campaigns-page" class="wrapper-md">
+<div id="campaigns-page">
+
+	<div class="option-bar-container">
+		<div ng-class="{'active': gridApi.selection.getSelectedRows().length}" class="option-bar bg-light lter b-b wrapper-md">
+			<div class="option-bar-content">
+	  			<li ng-click="deleteSelected()">
+	  				<i class="glyphicon glyphicon-remove"></i>
+	  				<span>Elimina</span>
+	  			</li>
+	  			<li ng-click="editSelected()">
+	  				<i class="glyphicon glyphicon-edit"></i>
+	  				<span>Modifica</span>
+	  			</li>
+	  		</div>
+		</div>
+	</div>
 	
-	<div class="table-responsive">
-	  <div ui-grid="gridOptions" ui-grid-exandable ui-grid-selection aui-grid-resize-columns class="grid"></div>
+	<div class="wrapper-md">
+		<div class="table-responsive">
+		  <div ui-grid="gridOptions" ui-grid-exandable ui-grid-selection aui-grid-resize-columns class="grid"></div>
+		</div>
 	</div>
 
 </div>
