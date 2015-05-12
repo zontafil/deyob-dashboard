@@ -41,9 +41,14 @@ body .app-content{
 			right: -30px;
 		}
 	}
-	.center select, .right select{
-		width: auto;
-		padding-left: 35px;
+	.center, .right{
+		select,input{
+			width: auto;
+			padding-left: 35px;
+			&:hover{
+				cursor: default;
+			}
+		}
 	}
 
 	.id-range{

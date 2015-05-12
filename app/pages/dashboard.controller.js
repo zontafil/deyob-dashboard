@@ -7,6 +7,8 @@
 
 		function Dashboard($scope,$http, config, dashboardModel,campaignModel, security){
 
+
+			$scope.myDateRange = { "startDate": "2015-05-11T22:00:00.000Z", "endDate": "2015-05-11T22:00:00.000Z" };
 			$scope.filter = {};
 			$scope.campaign = 'all';
 			$scope.range = 'day';
@@ -32,9 +34,21 @@
 			$scope.locations = [];
 			$scope.changeMap = changeMap;
 
+			// DATE RAGE PICKER OPTIONS
+				$scope.datePickerOptions = {
+					ranges: {
+				           'Oggi': [moment(), moment()],
+				           'Ieri': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+				           'Ultimi 7 giorni': [moment().subtract(6, 'days'), moment()],
+				           'Ultimi 30 giorni': [moment().subtract(29, 'days'), moment()],
+				           'Ultimo anno': [moment().subtract(1, 'year').startOf('month'), moment().endOf('month')]
+					},
+				}
+
 
 			//CHARTS OPTIONS
 				$scope.genderData = [];
+				$scope.newUserData = [];
 				$scope.osData = [];
 				$scope.plotData = [];
 		  	    $scope.plotOptions = {
@@ -102,7 +116,7 @@
 
 				$scope.$watch('range',function(newv,oldv){
 					if (newv!=oldv) {
-						$scope.filter.range = rangeToTime(newv);
+						$scope.filter.range = rangeObjToTime(newv);
 						loadStats($scope.filter);
 					}
 				})
@@ -150,6 +164,9 @@
 
 				return time;
 			}
+			function rangeObjToTime(range){
+				return (range.startDate.getTime()+'-'+range.endDate.getTime());
+			}
 
 			function loadStats(filter){
 
@@ -190,6 +207,13 @@
 						for (var i in cities){
 							$scope.cities.push(cities[i]);
 						}
+
+					//rebuild new User Chart
+						$scope.newUserData = [ 
+							{label: 'nuovi utenti', data: data.totalNew},
+							{label: 'utenti di ritorno', data: data.totalReturning},
+						];
+						$.plot('#new-user-chart',$scope.newUserData,$scope.genderOptions);
 
 					//rebuild gender Chart
 						$scope.genderData = [ 

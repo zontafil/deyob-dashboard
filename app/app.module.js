@@ -30,5 +30,6 @@
       'ngImgCrop',
       'ngFileUpload',
       // 'ui.utils',
+      'daterangepicker'
     ])
 })();
