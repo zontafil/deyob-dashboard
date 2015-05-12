@@ -215,7 +215,7 @@
 					//rebuild plot chart
 						$scope.plotData = [
 			  	          { data: data.dates, label: 'Scansioni totali', points: { show: true }, lines: { show: true, fill: true, fillColor: { colors: [{ opacity: 0.1 }, { opacity: 0.1}] } } }, 
-			  	          { data: data.dates, label: 'Nuovi utenti', points: { show: true, radius: 4 } }
+			  	          { data: data.datesNew, label: 'Nuovi utenti', points: { show: true, radius: 4 }, lines: { show: true, fill: true, fillColor: { colors: [{ opacity: 0.1 }, { opacity: 0.1}] } } }
 			  	        ];
 						if ($scope.range=='day') $scope.plotOptions.xaxis.minTickSize = [1,'hour'];
 						else $scope.plotOptions.xaxis.minTickSize = [1,'day'];
