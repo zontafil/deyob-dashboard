@@ -45,6 +45,13 @@
             roles: ['admin','brand']
           }
         })
+        .when('/codes/export', {
+          templateUrl: 'pages/codesExport.html',
+          controller: 'CodesExport',
+          data:{
+            roles: ['admin','brand']
+          }
+        })
         .when('/codes/new', {
           templateUrl: 'pages/codesNew.html',
           controller: 'CodesNew',
