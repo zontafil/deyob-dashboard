@@ -34,20 +34,20 @@
 			function doBulk(){
 				var codeParams = $scope.codeParams;
 				var recordsToUpdate = $scope.codeParams.idEnd - $scope.codeParams.idBegin +1;
-				if ((!!codeParams.campaign)){
+				if ((!!codeParams.campaign) || (!!codeParams.brand) || (!!codeParams.link)){
 					$http.post(config.API.baseUrl+'code/bulk',codeParams)
 					.success(function(data,status){
-						if (status==200) $scope.alert = {type:'success',msg:data.records+' codici aggiornati con successo'};
-						else $scope.alert = {type:'warning',msg:data.records+' di '+recordsToUpdate+' aggiornati con successo'};
+						if (status==200) $scope.alert = {type:'success',text:data.records+' codici aggiornati con successo'};
+						else $scope.alert = {type:'warning',text:data.records+' di '+recordsToUpdate+' aggiornati con successo'};
 					})
 					.error(function(err,status){
-						$scope.alert = {type:'warning',msg:'Errore: '+err};
+						$scope.alert = {type:'warning',text:'Errore: '+err};
 					})	
 				}
 				else{
 					$scope.alert = {
 						type: 'warning',
-						msg: 'Nessuna azione richiesta. 0 codici aggiornati'
+						text: 'Nessuna azione richiesta. 0 codici aggiornati'
 					}
 				}
 			}
