@@ -3,9 +3,11 @@
 		.module('app')
 		.controller('Codes',Codes);
 
-		Codes.$inject = ['$scope','codeModel', 'campaignModel','userModel', 'security', '$timeout'];
+		Codes.$inject = ['$scope','codeModel', 'campaignModel','userModel', 'security', '$q'];
 
-		function Codes($scope,codeModel, campaignModel,userModel, security, $timeout){
+		function Codes($scope,codeModel, campaignModel,userModel, security, $q){
+
+			$scope.deleteSelected = deleteSelected;
 
 			$scope.gridOptions = {
 			  enableFiltering: true,
@@ -14,9 +16,6 @@
 			  headerHeight: 77,
 			  offsetTop: 75,
 			  enableRowSelection: true,
-			  // enableRowHeaderSelection: false,
-			  // enableSelectAll: true,
-			  // selectionRowHeaderWidth: 35,
 			  multiSelect: true,
 			  showGridFooter: true,
 			  onRegisterApi: onRegisterApi,
@@ -24,13 +23,11 @@
 			    { name: 'ID', field:'id' },
 			    { name: 'Tracking Code',field: 'trackingCode' },
 			    { name: 'Scan',field:'scan' },
+			    { name: 'Azione',field:'action' },
 			    { name: 'Campagna',field:'campaignObj.name' },
 			  ],
 			  data: []
 			};
-
-			// $scope.gridOptions.modifierKeysToMultiSelect = true;
-			// $scope.gridOptions.noUnselect = true;
 
 			initialize();
 
@@ -40,6 +37,13 @@
 			      gridApi.selection.on.rowSelectionChanged($scope,function(row){});
 
 			 };
+
+			 function deleteSelected(){
+			 	var sel = $scope.gridApi.selection.getSelectedRows();
+			 	if (!!sel) sel.forEach(function(item){
+			 		
+			 	})
+			 }
 
 			function initialize(){
 
