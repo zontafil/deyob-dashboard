@@ -4,6 +4,8 @@
           http: true
         },
         API:{
+          // baseUrl: 'http://localhost:1337/apiv1/',
+          // baseUrlAssets: 'http://localhost:1337/apiv1/store/',
           baseUrl: 'http://52.11.63.46:14050/apiv1/',
           baseUrlAssets: 'http://52.11.63.46:14050/',
           idAttribute: 'id',
@@ -20,7 +22,25 @@
         },
         aside:{
           folded: false
-        }
+        },
+        campaignTypes:[
+          {
+            type: 1,
+            typeName: 'lotteria'
+          },
+          {
+            type: 3,
+            typeName: 'raccolta punti'
+          },
+          {
+            type: 4,
+            typeName: 'acquisto prodotti'
+          },
+          {
+            type: 2,
+            typeName: 'instant win'
+          },
+        ]
     }
 
     angular
