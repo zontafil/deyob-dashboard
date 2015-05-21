@@ -108,9 +108,9 @@
 					var match = link.match(regExp);
 					var videoId = match[7];
 					if (match&&match[7].length==11){
-						var embedLink = '//www.youtube.com/embed/'+videoId;
+						var embedLink = 'https://www.youtube.com/embed/'+videoId;
 						var thumb = 'http://img.youtube.com/vi/'+videoId+'/mqdefault.jpg';
-						return '<iframe dimension-from-context dimension-config="{{dimensionConfig}}" ng-src="{{video.embedLink}}" frameborder="0" allowfullscreen></iframe>';
+						return '<iframe src="'+embedLink+'" frameborder="0" allowfullscreen></iframe>';
 					}
 					else return '';
 				}
