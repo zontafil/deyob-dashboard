@@ -20,10 +20,10 @@
 			  showGridFooter: true,
 			  onRegisterApi: onRegisterApi,
 			  columnDefs: [
-			    { name: 'ID', field:'id' },
+			    { name: 'ID', field:'id', width: 150},
 			    { name: 'Tracking Code',field: 'trackingCode' },
-			    { name: 'Scan',field:'scan' },
-			    { name: 'Azione',field:'action' },
+			    { name: 'Scan',field:'scanTick', cellTemplate: '<div class="cell-center" ng-bind-html="COL_FIELD"></div>', width: 80},
+			    { name: 'Azione',field:'actionTick', cellTemplate: '<div class="cell-center" ng-bind-html="COL_FIELD"></div>', width: 80},
 			    { name: 'Campagna',field:'campaignObj.name' },
 			  ],
 			  data: []
@@ -58,6 +58,12 @@
 				codeModel.findAll()
 				.then(function(codes){
 					codes.forEach(codePopulate);
+					codes.forEach(function(code){
+						if (!!code.action) code.actionTick = '&#10004;';
+						else code.actionTick = '';
+						if (!!code.scan) code.scanTick = '&#10004;';
+						else code.scanTick = '';
+					})
 					$scope.gridOptions.data = codes;
 				});
 			}
