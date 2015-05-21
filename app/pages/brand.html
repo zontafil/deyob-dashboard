@@ -53,44 +53,46 @@
 	        </div>
 	      </div>
 
-	      <div class="form-group" ng-if="!!brand.image" >
-	        <label class="col-sm-2 control-label">Immagine</label>
-	        <div class="col-sm-4">
-	      		<img ng-src="{{baseUrlAssets}}{{brand.image}}">
-	        </div>
-	      </div>
+	      <!-- IMAGE -->
+		      <div class="line line-dashed b-b line-lg pull-in"></div>
+		      <div class="form-group">
+		        <div class="col-sm-2">
+		        	<label class="col-sm-12 control-label no-padding">Seleziona un'immagine</label>
+		        	<input class="col-sm-12 no-padding" type="file" id="fileInput" />
+		        </div>
+
+		        <!-- IMAGE CROP -->
+		        <div class="col-sm-6" ng-show="imageEdited">
+		          <div class="col">
+		            <div class="wrapper-sm b-a bg-white m-r-xs m-b-xs">
+		              <div class="bg-light" style="height:320px">
+		                <img-crop 
+		                  image="myImage" 
+		                  result-image="myCroppedImage"
+		                  result-image-size="160"
+		                  area-type="square"
+		                ></img-crop>
+		              </div>
+		            </div>
+		          </div>
+		        </div>
+
+		        <!-- EXISTING IMAGE -->
+		        <div class="col-sm-4" ng-show="!imageEdited && brand.image">
+		      		<img ng-src="{{baseUrlAssets}}{{brand.image}}">
+		        </div>
+
+		      </div>
 
 
-
-	      <div class="line line-dashed b-b line-lg pull-in"></div>
-	      <div class="form-group">
-	        <div class="col-sm-2">
-	        	<label class="col-sm-12 control-label no-padding">Seleziona un'immagine</label>
-	        	<input class="col-sm-12 no-padding" type="file" id="fileInput" />
-	        </div>
-	        <div class="col-sm-6">
-	          <div class="col">
-	            <div class="wrapper-sm b-a bg-white m-r-xs m-b-xs">
-	              <div class="bg-light" style="height:320px">
-	                <img-crop 
-	                  image="myImage" 
-	                  result-image="myCroppedImage"
-	                  result-image-size="160"
-	                  area-type="square"
-	                ></img-crop>
-	              </div>
-	            </div>
-	          </div>
-	        </div>
-	      </div>
-
-	      <div class="line line-dashed b-b line-lg pull-in"></div>
-	      <div class="form-group">
-	        <div class="col-sm-4 col-sm-offset-2">
-	          <button type="submit" class="btn btn-default">Annulla</button>
-	          <button type="submit" class="btn btn-primary">Salva Cambiamenti</button>
-	        </div>
-	      </div>
+		  <!-- SUBMIT BUTTONS -->
+		      <div class="line line-dashed b-b line-lg pull-in"></div>
+		      <div class="form-group">
+		        <div class="col-sm-4 col-sm-offset-2">
+		          <button type="submit" class="btn btn-default">Annulla</button>
+		          <button type="submit" class="btn btn-primary">Salva Cambiamenti</button>
+		        </div>
+		      </div>
 
 	    </form>
 	   </div>

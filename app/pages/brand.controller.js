@@ -11,6 +11,7 @@
 			$scope.save = save;
 			$scope.myImage='';
 			$scope.myCroppedImage='';
+			$scope.imageEdited = false;
 			$scope.baseUrlAssets = config.API.baseUrlAssets;
 			$scope.invalidId = false;
 			$scope.brand = {};
@@ -61,6 +62,7 @@
 			  var reader = new FileReader();
 			  reader.onload = function (evt) {
 			    $scope.$apply(function($scope){
+			      $scope.imageEdited = true;
 			      $scope.myImage=evt.target.result;
 			    });
 			  };
