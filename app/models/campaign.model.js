@@ -9,12 +9,12 @@
 
             return DS.defineResource({
                 name: 'campaign',
-                belongsTo:{
-                    campaignType:{
-                        localField: 'typeObj',
-                        localKey: 'type',
+                hasMany:{
+                    awards:{
+                        localField: 'awards',
                     }
-                },
+                }
+
             });
         }
 })();

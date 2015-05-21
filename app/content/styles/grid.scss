@@ -1,0 +1,12 @@
+// bower:scss
+// endbower
+
+@import 'vars';
+
+.ui-grid{
+	.cell-center{
+		height: 100%;
+		text-align: center;
+		line-height: 38px;
+	}
+}
