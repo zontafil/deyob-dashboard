@@ -1,4 +1,9 @@
 form{
+
+	img{
+		max-height: 200px;
+	}
+	
 	.no-padding{
 		padding: 0px;
 	}
@@ -21,7 +26,68 @@ form{
 	   margin-top: 5px;
 	}
 
+	.submit-buttons{
+		.pull-right{
+			text-align: right;
+		}
+	}
+
 	.action-image-crop{
 		margin-top: 20px;
+	}
+
+	.premi-list{
+		.premio-container{
+			padding-left: 0px;
+		}
+		.premio{
+			position: relative;
+			padding: 0px;
+			border: 1px solid #ddd;
+
+			.award-name{
+				padding: 10px;
+			}
+			.award-content{
+				position: absolute;
+				top: 0px;
+				left: 0px;
+				width: 100%;
+				background-color: rgba(0,0,0,0.3);
+				color: white;
+				font-weight: bold;
+			}
+			.award-actions{
+				padding: 10px;
+				i{
+					color: #ddd;
+					padding-left: 2px;
+					padding-right: 2px;
+				}
+				i:hover{
+					cursor: pointer;
+				}
+				i.glyphicon-trash:hover{
+					color: red;
+				}
+				i.glyphicon-edit:hover{
+					color: #19a9d5;
+				}
+			}
+		}
+		.add-award{
+			margin-top: 10px;
+		}
+		.premio{
+			img{
+				width: 100%;
+			}
+		}
+	}
+}
+
+#edit-award-modal{
+	img{
+		max-height: 200px;
 	}
 }

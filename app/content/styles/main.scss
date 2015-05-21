@@ -89,19 +89,20 @@ body .app-content{
 		}		
 	}
 
-	.custom-error{
-		display: block;
-		clear: both;
-		margin-left: 17%;
-		padding-top: 10px;
-		padding-left: 15px;
-		padding-bottom: 8px;
-		color: red;
-		display: none;
-	}
-	.submitted .custom-error{
-		display: block;
-	}
+}
+
+.custom-error{
+	display: block;
+	clear: both;
+	margin-left: 17%;
+	padding-top: 10px;
+	padding-left: 15px;
+	padding-bottom: 8px;
+	color: red;
+	display: none;
+}
+.submitted .custom-error{
+	display: block;
 }
 
 body.unauthenticated{
