@@ -113,7 +113,7 @@
 				    byteNumbers[i] = byteCharacters.charCodeAt(i);
 				}
 				var byteArray = new Uint8Array(byteNumbers);
-				return blob = new Blob([byteArray], {type: mimeString});
+				return new Blob([byteArray], {type: mimeString});
 			}
 
 			function deleteAward(award){
