@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('News',News);
 
-		News.$inject = ['$scope','config', 'newsModel','logService','lodash','newsModel','imagenewsModel','Upload'];
+		News.$inject = ['$scope','config', 'newsModel','logService','lodash','imagenewsModel','Upload'];
 
-		function News($scope,config, newsModel,logService,_,newsModel,imagenewsModel,Upload){
+		function News($scope,config, newsModel,logService,_,imagenewsModel,Upload){
 
 			$scope.showDetail = false;
 			$scope.isNew = false;
