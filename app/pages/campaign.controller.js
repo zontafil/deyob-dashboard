@@ -183,11 +183,14 @@
 						id:id,
 						populate: 'awards,brand'
 					})
-					.then(function(campaign){
-						awardModel.ejectAll();
-						if (!!campaign) campaign.awards.forEach(function(award){
-							awardModel.inject(award);
-						});
+					.then(function(campaigns){
+						if (campaigns.length){
+							var campaign = campaigns[0];
+							awardModel.ejectAll();
+							if (!!campaign) campaign.awards.forEach(function(award){
+								awardModel.inject(award);
+							});							
+						}
 					})
 					campaignModel.bindOne($scope,'campaign',id);
 					awardModel.bindAll($scope,'awards');
