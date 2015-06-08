@@ -66,6 +66,13 @@
             roles: ['admin','brand']
           }
         })
+        .when('/news', {
+          templateUrl: 'pages/news.html',
+          controller: 'News',
+          data:{
+            roles: ['admin']
+          }
+        })
         .when('/login', {
           templateUrl: 'admin/login.html',
           controller: 'Login',

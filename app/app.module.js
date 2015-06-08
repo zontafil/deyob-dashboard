@@ -31,6 +31,7 @@
       'ngFileUpload',
       // 'ui.utils',
       'daterangepicker',
-      'textAngular'
+      'textAngular',
+      'ngLodash'
     ])
 })();

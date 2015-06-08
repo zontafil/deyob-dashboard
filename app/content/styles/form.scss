@@ -36,11 +36,11 @@ form{
 		margin-top: 20px;
 	}
 
-	.premi-list{
-		.premio-container{
+	.premi-list,.news-list{
+		.premio-container,.image-container{
 			padding-left: 0px;
 		}
-		.premio{
+		.premio,.image{
 			position: relative;
 			padding: 0px;
 			border: 1px solid #ddd;
@@ -48,7 +48,7 @@ form{
 			.award-name{
 				padding: 10px;
 			}
-			.award-content{
+			.award-content,.image-content{
 				position: absolute;
 				top: 0px;
 				left: 0px;
@@ -57,7 +57,7 @@ form{
 				color: white;
 				font-weight: bold;
 			}
-			.award-actions{
+			.award-actions,.image-actions{
 				padding: 10px;
 				i{
 					color: #ddd;

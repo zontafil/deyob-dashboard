@@ -1,0 +1,52 @@
+#news-page{
+	.sidebar{
+		width: 200px;
+		position: absolute;
+		bottom: 0px;
+		top: 56px;
+		  background: #fafafa;
+
+		.add{
+			padding: 15px;
+			border-bottom: 1px solid #23b7e5!important;
+			text-align: center;
+			span{
+				margin-left: 2px;
+				font-size: 16px;
+			}
+			&:hover{
+				cursor: pointer;
+			}
+		}
+		.add.active{
+			background-color: #23b7e5;
+			color: white;
+		}
+		.news{
+			padding: 15px 15px;
+			border-bottom: 1px solid #eee;	
+			cursor: pointer;
+		}
+		.news.active{
+			background-color: #23b7e5;
+			color: white;
+		}
+	}
+	#fileInput{
+		width: 100px;
+		margin-bottom: 15px;
+	}
+	.add-image{
+		.col-sm-6,.col-sm-12{
+			padding-left: 0px;
+		}
+		button{
+			margin-bottom: 10px;
+		}
+	}
+	.news-detail{
+		margin-left: 200px;
+		width: calc(100% - 200px);
+		padding-top: 15px;
+	}
+}

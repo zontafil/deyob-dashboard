@@ -22,7 +22,8 @@
                     "campagne": "Campagne",
                     "produzione": "Produzione",
                     "milestone": "Milestone",
-                    "release": "Release"
+                    "release": "Release",
+                    "news": "Notizie"
                 }
 
 
