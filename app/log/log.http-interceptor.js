@@ -33,7 +33,7 @@
                 if (response.status=='401') logService.log.error('401: Unauthorized');
                 if (response.status=='404') logService.log.error('404: Resource not found');
                 else if (response.status=='500') logService.log.error('Errore del server');
-                else if (response.status!="200") logService.log.error('Errore del server: '+response.data);
+                else if ((response.status!="200") && (response.status!="201")) logService.log.error('Errore del server: '+response.data);
                 return response;
             },
             responseError: function(res){
