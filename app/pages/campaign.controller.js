@@ -48,8 +48,11 @@
 			function save(){
 				var id;
 
+				var brand = (typeof $scope.campaign.brand == 'object') ? $scope.campaign.brand.id : $scope.campaign.brand;
+
 				delete $scope.campaign.brand;
 				delete $scope.campaign.awards;
+				if (!!brand) $scope.campaign.brand = brand;
 
 				//rebuild typeName
 				config.campaignTypes.forEach(function(type){
@@ -181,11 +184,14 @@
 					//fetch campaign
 					campaignModel.findAll({
 						id:id,
-						populate: 'awards,brand'
+						// populate: 'awards,brand'
 					})
 					.then(function(campaigns){
 						if (campaigns.length){
 							var campaign = campaigns[0];
+
+							if (typeof campaign.brand == 'object') campaign.brand = campaign.brand.id;
+
 							awardModel.ejectAll();
 							if (!!campaign) campaign.awards.forEach(function(award){
 								awardModel.inject(award);

@@ -40,7 +40,7 @@
 				if (security.user.role=='admin'){
 					$scope.gridOptions.columnDefs.push({
 						name: 'Brand',
-						field: 'brandObj.name'
+						field: 'brand.name'
 					})
 				}
 
@@ -48,7 +48,7 @@
 				campaignModel.findAll()
 				.then(function(campaigns){
 					$scope.gridOptions.data = campaigns;
-					campaigns.forEach(campaignPopulate);
+					// campaigns.forEach(campaignPopulate);
 				})
 			}
 

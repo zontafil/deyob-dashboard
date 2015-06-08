@@ -28,6 +28,10 @@
 				var method = ($routeParams.id=='new') ? 'post': 'put';
 				var id = $scope.brand.id || '';
 
+				for (var i in $scope.brand){
+					if (!$scope.brand[i]) delete $scope.brand[i];
+				}
+
                 Upload.upload({
                   url: config.API.baseUrl+'user/'+id,
                   method: method,
@@ -36,10 +40,8 @@
                   fields: $scope.brand
                 }).success(function(data, status, headers, config) {
                     if (status==200){
-                    	debugger
                     	userModel.inject(data);
 			        }
-			        else debugger
 			        $location.path('/brands');
                 });
 
@@ -91,7 +93,6 @@
 				}
 
 				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
-
 			}
 		}
 })();
