@@ -8,7 +8,6 @@
 		function Campaign($scope,$routeParams,$location, campaignModel, userModel, Upload, config, $modal, awardModel){
 			initialize();
 
-			$scope.baseUrlAssets = config.API.baseUrlAssets;
 			$scope.myImage='';
 			$scope.myCroppedImage='';
 			$scope.imageEdited = false;
@@ -46,7 +45,7 @@
 
 
 			function save(){
-				var id;
+				var id = $routeParams.id;
 
 				var brand = (typeof $scope.campaign.brand == 'object') ? $scope.campaign.brand.id : $scope.campaign.brand;
 
@@ -59,8 +58,7 @@
 					if (type.type==$scope.campaign.type) $scope.campaign.typeName = type.typeName;
 				})
 
-
-				if ((id=$routeParams.id)!='new'){
+				if (id!='new'){
 					campaignModel.save($scope.campaign)
 					.then(postSave);
 				}
@@ -186,9 +184,8 @@
 						id:id,
 						// populate: 'awards,brand'
 					})
-					.then(function(campaigns){
-						if (campaigns.length){
-							var campaign = campaigns[0];
+					.then(function(campaign){
+						if (!!campaign){
 
 							if (typeof campaign.brand == 'object') campaign.brand = campaign.brand.id;
 

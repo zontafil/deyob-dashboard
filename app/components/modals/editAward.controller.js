@@ -12,7 +12,6 @@
             $scope.imageEdited = false;
             $scope.formImage = '';
             $scope.formCroppedImage = '';
-            $scope.baseUrlAssets = config.API.baseUrlAssets;
             $scope.initialize = initialize;
 
             $scope.ok = function (valid) {
