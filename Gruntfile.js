@@ -34,7 +34,7 @@ module.exports = function (grunt) {
     watch: {
       bower: {
         files: ['bower.json'],
-        tasks: ['wiredep']
+        // tasks: ['wiredep']
       },
       js: {
         files: ['<%= yeoman.app %>/{,*/}*.js'],
@@ -423,6 +423,15 @@ module.exports = function (grunt) {
           cwd: 'bower_components/font-awesome',
           src: 'fonts/*',
           dest: '<%= yeoman.dist %>'
+        },
+        {
+          expand: true,
+          cwd: 'bower_components/angular-ui-grid',
+          src: [
+            "*.ttf",
+            "*.woff"
+          ],
+          dest: '<%= yeoman.dist %>/styles/'
         },
         {
           expand: true,
