@@ -94,7 +94,7 @@
 
 			  <!-- EXISTING IMAGE -->
 				  <div class="col-sm-4" ng-show="!imageEdited">
-						<img ng-src="{{baseUrlAssets}}{{campaign.image}}">
+						<img ng-src="{{campaign.image}}">
 				  </div>
 			  
 			</div>
@@ -108,7 +108,7 @@
 			  		<div class="col-xs-12">
 					  <div ng-repeat="award in awards" class="col-sm-3 col-xs-6 premio-container">
 					  	<div class="premio">
-							<img ng-show="!!award.image" ng-src="{{baseUrlAssets}}{{award.image}}">
+							<img ng-show="!!award.image" ng-src="{{award.image}}">
 							<img ng-if="!award.image" src="/content/images/award_placeholder.jpg">
 							<div class="award-content">
 								<div class="award-actions pull-right">
