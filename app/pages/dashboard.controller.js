@@ -16,6 +16,24 @@
 			$scope.lastCodesView = false; //true if we are viewing last codes instead of general stats
 			$scope.changeMap = changeMap;
 
+			// LAST CODES TABLE OPTIONS
+				$scope.gridOptions = {
+				  rowHeight: 40,
+				  enableRowHeaderSelection: false,
+				  columnDefs: [
+				    { name: '',field:'user.image',cellTemplate:"<img class='user-image' ng-src='{{COL_FIELD}}'/>", width: 40},
+				    { name: 'Nome', field:'user.first_name' },
+				    { name: 'Cognome',field: 'user.last_name' },
+				    { name: 'Eta',field: 'user.age' },
+				    { name: 'OS',field: 'os' },
+				    { name: 'Indirizzo',field: 'street' },
+				    { name: 'Citta',field: 'location' },
+				    { name: 'Campagna',field: 'campaign.name' },
+				    { name: 'Data',field:'scanDate',cellTemplate:"<span>{{COL_FIELD | amDateFormat:'DD/MM/YY HH:mm'}}</span>"},
+				  ],
+				  data: []
+				};
+
 			// DATE RAGE PICKER OPTIONS
 				$scope.datePickerOptions = {
 					ranges: {
@@ -88,6 +106,7 @@
 		                stroke: '#23b7e5'
 		              }
 		        	},
+		        	onMarkerLabelShow: formatMapLabel
 		        };
 
 
@@ -250,8 +269,6 @@
 						}
 						else{
 							$scope.map = $('#geo-map').vectorMap('get','mapObject');
-							$scope.map.removeAllMarkers();
-							$scope.map.addMarkers(data.locations);
 							$scope.mapOptions.markers = data.locations;
 						}
 
@@ -269,6 +286,46 @@
 						if ((!!data) && (data.length)){
 							$scope.lastCodesView = true;
 
+							//group locations
+							var locationsObj = {};
+							data.forEach(function(code){
+								if ((!!code.lat) && (!!code.lng)){
+									//normalize geocodes
+									code.lat = normalizeGeo(code.lat);
+									code.lng = normalizeGeo(code.lng);
+
+									var geostring = code.lat.toString()+code.lng.toString();
+
+									if (!!locationsObj[geostring]) locationsObj[geostring].count++;
+									else locationsObj[geostring] = {
+										count: 1,
+										latLng: [
+											code.lat,
+											code.lng
+										],
+										name: "<div style='width: 100%;margin-bottom:10px;'><strong>"+code.location+"</strong></div>"
+									};
+									locationsObj[geostring].name+="<div style='width: 50%; height: 25px; float: left;'><img style='width: 20px;margin-bottom: 5px; margin-right:5px;' src='"+code.user.image+"'/>"+code.user.first_name+" "+code.user.last_name+", "+code.user.age+"</div>";
+								}
+							});
+
+							var locations = [];
+							for (var i in locationsObj){ locations.push(locationsObj[i]); }
+
+							//rebuild geo map
+							if (!$scope.map){
+								$scope.mapOptions.markers = locations;
+								$scope.map = $('#geo-map').vectorMap($scope.mapOptions);
+							}
+							else{
+								$scope.map = $('#geo-map').vectorMap('get','mapObject');
+								$scope.map.removeAllMarkers();
+								$scope.map.addMarkers(locations);
+								$scope.mapOptions.markers = locations;
+							}
+
+							//populate table
+							$scope.gridOptions.data = data;
 							
 						}
 					}
@@ -276,6 +333,23 @@
 				.error(function(data,status){
 
 				})
+			}
+
+			function normalizeGeo(geo){
+				//truncate geo to 0.05 precision.
+				//i.e.  45.5687 -> 45.55 (~10km precision)
+				geo = Math.trunc(geo*100);
+				var mod = geo % 5;
+				var geo = (mod>2) ? geo + (5-mod): geo - mod;
+				return (geo/100);
+			}
+
+			function formatMapLabel(event,label,index){
+				// debugger
+
+				if ($scope.lastCodesView) label.html('<div style="width: 400px;">'+label.text()+"</div>")
+				    // '<b>'+data.metro.names[index]+'</b><br/>'+'<b>Population:</b>'+data.metro.population[val][index]+'</br>'+'<b>Unemployment rate: </b>'+data.metro.unemployment[val][index]+'%'
+				  // );
 			}
 
 

@@ -111,11 +111,11 @@
 		    </div>
 		    <div class="panel-body">
 		      <div class="row">
-		        <div class="col-sm-8">
+		        <div ng-class="{'col-sm-8':!lastCodeView;'col-sm-12':!!lastCodeView}">
 		          <div id="geo-map" style="height:300px;"></div>
 		        </div>
 
-		        <div class="col-sm-4">
+		        <div class="col-sm-4" ng-show="!lastCodesView">
 		          <div class="h4 m-b font-thin">Città più attive</div>
 		          <div ng-repeat="city in cities | orderBy: 'value':true">
 			          <p class="m-b-xs">{{city.value}} - {{city.name}}</p>
@@ -130,6 +130,13 @@
 		    </div>
 		  </div>
 		  </div>
+
+	  <!-- LAST CODES TABLE -->
+		<div class="col-sm-12 row last-codes-table" ng-show="lastCodesView">
+			<div class="table-responsive">
+			  <div ui-grid="gridOptions" ui-grid-auto-resize ui-grid-selection class="grid"></div>
+			</div>
+		</div>
 
 
 
