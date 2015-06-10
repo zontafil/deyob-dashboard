@@ -5,18 +5,25 @@
 
 body .app-content{
 
-	.range-select{
-		margin-bottom: 0px;
-	}
+	#dashboard-page{
 
-	.map-container{
-		.panel-heading{
-			button{
-				margin-left: -3px;
+		.row{
+			margin-left: 0px;
+			margin-right: 0px;
+		}
+
+		.range-select{
+			margin-bottom: 0px;
+		}
+
+		.map-container{
+			.panel-heading{
+				button{
+					margin-left: -3px;
+				}
 			}
 		}
 	}
-
 
 
 }

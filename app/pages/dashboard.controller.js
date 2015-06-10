@@ -8,35 +8,18 @@
 		function Dashboard($scope,$http, config, dashboardModel,campaignModel, security){
 
 
-			$scope.myDateRange = { "startDate": "2015-05-11T22:00:00.000Z", "endDate": "2015-05-11T22:00:00.000Z" };
 			$scope.filter = {};
 			$scope.campaign = 'all';
 			$scope.range = 'day';
-			$scope.ranges = [
-				{
-					value:'day',
-					name:'ultimo giorno'
-				},
-				{
-					value:'week',
-					name:'ultima settimana'
-				},
-				{
-					value:'month',
-					name:'ultimo mese'
-				},
-				{
-					value:'year',
-					name:'ultimo anno'
-				}
-			];
 			$scope.scanTotal = 0;
 			$scope.locations = [];
+			$scope.lastCodesView = false; //true if we are viewing last codes instead of general stats
 			$scope.changeMap = changeMap;
 
 			// DATE RAGE PICKER OPTIONS
 				$scope.datePickerOptions = {
 					ranges: {
+				           'Ultime 100 scansioni': [new Date(-4000000), '0'],
 				           'Oggi': [moment(), moment()],
 				           'Ieri': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
 				           'Ultimi 7 giorni': [moment().subtract(6, 'days'), moment()],
@@ -87,6 +70,7 @@
 			  		container: $('#geo-map'),            
 		            map: 'world_mill_en',
 		            markers: [],
+		            zoomOnScroll: false,
 		            normalizeFunction: 'polynomial',
 		            backgroundColor: '#fff',
 		            regionStyle: {
@@ -116,15 +100,27 @@
 
 				$scope.$watch('range',function(newv,oldv){
 					if (newv!=oldv) {
-						$scope.filter.range = rangeObjToTime(newv);
-						loadStats($scope.filter);
+						if (newv.startDate)
+						if (newv.startDate<0) {
+							delete $scope.filter.range;
+							loadLastCodesStat($scope.filter,100);
+						}
+						else{
+							$scope.filter.range = rangeObjToTime(newv);
+							loadStats($scope.filter);
+						}
 					}
 				})
 				$scope.$watch('campaign',function(newv,oldv){
 					if (newv!=oldv){
 						if (newv=='all') delete $scope.filter.campaign;
 						else $scope.filter.campaign = newv;
-						loadStats($scope.filter);
+
+						if ($scope.range.startDate<0){
+							delete $scope.filter.range;
+							loadLastCodesStat($scope.filter,100);
+						}
+						else loadStats($scope.filter);
 					}
 				})
 
@@ -173,6 +169,8 @@
 				dashboardModel.ejectAll();
 				dashboardModel.findAll(filter)
 				.then(function(data){
+
+					$scope.lastCodesView = false;
 
 					data = (data.length) ? data[0] : {};
 
@@ -259,6 +257,23 @@
 
 				})
 				.catch(function(err,status){
+
+				})
+			}
+
+			function loadLastCodesStat(filter,num){
+				//load last num scans
+				$http.get(config.API.baseUrl+'dashboard/last/'+num,{params:filter})
+				.success(function(data,status){
+					if (status==200){
+						if ((!!data) && (data.length)){
+							$scope.lastCodesView = true;
+
+							
+						}
+					}
+				})
+				.error(function(data,status){
 
 				})
 			}

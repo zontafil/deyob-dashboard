@@ -1,4 +1,4 @@
-<div class="bg-light lter b-b wrapper-md relative">
+<div class="bg-light lter b-b wrapper-md relative" id="dashboard-page">
   <h1 class="m-n font-thin h3">Dashboard</h1>
   <div class="center">
   	<i class="glyphicon glyphicon-filter"></i>
@@ -6,7 +6,6 @@
   </div>
   <div class="right">
   	<i class="glyphicon glyphicon-calendar"></i>
-  	<!-- <select ng-options="range.value as range.name for range in ranges" ng-model="range" class="form-control m-b range-select"></select> -->
   	<input date-range-picker class="form-control date-picker" type="text" ng-model="range" options="datePickerOptions"/>
   </div>
 </div>
@@ -15,13 +14,9 @@
 	<div class="row">
 
 	  <!-- TOTAL SCANS -->
-		  <div class="col-md-6">
-			  <div class="col-xs-12 m-b-md">
+		  <div class="col-md-6" ng-show="!lastCodesView">
+			  <div class="acol-xs-12 m-b-md">
 			    <div class="r bg-light dker item hbox no-border">
-			      <!-- <div class="col w-xs v-middle hidden-md"> -->
-			        <!-- <div ng-init="data1=[60,40]" ui-jq="sparkline" ui-options="{{data1}}, {type:'pie', height:40, sliceColors:['{{app.color.warning}}','#fff']}" class="sparkline inline"></div> -->
-			      <!-- </div> -->
-			      <!-- <div class="col dk padder-v r-r"> -->
 			      <div class="col dk padder-v padder">
 			        <div class="text-primary-dk font-thin h1"><span>{{scanTotal}}</span></div>
 			        <span class="text-muted text-xs">Scansioni totali</span>
@@ -31,7 +26,7 @@
 		  </div>
 
 	  <!-- COUNTRIES -->
-		  <div class="col-sm-6">
+		  <div class="col-sm-6" ng-show="!lastCodesView">
 		    <div class="panel panel-default">
 		      <div class="panel-heading">
 		        <div class="clearfix">
@@ -53,16 +48,17 @@
 		  </div>
 
 	  <!-- USER CHART -->
-	  	<div class="col-md-12" ang-if="dates.length">
+	  	<div class="col-md-12" ng-show="!lastCodesView">
 	  	  <div class="panel panel-default">
 	  	    <div class="panel-heading b-b b-light">Andamento scansioni</div>
 	  	    <div class="panel-body">
-	  	    <div id="scan-plot" style="height:240px"></div>
+	  	    	<div id="scan-plot" style="height:240px"></div>
+	  	  	</div>
 	  	  </div>
 	  	</div>
 
 	  <!-- DONUTS -->
-		  <div class="row">	
+		  <div class="row" ng-show="!lastCodesView">	
 		  	
 		  	<div class="col-md-6">
 		  	  <div class="panel panel-default">
