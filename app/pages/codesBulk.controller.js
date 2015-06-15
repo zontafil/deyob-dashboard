@@ -3,38 +3,37 @@
 		.module('app')
 		.controller('CodesBulk',CodesBulk);
 
-		CodesBulk.$inject = ['$scope','$http', 'codeModel', 'campaignModel','userModel', 'config','security', 'Upload', 'logService'];
+		CodesBulk.$inject = [
+			'$scope',
+			'$http',
+			'viewType',
+			'codeModel',
+			'campaignModel',
+			'userModel',
+			'config',
+			'security',
+			'Upload',
+			'logService'
+		];
 
-		function CodesBulk($scope,$http, codeModel, campaignModel,userModel, config, security, Upload, logService){
+		function CodesBulk($scope,$http, viewType, codeModel, campaignModel,userModel, config, security, Upload, logService){
 
-			$scope.doBulk = doBulk;
-			$scope.alert = {};
-			$scope.logService = logService;
-			$scope.actionTypes = [
-				{
-					name: '',
-					value: ''
-				},
-				{
-					name: "Youtube link",
-					value: 'youtube'
-				},
-				{
-					name: "Testo e immagine",
-					value: 'html'
-				},
-				{
-					name: "Nessuna",
-					value: 'empty'
-				},
-			];
-			$scope.actionType = '';
-			$scope.codeParams = {};
-			$scope.formSubmitted = false;
-			$scope.actionCroppedImage = '';
-			$scope.imageEdited = false;
-
-
+			//VIEW BINDING
+				$scope.alert = {};
+				$scope.actionTypes = getActionTypes();
+				$scope.codeTypes = getCodeTypes();
+				$scope.actionType = '';
+				$scope.codeParams = {};
+				$scope.formSubmitted = false;
+				$scope.actionCroppedImage = '';
+				$scope.imageEdited = false;
+				$scope.isRangeValid = true;
+				$scope.viewType = viewType; // {bulk, new}
+				//external factories
+				$scope.logService = logService;
+				//methods
+				$scope.doBulk = doBulk;
+				$scope.suggestCodeRange = suggestCodeRange;
 
 			initialize();
 
@@ -45,9 +44,11 @@
 
 				// repopulate campaigns when a brand is selected
 				if (security.user.role=='admin') $scope.$watch('codeParams.brand',function(newv,oldv){
+					//fix me: don't use watch! use ngChange instead!
 					if (newv!=oldv){
+						campaignModel.ejectAll();
 						campaignModel.findAll({brand:newv});
-						campaignModel.bindAll($scope,'campaigns',{brand:newv});
+						campaignModel.bindAll($scope,'campaigns');
 					}
 				})
 				else{
@@ -56,16 +57,92 @@
 					campaignModel.bindAll({brand:security.user.id});
 				}
 
+				if (viewType=='new') $scope.codeParams.exported = false;
+
 				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
+			}
+
+			function getCodeTypes(){
+				return [
+					{
+						name: 'Fisico',
+						value: false
+					},
+					{
+						name: "Digitale",
+						value: true
+					}
+				];
+			}
+
+			function getActionTypes(){
+				return [
+					{
+						name: '',
+						value: ''
+					},
+					{
+						name: "Youtube link",
+						value: 'youtube'
+					},
+					{
+						name: "Testo e immagine",
+						value: 'html'
+					},
+					{
+						name: "Nessuna",
+						value: 'empty'
+					},
+				];
+			}
+
+			function suggestCodeRange(){
+				if (viewType=='new'){
+					if ((!!$scope.codeParams.idBegin) || (!!$scope.codeParams.idEnd)){
+						$http.get(config.API.baseUrl+'codeblock/near',{params:{
+							begin:$scope.codeParams.idBegin,
+							end:$scope.codeParams.idEnd,
+						}})
+						.success(function(data,status){
+							var idBegin = $scope.codeParams.idBegin || $scope.codeParams.idEnd;
+							var idEnd = $scope.codeParams.idEnd || $scope.codeParams.idBegin;
+							if (idBegin>idEnd) idBegin = [idEnd,idEnd=idBegin][0];
+
+							if ((data.next==0) && (idBegin>data.end)) {
+								$scope.isRangeValid = true;
+								$scope.codeSuggestion = "ID/range valido";
+							}
+							else if ((data.next!=0) && (idBegin>data.end) && (idEnd<data.next)){
+								$scope.isRangeValid = true;
+								$scope.codeSuggestion = "ID/range valido";
+							}
+							else if (data.next==0){
+								$scope.isRangeValid = false;
+								$scope.codeSuggestion = "ID/range non valido. ID libero piu vicino: "+(data.end+1);
+							}
+							else {
+								$scope.isRangeValid = false;
+								$scope.codeSuggestion = "ID/range non valido. ID libero piu vicino: "+(data.end+1)+" con "+data.emptyAfter+" codici liberi";
+							}
+						})
+						.error(function(data,status){
+
+						})
+					}
+				}
+
 			}
 
 			function doBulk(valid){
 				$scope.formSubmitted = true;
 				if (valid){
 					var codeParams = $scope.codeParams;
+					var range = codeParams.idEnd - codeParams.idBegin +1;
 					var actionType = $scope.actionType;
 					var recordsToUpdate = $scope.codeParams.idEnd - $scope.codeParams.idBegin +1;
 					if ((!!codeParams.campaign) || (!!codeParams.brand) || (!!actionType)){
+
+						var method = (viewType=='new') ? 'post' : 'put';
 
 						var blob;
 						if (!!actionType){
@@ -79,7 +156,7 @@
 
 						var uploadConfig = {
 						  url: config.API.baseUrl+'code/bulk', // upload.php script, node.js route, or servlet url
-						  method: 'POST',
+						  method: method,
 						  fields: codeParams,
 						  headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
 						}
@@ -87,7 +164,8 @@
 
 						Upload.upload(uploadConfig)
 						.success(function(data,status){
-							if (status==200) $scope.alert = {type:'success',text:data.records+' codici aggiornati con successo'};
+							if ((status==200) && ($scope.viewType=='new')) $scope.alert = {type:'success',text:range+' codici aggiornati con successo'};
+							else if (status==200) $scope.alert = {type:'success',text:data.records+' codici aggiornati con successo'};
 							else $scope.alert = {type:'warning',text:data.records+' di '+recordsToUpdate+' aggiornati con successo'};
 						})
 

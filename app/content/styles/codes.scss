@@ -1,0 +1,21 @@
+.code-suggestion{
+	padding-top: 7px;
+}
+.codes-content{
+	margin-left: 200px;
+}
+.block{
+	margin-right: 25px;
+	display: inline-block;
+	&:hover{
+		cursor: pointer;
+	}
+}
+.blocks-container{
+	padding: 21px;
+	padding-bottom: 0px;
+}
+.row{
+	margin-left: 0px;
+	margin-right: 0px;
+}

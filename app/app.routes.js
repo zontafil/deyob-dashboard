@@ -43,6 +43,19 @@
           controller: 'CodesBulk',
           data:{
             roles: ['admin','brand']
+          },
+          resolve:{
+            viewType: function(){return 'bulk';}
+          }
+        })
+        .when('/codes/new', {
+          templateUrl: 'pages/codesNew.html',
+          controller: 'CodesBulk',
+          data:{
+            roles: ['admin']
+          },
+          resolve:{
+            viewType: function(){return 'new';}
           }
         })
         .when('/codes/export', {
@@ -50,14 +63,7 @@
           controller: 'CodesExport',
           data:{
             roles: ['admin','brand']
-          }
-        })
-        .when('/codes/new', {
-          templateUrl: 'pages/codesNew.html',
-          controller: 'CodesNew',
-          data:{
-            roles: ['admin']
-          }
+          },
         })
         .when('/codes', {
           templateUrl: 'pages/codes.html',

@@ -1,6 +1,6 @@
 <div id="codes-page">
 
-	<div class="option-bar-container">
+	<div class="option-bar-container" ng-if="false">
 		<div ng-class="{'active': gridApi.selection.getSelectedRows().length}" class="option-bar bg-light lter b-b wrapper-md">
 			<div class="option-bar-content">
 	  			<li ng-click="deleteSelected()">
@@ -14,9 +14,51 @@
 	  		</div>
 		</div>
 	</div>
-	
-	<div class="table-responsive wrapper-md">
-  <div ui-grid="gridOptions" class="grid" ui-grid-auto-resize ui-grid-selection adapt-to-window></div>
+
+	<!-- FILTERS -->
+	<div class="sidebar codes-sidebar">
+
+		<!-- campaigns -->
+			<div class="add" ng-class="{'active': isNew}" ng-click="addNews()">
+				<i class="glyphicon glyphicon-bullhorn"></i>
+				<span>Campagna</span>
+			</div>
+			<div class="item-list">
+				<div class="item" ng-repeat="campaign in campaigns" ng-class="{'active': codeFilter.campaign == campaign.id }">
+					<span ng-click="codeFilter.campaign=campaign.id" class="title">{{campaign.name}}</span>
+					<div class="icon" ng-click="codeFilter.campaign = undefined">
+						<i class="glyphicon glyphicon-remove"></i>
+					</div>
+				</div>
+			</div>
+
+		<!-- brands -->
+			<div class="add" ng-class="{'active': isNew}" ng-click="addNews()">
+				<i class="glyphicon glyphicon-tags"></i>
+				<span>Brand</span>
+			</div>
+			<div class="item-list">
+				<div class="item" ng-repeat="brand in brands" ng-click="codeFilter.brand=brand.id" ng-class="{'active': codeFilter.brand == brand.id }">
+					<span class="title">{{brand.name}}</span>
+				</div>
+			</div>
+
+	</div>
+
+	<div class="codes-content" ng-show="blocks.length">
+		
+		<div class="blocks-container col-md-12">
+			<div class="panel wrapper">
+				<h4>Blocchi</h4>
+				<div class="block" ng-repeat="block in blocks | orderBy:'begin'">
+					<span ng-click="loadCodes(block)" class="label bg-primary">{{block.begin}} - {{block.end}}</span>
+				</div>
+			</div>
+		</div>
+		
+		<div class="row table-responsive wrapper-md codes-table">
+	  		<div ui-grid="gridOptions" class="grid" ui-grid-auto-resize ui-grid-selection adapt-to-window></div>
+		</div>
 
 	</div>
 

@@ -1,0 +1,125 @@
+<div class="bg-light lter b-b wrapper-md">
+  <h1 class="m-n font-thin h3">Genera Codici</h1>
+</div>
+
+<div id="codes-bulk-page" class="wrapper-md">
+
+	
+	<div class="panel panel-success">
+
+	  <div class="panel-body">
+
+	    <form name="form" novalidate class="form-horizontal" method="get" ng-submit="doBulk(form.$valid)" ng-class="{'submitted': formSubmitted}">
+
+	    <!-- ID BEGIN / END -->
+		    <div class="form-group id-range">
+		      <label class="col-sm-2 control-label">ID iniziale</label>
+		      <div class="col-sm-2">
+		        <input type="number" name="idBegin" class="form-control rounded" ng-change="suggestCodeRange()" ng-model-options="{updateOn: 'blur'}" ng-model="codeParams.idBegin" ng-required="true">
+		      </div>
+		      <div class="custom-error" ng-show="form.idBegin.$invalid">Errore: 
+				<span ng-show="form.idBegin.$error.required">Campo obbligatorio</span>
+		      </div>
+		    </div>
+		    <div class="form-group id-range">
+		      <label class="col-sm-2 control-label">ID finale</label>
+		      <div class="col-sm-2">
+		        <input type="number" name="idEnd" class="form-control rounded" ng-change="suggestCodeRange()" ng-model="codeParams.idEnd" ng-model-options="{updateOn: 'blur'}" ng-required="true">
+		      </div>
+		      <div class="code-suggestion col-sm-8">
+		    	<div ng-show="!!codeSuggestion">{{codeSuggestion}}</div>
+		      </div>
+				<div class="custom-error" ng-show="form.idEnd.$invalid">Errore: 
+					<span ng-show="form.idEnd.$error.required">Campo obbligatorio</span>
+				</div>
+		    </div>
+
+	    <!-- TIPOLOGIA (DIGITALE / FISICO) -->
+		    <div class="line line-dashed b-b line-lg pull-in"></div>
+		    <div class="form-group">
+		      <label class="col-sm-2 control-label">Tipologia Codici</label>
+		      <div class="col-sm-10">
+		      	<select ng-options="type.value as type.name for type in codeTypes" ng-model="codeParams.exported" class="form-control m-b"></select>
+		      </div>
+		    </div>
+	    <!-- BRAND -->
+		    <div class="line line-dashed b-b line-lg pull-in"></div>
+		    <div class="form-group">
+		      <label class="col-sm-2 control-label">Brand</label>
+		      <div class="col-sm-10">
+		      	<select ng-options="brand.id as brand.name for brand in brands" ng-model="codeParams.brand" class="form-control m-b"></select>
+		      </div>
+		    </div>
+
+	    <!-- CAMPAIGN -->
+		    <div class="form-group">
+		      <label class="col-sm-2 control-label">Campagna</label>
+		      <div class="col-sm-10">
+		      	<select ng-options="campaign.id as campaign.name for campaign in campaigns" ng-model="codeParams.campaign" class="form-control m-b"></select>
+		      </div>
+		    </div>
+	    
+	    <!-- ACTION LINK -->
+		    <div class="line line-dashed b-b line-lg pull-in"></div>
+		    <div class="form-group">
+		      <label class="col-sm-2 control-label">Azione</label>
+		      <div class="col-sm-10">
+		      	<select ng-options="action.value as action.name for action in actionTypes" ng-model="actionType" class="form-control m-b"></select>
+		      </div>
+		    </div>
+		    <div class="form-group">
+				<label class="col-sm-2 control-label"></label>
+				<div class="col-sm-10" ng-if="actionType=='youtube'">
+					<input type="url" name="youtube" class="form-control" ng-model="$parent.youtubeLink" placeholder="Link video" youtube-validate>
+				</div>
+				<div class="col-sm-10" ng-show="actionType=='html'">
+					<div text-angular ng-model="$parent.actionHtml" ta-toolbar="[['h1','h2','h3','ul'],['bold','italics','underline']]"></div>
+					<!-- IMAGE CROP -->
+						<div class="action-image-crop">
+						  <div class="col-sm-3">
+						  	<label class="col-sm-12 control-label no-padding">Seleziona un'immagine</label>
+						  	<input class="col-sm-12 no-padding" type="file" id="fileInput" />
+						  </div>
+						  <div class="col-sm-6">
+						    <div class="col">
+						      <div class="wrapper-sm b-a bg-white m-r-xs m-b-xs">
+						        <div class="bg-light" style="height:320px">
+						          <img-crop 
+						            image="actionImage" 
+						            result-image="actionCroppedImage"
+						            result-image-size="160"
+						            area-type="square"
+						          ></img-crop>
+						        </div>
+						      </div>
+						    </div>
+						  </div>
+						</div>
+				</div>
+				<div class="custom-error" ng-show="form.youtube.$invalid">Errore: 
+					<span ng-show="form.youtube.$error.youtube">Inserisci un link youtube valido</span>
+				</div>
+		    </div>
+
+
+		<!-- SUBMIT BUTTONS -->
+	      <div class="line line-dashed b-b line-lg pull-in"></div>
+	      <div class="form-group">
+	        <div class="col-sm-4 col-sm-offset-2">
+	          <button type="submit" class="btn btn-default">Annulla</button>
+	          <button ng-disabled="!isRangeValid" type="submit" class="btn btn-primary">Salva Cambiamenti</button>
+	        </div>
+	      </div>
+
+
+	      <div ng-show="!!alert.msg" class="line line-dashed b-b line-lg pull-in"></div>
+	      <alert ng-show="!!alert.msg" type="{{alert.type}}" close="closeAlert($index)">{{alert.msg}}</alert>
+
+	    </form>
+	   </div>
+	</div>
+
+	<alert-message message="logService.lastMessage"></alert-message>
+	<alert-message message="alert"></alert-message>
+
+</div>

@@ -57,6 +57,7 @@ body .app-content{
 		margin-top: -15px;
 		padding-top: 15px;
 		padding-bottom: 17px;
+		position: relative;
 	}
 
 	.option-bar-container{
@@ -89,6 +90,78 @@ body .app-content{
 		}		
 	}
 
+}
+
+.sidebar{
+	width: 200px;
+	position: absolute;
+	bottom: 0px;
+	top: 56px;
+	  background: #fafafa;
+
+	&.codes-sidebar .add{
+		background: #ddd;	
+		// background: #23b7e5;	
+		// color: white;
+		border-bottom: 1px solid black!important;
+	}
+	.add{
+		padding: 15px;
+		border-bottom: 1px solid #23b7e5!important;
+		// text-align: center;
+		span{
+			margin-left: 2px;
+			font-size: 16px;
+		}
+		&:hover{
+			cursor: pointer;
+		}
+	}
+	.add.active{
+		background-color: #23b7e5;
+		color: white;
+	}
+	.news,.item{
+		position: relative;
+		padding: 15px 15px;
+		border-bottom: 1px solid #eee;	
+		cursor: pointer;
+		&.active{
+			background: #23b7e5;
+			color: white;
+		}
+		.icon{
+			display: none;
+		}
+		&.active .icon{
+			display: block;
+			position: absolute;
+			right: 10px;
+			top: 50%;
+			transform: translate(0px,-50%);
+			padding-top: 4px;
+
+		}
+	}
+	.news.active,.item-active{
+		background-color: #23b7e5;
+		color: white;
+	}
+}
+
+.gmap{
+	padding-left: 0px;
+	padding-right: 0px;
+	.angular-google-map-container {
+		height: 650px;
+	}
+}
+.detail-map{
+	display: block;
+}
+.angular-google-map-container { 
+	height: 400px;
+	width: 100%;
 }
 
 .custom-error{

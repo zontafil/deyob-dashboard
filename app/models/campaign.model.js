@@ -9,11 +9,11 @@
 
             return DS.defineResource({
                 name: 'campaign',
-                hasMany:{
-                    awards:{
-                        localField: 'awards',
-                    }
-                }
+                // hasMany:{
+                //     awards:{
+                //         localField: 'awards',
+                //     }
+                // }
 
             });
         }
