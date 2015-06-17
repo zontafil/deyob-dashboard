@@ -1,21 +1,52 @@
-.code-suggestion{
-	padding-top: 7px;
-}
-.codes-content{
-	margin-left: 200px;
-}
-.block{
-	margin-right: 25px;
-	display: inline-block;
-	&:hover{
-		cursor: pointer;
+#codes-page{
+	.code-suggestion{
+		padding-top: 7px;
 	}
-}
-.blocks-container{
-	padding: 21px;
-	padding-bottom: 0px;
-}
-.row{
-	margin-left: 0px;
-	margin-right: 0px;
+	.codes-content{
+		margin-left: 200px;
+	}
+	.block{
+		margin-right: 15px;
+		display: inline-block;
+		&:hover{
+			cursor: pointer;
+		}
+	}
+	.label{
+		opacity: 0.7;
+	}
+	.block.active .label{
+		opacity: 1;
+	}
+	.blocks-container{
+		padding: 21px;
+		padding-bottom: 0px;
+
+		h4{
+			margin-top: 0px;
+			margin-bottom: 20px;
+		}
+		.block-title{
+			> * {
+				display: inline-block;
+				vertical-align: bottom;
+				margin-right: 10px;
+				margin-bottom: 15px;
+
+			}
+			.btn{
+				padding: 2px 7px;
+				border-radius: 0px;
+				background-color: #27c24c;
+				border-color: #27c24c;
+			}
+		}
+	}
+	.row{
+		margin-left: 0px;
+		margin-right: 0px;
+	}
+
+
+
 }

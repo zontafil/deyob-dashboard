@@ -32,6 +32,7 @@
       // 'ui.utils',
       'daterangepicker',
       'textAngular',
-      'ngLodash'
+      'ngLodash',
+      'uiGmapgoogle-maps'
     ])
 })();

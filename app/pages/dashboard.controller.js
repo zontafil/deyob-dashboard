@@ -16,10 +16,16 @@
 			$scope.lastCodesView = false; //true if we are viewing last codes instead of general stats
 			$scope.changeMap = changeMap;
 
+
+			// DETAIL MAP OPTIONS
+				$scope.detailMap = { center: { latitude: 41.9027830, longitude: 12.4963660 }, zoom: 5 };
+				$scope.detailMapMarker = [];
+
 			// LAST CODES TABLE OPTIONS
 				$scope.gridOptions = {
 				  rowHeight: 40,
 				  enableRowHeaderSelection: false,
+				  multiSelect: false,
 				  columnDefs: [
 				    { name: '',field:'user.image',cellTemplate:"<img class='user-image' ng-src='{{COL_FIELD}}'/>", width: 40},
 				    { name: 'Nome', field:'user.first_name' },
@@ -31,6 +37,7 @@
 				    { name: 'Campagna',field: 'campaign.name' },
 				    { name: 'Data',field:'scanDate',cellTemplate:"<span>{{COL_FIELD | amDateFormat:'DD/MM/YY HH:mm'}}</span>"},
 				  ],
+				  onRegisterApi: onRegisterApi,
 				  data: []
 				};
 
@@ -91,6 +98,7 @@
 		            zoomOnScroll: false,
 		            normalizeFunction: 'polynomial',
 		            backgroundColor: '#fff',
+		            icon: "https://lh4.ggpht.com/Tr5sntMif9qOPrKV_UVl7K8A_V3xQDgA7Sw_qweLUFlg76d_vGFA7q1xIKZ6IcmeGqg=w300",
 		            regionStyle: {
 		              initial: {
 		                _fill: '#e8eff0',
@@ -153,6 +161,21 @@
 				})
 				campaignModel.bindAll($scope,'campaigns');
 			}
+
+
+			function onRegisterApi(gridApi){
+			      //set gridApi on scope
+			      // debugger
+			      $scope.gridApi = gridApi;
+			      gridApi.selection.on.rowSelectionChanged($scope,function(row){
+
+			      	$scope.detailMapMarker.forEach(function(marker){
+			      		if (row.entity.id==marker.id) marker.icon = "content/images/red_marker.png";
+			      		else marker.icon = "content/images/blue_marker.png";
+			      	})
+			      });
+
+			 };
 
 			function changeMap(mapType){
 				if (!!mapType){
@@ -286,26 +309,33 @@
 						if ((!!data) && (data.length)){
 							$scope.lastCodesView = true;
 
+							$scope.detailMapMarker = data
+
 							//group locations
 							var locationsObj = {};
 							data.forEach(function(code){
 								if ((!!code.lat) && (!!code.lng)){
+
+									code.icon= "content/images/blue_marker.png",
+
+									code.latitude = code.lat;
+									code.longitude = code.lng
 									//normalize geocodes
-									code.lat = normalizeGeo(code.lat);
-									code.lng = normalizeGeo(code.lng);
+									// code.lat = normalizeGeo(code.lat);
+									// code.lng = normalizeGeo(code.lng);
 
-									var geostring = code.lat.toString()+code.lng.toString();
+									// var geostring = code.lat.toString()+code.lng.toString();
 
-									if (!!locationsObj[geostring]) locationsObj[geostring].count++;
-									else locationsObj[geostring] = {
-										count: 1,
-										latLng: [
-											code.lat,
-											code.lng
-										],
-										name: "<div style='width: 100%;margin-bottom:10px;'><strong>"+code.location+"</strong></div>"
-									};
-									locationsObj[geostring].name+="<div style='width: 50%; height: 25px; float: left;'><img style='width: 20px;margin-bottom: 5px; margin-right:5px;' src='"+code.user.image+"'/>"+code.user.first_name+" "+code.user.last_name+", "+code.user.age+"</div>";
+									// if (!!locationsObj[geostring]) locationsObj[geostring].count++;
+									// else locationsObj[geostring] = {
+									// 	count: 1,
+									// 	latLng: [
+									// 		code.lat,
+									// 		code.lng
+									// 	],
+									// 	name: "<div style='width: 100%;margin-bottom:10px;'><strong>"+code.location+"</strong></div>"
+									// };
+									// locationsObj[geostring].name+="<div style='width: 50%; height: 25px; float: left;'><img style='width: 20px;margin-bottom: 5px; margin-right:5px;' src='"+code.user.image+"'/>"+code.user.first_name+" "+code.user.last_name+", "+code.user.age+"</div>";
 								}
 							});
 
@@ -313,16 +343,16 @@
 							for (var i in locationsObj){ locations.push(locationsObj[i]); }
 
 							//rebuild geo map
-							if (!$scope.map){
-								$scope.mapOptions.markers = locations;
-								$scope.map = $('#geo-map').vectorMap($scope.mapOptions);
-							}
-							else{
-								$scope.map = $('#geo-map').vectorMap('get','mapObject');
-								$scope.map.removeAllMarkers();
-								$scope.map.addMarkers(locations);
-								$scope.mapOptions.markers = locations;
-							}
+							// if (!$scope.map){
+							// 	$scope.mapOptions.markers = locations;
+							// 	$scope.map = $('#geo-map').vectorMap($scope.mapOptions);
+							// }
+							// else{
+							// 	$scope.map = $('#geo-map').vectorMap('get','mapObject');
+							// 	$scope.map.removeAllMarkers();
+							// 	$scope.map.addMarkers(locations);
+							// 	$scope.mapOptions.markers = locations;
+							// }
 
 							//populate table
 							$scope.gridOptions.data = data;
@@ -345,11 +375,7 @@
 			}
 
 			function formatMapLabel(event,label,index){
-				// debugger
-
 				if ($scope.lastCodesView) label.html('<div style="width: 400px;">'+label.text()+"</div>")
-				    // '<b>'+data.metro.names[index]+'</b><br/>'+'<b>Population:</b>'+data.metro.population[val][index]+'</br>'+'<b>Unemployment rate: </b>'+data.metro.unemployment[val][index]+'%'
-				  // );
 			}
 
 

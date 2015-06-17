@@ -41,8 +41,9 @@
                 }).success(function(data, status, headers, config) {
                     if (status==200){
                     	userModel.inject(data);
+				        $location.path('/brands');
 			        }
-			        $location.path('/brands');
+			        
                 });
 
 

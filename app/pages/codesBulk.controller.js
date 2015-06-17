@@ -6,6 +6,7 @@
 		CodesBulk.$inject = [
 			'$scope',
 			'$http',
+			'$routeParams',
 			'viewType',
 			'codeModel',
 			'campaignModel',
@@ -16,7 +17,7 @@
 			'logService'
 		];
 
-		function CodesBulk($scope,$http, viewType, codeModel, campaignModel,userModel, config, security, Upload, logService){
+		function CodesBulk($scope,$http, $routeParams, viewType, codeModel, campaignModel,userModel, config, security, Upload, logService){
 
 			//VIEW BINDING
 				$scope.alert = {};
@@ -33,7 +34,7 @@
 				$scope.logService = logService;
 				//methods
 				$scope.doBulk = doBulk;
-				$scope.suggestCodeRange = suggestCodeRange;
+				$scope.rangeChanged = rangeChanged;
 
 			initialize();
 
@@ -58,6 +59,10 @@
 				}
 
 				if (viewType=='new') $scope.codeParams.exported = false;
+
+				if (!!$routeParams.idBegin) $scope.codeParams.idBegin = $routeParams.idBegin;
+				if (!!$routeParams.idEnd) $scope.codeParams.idEnd = $routeParams.idEnd;
+				if ((!!$routeParams.idEnd) && (!!$routeParams.idBegin)) $scope.codeParams.range = parseInt($routeParams.idEnd,16) - parseInt($routeParams.idBegin,16)+1;
 
 				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
 			}
@@ -96,39 +101,34 @@
 				];
 			}
 
+			function rangeChanged(){
+				$scope.codeParams.range = $scope.codeParams.range || 0;
+				$scope.codeParams.idEnd = (parseInt($scope.codeParams.idBegin,16) + $scope.codeParams.range -1).toString(16);
+				if (viewType=='new') suggestCodeRange();
+			}
+
 			function suggestCodeRange(){
-				if (viewType=='new'){
-					if ((!!$scope.codeParams.idBegin) || (!!$scope.codeParams.idEnd)){
-						$http.get(config.API.baseUrl+'codeblock/near',{params:{
-							begin:$scope.codeParams.idBegin,
-							end:$scope.codeParams.idEnd,
-						}})
-						.success(function(data,status){
-							var idBegin = $scope.codeParams.idBegin || $scope.codeParams.idEnd;
-							var idEnd = $scope.codeParams.idEnd || $scope.codeParams.idBegin;
-							if (idBegin>idEnd) idBegin = [idEnd,idEnd=idBegin][0];
+				if ((!!$scope.codeParams.idBegin) || (!!$scope.codeParams.idEnd)){
+					$http.get(config.API.baseUrl+'codeblock/near',{params:{
+						begin:$scope.codeParams.idBegin,
+						end:$scope.codeParams.idEnd,
+					}})
+					.success(function(data,status){
+						var idBegin = $scope.codeParams.idBegin || $scope.codeParams.idEnd;
+						var idEnd = $scope.codeParams.idEnd || $scope.codeParams.idBegin;
+						if (parseInt(idBegin,16)>parseInt(idEnd,16)) idBegin = [idEnd,idEnd=idBegin][0];
+						if ((parseInt(idBegin,16)>parseInt(data.end,16)) && (parseInt(idEnd,16)<parseInt(data.next,16))){
+							$scope.isRangeValid = true;
+							$scope.codeSuggestion = "ID/range valido";
+						}
+						else {
+							$scope.isRangeValid = false;
+							$scope.codeSuggestion = "ID/range non valido. ID libero piu vicino: "+(data.end+1)+" con "+data.emptyAfter+" codici liberi";
+						}
+					})
+					.error(function(data,status){
 
-							if ((data.next==0) && (idBegin>data.end)) {
-								$scope.isRangeValid = true;
-								$scope.codeSuggestion = "ID/range valido";
-							}
-							else if ((data.next!=0) && (idBegin>data.end) && (idEnd<data.next)){
-								$scope.isRangeValid = true;
-								$scope.codeSuggestion = "ID/range valido";
-							}
-							else if (data.next==0){
-								$scope.isRangeValid = false;
-								$scope.codeSuggestion = "ID/range non valido. ID libero piu vicino: "+(data.end+1);
-							}
-							else {
-								$scope.isRangeValid = false;
-								$scope.codeSuggestion = "ID/range non valido. ID libero piu vicino: "+(data.end+1)+" con "+data.emptyAfter+" codici liberi";
-							}
-						})
-						.error(function(data,status){
-
-						})
-					}
+					})
 				}
 
 			}
@@ -137,10 +137,11 @@
 				$scope.formSubmitted = true;
 				if (valid){
 					var codeParams = $scope.codeParams;
-					var range = codeParams.idEnd - codeParams.idBegin +1;
+					var range = parseInt(codeParams.idEnd,16) - parseInt(codeParams.idBegin,16) +1;
 					var actionType = $scope.actionType;
 					var recordsToUpdate = $scope.codeParams.idEnd - $scope.codeParams.idBegin +1;
-					if ((!!codeParams.campaign) || (!!codeParams.brand) || (!!actionType)){
+					// if ((!!codeParams.campaign) || (!!codeParams.brand) || (!!actionType)){
+					if (true){
 
 						var method = (viewType=='new') ? 'post' : 'put';
 
@@ -164,9 +165,10 @@
 
 						Upload.upload(uploadConfig)
 						.success(function(data,status){
-							if ((status==200) && ($scope.viewType=='new')) $scope.alert = {type:'success',text:range+' codici aggiornati con successo'};
-							else if (status==200) $scope.alert = {type:'success',text:data.records+' codici aggiornati con successo'};
-							else $scope.alert = {type:'warning',text:data.records+' di '+recordsToUpdate+' aggiornati con successo'};
+							if (status==200) $scope.alert = {type:'success',text:range+' codici aggiornati con successo'};
+							else if ((status==400) && (data.errorCode==5001)) $scope.alert = {type:'danger',text:"Impossibile modificare i codici. Range non valido"};
+							else if ((status==400) && (data.errorCode==5002)) $scope.alert = {type:'danger',text:"Impossibile modificare tutti i codici. Modificati "+data.records+" codici."};
+							else $scope.alert = {type:'danger',text:"Errore: "+data.summary};
 						})
 
 					}

@@ -81,7 +81,24 @@
 			function genCodes(valid){
 				$scope.formSubmitted = true;
 				if (valid){
-					// http.post(config.API.baseUrl+'code',)
+
+					var blob;
+					if (!!actionType){
+						if (actionType=='youtube') codeParams.action = buildEmbedYoutubeCode($scope.youtubeLink);
+						else if (actionType=='empty') codeParams.action = '';
+						else if (actionType=='html') {
+							codeParams.action = $scope.actionHtml;
+							if ($scope.imageEdited) blob = dataURItoBlob($scope.actionCroppedImage)
+						}
+					}
+
+					var uploadConfig = {
+					  url: config.API.baseUrl+'code/bulk', // upload.php script, node.js route, or servlet url
+					  method: 'POST',
+					  fields: codeParams,
+					  headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
+					}
+					if (!!blob) uploadConfig.file = blob; // single file or a list of files. list is only for html5,
 				}
 			}
 

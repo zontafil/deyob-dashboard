@@ -104,14 +104,15 @@
 		  <div class="panel b-a">
 		    <div class="panel-heading b-b b-light relative">
 		    	<span>Geolocalizzazione</span>
-		    	<div class="right">
+		    	<div class="right" ng-show="!lastCodesView">
 		    		<button class="btn btn-default btn-sm" ng-click="changeMap('world_mill_en')" ng-class="{'btn-info':mapOptions.map=='world_mill_en'}">Mondo</button>
 		    		<button class="btn btn-default btn-sm" ng-click="changeMap('it_mill_en')" ng-class="{'btn-info':mapOptions.map=='it_mill_en'}">Italia</button>
 		    	</div>
 		    </div>
 		    <div class="panel-body">
 		      <div class="row">
-		        <div ng-class="{'col-sm-8':!lastCodeView;'col-sm-12':!!lastCodeView}">
+
+		        <div ng-class="{'col-sm-8':!lastCodeView,'col-sm-12':!!lastCodeView}" ng-show="!lastCodesView">
 		          <div id="geo-map" style="height:300px;"></div>
 		        </div>
 
@@ -125,8 +126,14 @@
 			       </div>
 		        </div>
 
+		        <div class="col-sm-12" ng-if="!!lastCodesView">
+					<div class="detail-map"	>
+						<ui-gmap-google-map center='detailMap.center' zoom='detailMap.zoom'>
+							<ui-gmap-markers models="detailMapMarker" coords="'self'" icon="'icon'" />
+						</ui-gmap-google-map>
+					</div>
+		        </div>
 
-		      </div>
 		    </div>
 		  </div>
 		  </div>
@@ -137,6 +144,7 @@
 			  <div ui-grid="gridOptions" ui-grid-auto-resize ui-grid-selection class="grid"></div>
 			</div>
 		</div>
+
 
 
 

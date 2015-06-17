@@ -30,8 +30,9 @@
                 return req;
             },
             response: function(response){
-                if (response.status=='401') logService.log.error('401: Unauthorized');
-                if (response.status=='404') logService.log.error('404: Resource not found');
+                if (!!response.data.summary) logService.log.error(response.data.summary);
+                else if (response.status=='401') logService.log.error('401: Unauthorized');
+                else if (response.status=='404') logService.log.error('404: Resource not found');
                 else if (response.status=='500') logService.log.error('Errore del server');
                 else if ((response.status!="200") && (response.status!="201")) logService.log.error('Errore del server: '+response.data);
                 return response;

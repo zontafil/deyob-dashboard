@@ -100,10 +100,12 @@ body .app-content{
 	  background: #fafafa;
 
 	&.codes-sidebar .add{
-		background: #ddd;	
+		// background: #ddd;	
 		// background: #23b7e5;	
 		// color: white;
-		border-bottom: 1px solid black!important;
+		// border-bottom: 1px solid black!important;
+		background: #eee;
+		border-bottom: 1px solid #bbb !important;
 	}
 	.add{
 		padding: 15px;

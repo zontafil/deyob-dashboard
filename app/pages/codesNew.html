@@ -15,16 +15,16 @@
 		    <div class="form-group id-range">
 		      <label class="col-sm-2 control-label">ID iniziale</label>
 		      <div class="col-sm-2">
-		        <input type="number" name="idBegin" class="form-control rounded" ng-change="suggestCodeRange()" ng-model-options="{updateOn: 'blur'}" ng-model="codeParams.idBegin" ng-required="true">
+		        <input type="text" name="idBegin" class="form-control rounded" ng-change="rangeChanged()" ng-model-options="{updateOn: 'blur'}" ng-model="codeParams.idBegin" ng-required="true">
 		      </div>
 		      <div class="custom-error" ng-show="form.idBegin.$invalid">Errore: 
 				<span ng-show="form.idBegin.$error.required">Campo obbligatorio</span>
 		      </div>
 		    </div>
 		    <div class="form-group id-range">
-		      <label class="col-sm-2 control-label">ID finale</label>
+		      <label class="col-sm-2 control-label">Quantita</label>
 		      <div class="col-sm-2">
-		        <input type="number" name="idEnd" class="form-control rounded" ng-change="suggestCodeRange()" ng-model="codeParams.idEnd" ng-model-options="{updateOn: 'blur'}" ng-required="true">
+		        <input type="number" name="range" class="form-control rounded" ng-change="rangeChanged()" ng-model="codeParams.range" ng-model-options="{updateOn: 'blur'}" ng-required="true">
 		      </div>
 		      <div class="code-suggestion col-sm-8">
 		    	<div ng-show="!!codeSuggestion">{{codeSuggestion}}</div>

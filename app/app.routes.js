@@ -24,6 +24,13 @@
             roles: ['admin']
           }
         })
+        .when('/products', {
+          templateUrl: 'pages/products.html',
+          controller: 'Products',
+          data:{
+            roles: ['admin']
+          }
+        })
         .when('/campaigns/:id', {
           templateUrl: 'pages/campaign.html',
           controller: 'Campaign',
@@ -36,6 +43,16 @@
           controller: 'Campaigns',
           data:{
             roles: ['admin','brand']
+          }
+        })
+        .when('/codes/bulk/:idBegin/:idEnd', {
+          templateUrl: 'pages/codesBulk.html',
+          controller: 'CodesBulk',
+          data:{
+            roles: ['admin','brand']
+          },
+          resolve:{
+            viewType: function(){return 'bulk';}
           }
         })
         .when('/codes/bulk', {
