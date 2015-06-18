@@ -31,7 +31,7 @@
 				    { name: 'Nome', field:'user.first_name' },
 				    { name: 'Cognome',field: 'user.last_name' },
 				    { name: 'Eta',field: 'user.age' },
-				    { name: 'OS',field: 'os' },
+				    { name: 'Email',field: 'user.email' },
 				    { name: 'Indirizzo',field: 'street' },
 				    { name: 'Citta',field: 'location' },
 				    { name: 'Campagna',field: 'campaign.name' },
