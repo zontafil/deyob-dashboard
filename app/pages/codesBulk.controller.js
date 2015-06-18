@@ -102,7 +102,8 @@
 			}
 
 			function rangeChanged(){
-				$scope.codeParams.range = $scope.codeParams.range || 0;
+				$scope.codeParams.range = $scope.codeParams.range || 1;
+				$scope.codeParams.idBegin = $scope.codeParams.idBegin || 1;
 				$scope.codeParams.idEnd = (parseInt($scope.codeParams.idBegin,16) + $scope.codeParams.range -1).toString(16);
 				if (viewType=='new') suggestCodeRange();
 			}
@@ -123,7 +124,7 @@
 						}
 						else {
 							$scope.isRangeValid = false;
-							$scope.codeSuggestion = "ID/range non valido. ID libero piu vicino: "+(data.end+1)+" con "+data.emptyAfter+" codici liberi";
+							$scope.codeSuggestion = "ID/range non valido. ID libero piu vicino: "+(parseInt(data.end,16)+1)+" con "+data.emptyAfter+" codici liberi";
 						}
 					})
 					.error(function(data,status){
