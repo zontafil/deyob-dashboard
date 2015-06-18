@@ -16,8 +16,10 @@
                         $(anchor).attr('disabled', 'disabled');
                     });
                     scope.$on('reset', function() {
+                        console.log("reset")
                         $(anchor).removeAttr('disabled')
                         .text('Esporta')
+                        .attr({href:""})
                     });
          
                     // When the download finishes, attach the data to the link. Enable the link and change its appearance.
@@ -39,11 +41,15 @@
                     });
 
                 },
-                controller: ['$scope', '$attrs', '$http', function($scope, $attrs, $http) {
+                controller: ['$scope', '$attrs', '$http','$timeout', function($scope, $attrs, $http, $timeout) {
                     $scope.downloadPdf = function() {
+                        console.log('porcodio')
                         if ($scope.downloaded){
                             $scope.downloaded = false;
-                            $scope.$emit('reset');
+
+                            $timeout(function(){
+                                $scope.$emit('reset');
+                            },100)
                         }
                         else{
                             $scope.$emit('download-start');
