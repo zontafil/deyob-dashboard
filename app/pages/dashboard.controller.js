@@ -314,6 +314,9 @@
 							//group locations
 							var locationsObj = {};
 							data.forEach(function(code){
+
+								if (!code.user.image) code.user.image = "content/images/user_placeholder.png";
+
 								if ((!!code.lat) && (!!code.lng)){
 
 									code.icon= "content/images/blue_marker.png",

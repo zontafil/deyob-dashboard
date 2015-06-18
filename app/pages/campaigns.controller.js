@@ -67,7 +67,13 @@
 			 function deleteSelected(){
 			 	var sel = $scope.gridApi.selection.getSelectedRows();
 			 	if (sel.length){
-			 		campaignModel.destroy(sel[0].id);
+			 		var id = sel[0].id;
+			 		campaignModel.destroy(sel[0].id)
+			 		.then(function(){
+			 			$scope.gridOptions.data.forEach(function(campaign,i){
+			 				if (campaign.id==id) $scope.gridOptions.data.splice(i,1);
+			 			})
+			 		})
 			 	}
 			 }
 
