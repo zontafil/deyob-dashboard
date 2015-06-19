@@ -315,7 +315,14 @@
 							var locationsObj = {};
 							data.forEach(function(code){
 
-								if (!code.user.image) code.user.image = "content/images/user_placeholder.png";
+								if (!code.user) code.user = {
+									email: "",
+									first_name: "",
+									last_name: "",
+									address: ""
+								}
+								else console.log(code.user.first_name)
+								if ((!!code.user) && (!code.user.image)) code.user.image = "content/images/user_placeholder.png";
 
 								if ((!!code.lat) && (!!code.lng)){
 
