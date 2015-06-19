@@ -14,15 +14,17 @@
 			'config',
 			'security',
 			'Upload',
-			'logService'
+			'logService',
+			'lodash'
 		];
 
-		function CodesBulk($scope,$http, $routeParams, viewType, codeModel, campaignModel,userModel, config, security, Upload, logService){
+		function CodesBulk($scope,$http, $routeParams, viewType, codeModel, campaignModel,userModel, config, security, Upload, logService,_){
 
 			//VIEW BINDING
 				$scope.alert = {};
 				$scope.actionTypes = getActionTypes();
 				$scope.codeTypes = getCodeTypes();
+				$scope.instantWinValues = getInstantWinValues();
 				$scope.actionType = '';
 				$scope.codeParams = {};
 				$scope.formSubmitted = false;
@@ -48,8 +50,11 @@
 					//fix me: don't use watch! use ngChange instead!
 					if (newv!=oldv){
 						campaignModel.ejectAll();
-						campaignModel.findAll({brand:newv});
-						campaignModel.bindAll($scope,'campaigns');
+						campaignModel.findAll({brand:newv})
+						.then(function(campaigns){
+							$scope.campaigns = campaigns;
+							$scope.campaignsIndex = _.indexBy(campaigns,"id");
+						})
 					}
 				})
 				else{
@@ -65,6 +70,20 @@
 				if ((!!$routeParams.idEnd) && (!!$routeParams.idBegin)) $scope.codeParams.range = parseInt($routeParams.idEnd,16) - parseInt($routeParams.idBegin,16)+1;
 
 				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
+			}
+
+			function getInstantWinValues(){
+				console.log('asdasd')
+				return [
+					{
+						value: false,
+						name: "No"
+					},
+					{
+						value: true,
+						name: "Si"
+					}					
+				]
 			}
 
 			function getCodeTypes(){
