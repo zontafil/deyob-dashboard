@@ -170,8 +170,8 @@
 			      gridApi.selection.on.rowSelectionChanged($scope,function(row){
 
 			      	$scope.detailMapMarker.forEach(function(marker){
-			      		if (row.entity.id==marker.id) marker.icon = "content/images/red_marker.png";
-			      		else marker.icon = "content/images/blue_marker.png";
+			      		if (row.entity.id==marker.id) marker.icon = "content/images_static/red_marker.png";
+			      		else marker.icon = "content/images_static/blue_marker.png";
 			      	})
 			      });
 
@@ -322,11 +322,11 @@
 									address: ""
 								}
 								else console.log(code.user.first_name)
-								if ((!!code.user) && (!code.user.image)) code.user.image = "content/images/user_placeholder.png";
+								if ((!!code.user) && (!code.user.image)) code.user.image = "content/images_static/user_placeholder.png";
 
 								if ((!!code.lat) && (!!code.lng)){
 
-									code.icon= "content/images/blue_marker.png",
+									code.icon= "content/images_static/blue_marker.png",
 
 									code.latitude = code.lat;
 									code.longitude = code.lng

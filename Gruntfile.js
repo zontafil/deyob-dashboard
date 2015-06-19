@@ -404,6 +404,7 @@ module.exports = function (grunt) {
             '**/*.html',
             'content/images/{,*/}*.{webp}',
             'content/images_api/{,*/}*.{webp}',
+            'content/images_static/{,*/}*.*',
             'fonts/*',
             'fonts/{,*/}*',
           ]
