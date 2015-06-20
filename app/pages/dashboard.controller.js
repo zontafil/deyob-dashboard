@@ -3,18 +3,19 @@
 		.module('app')
 		.controller('Dashboard',Dashboard);
 
-		Dashboard.$inject = ['$scope','$http', 'config', 'dashboardModel','campaignModel', 'security'];
+		Dashboard.$inject = ['$scope','$http', 'config', 'dashboardModel','campaignModel', 'userModel', 'security'];
 
-		function Dashboard($scope,$http, config, dashboardModel,campaignModel, security){
+		function Dashboard($scope,$http, config, dashboardModel,campaignModel, userModel, security){
 
 
 			$scope.filter = {};
-			$scope.campaign = 'all';
-			$scope.range = 'day';
 			$scope.scanTotal = 0;
 			$scope.locations = [];
 			$scope.lastCodesView = false; //true if we are viewing last codes instead of general stats
 			$scope.changeMap = changeMap;
+			$scope.lastCodesMenu = getLastCodesMenu();
+			$scope.filterChanged = filterChanged;
+			$scope.rangeCollapsed = false;
 
 
 			// DETAIL MAP OPTIONS
@@ -34,7 +35,7 @@
 				    { name: 'Email',field: 'user.email' },
 				    { name: 'Indirizzo',field: 'street' },
 				    { name: 'Citta',field: 'location' },
-				    { name: 'Campagna',field: 'campaign.name' },
+				    { name: 'Campagna',field: 'campaign.name' }, 
 				    { name: 'Data',field:'scanDate',cellTemplate:"<span>{{COL_FIELD | amDateFormat:'DD/MM/YY HH:mm'}}</span>"},
 				  ],
 				  onRegisterApi: onRegisterApi,
@@ -44,7 +45,6 @@
 			// DATE RAGE PICKER OPTIONS
 				$scope.datePickerOptions = {
 					ranges: {
-				           'Ultime 100 scansioni': [new Date(-4000000), '0'],
 				           'Oggi': [moment(), moment()],
 				           'Ieri': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
 				           'Ultimi 7 giorni': [moment().subtract(6, 'days'), moment()],
@@ -62,7 +62,7 @@
 		  	    $scope.plotOptions = {
 		  	          colors: [ '#23b7e5','#fad733' ],
 		  	          series: { shadowSize: 2 },
-		  	          xaxis:{ mode: 'time',minTickSize: [1,'day'],font: { color: '#ccc' } },
+		  	          xaxis:{ mode: 'time',minTickSize: [1,'hour'],font: { color: '#ccc' } },
 		  	          yaxis:{ font: { color: '#ccc' } },
 		  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },
 		  	          tooltip: true,
@@ -122,34 +122,10 @@
 			initialize();
 
 			function initialize(){
-				$scope.filter.range = rangeToTime('day');
+				$scope.filter.campaign = 'all';
+				$scope.filter.brand = 'all';
+				$scope.filter.range = rangeToObj('day');
 				loadStats($scope.filter);
-
-				$scope.$watch('range',function(newv,oldv){
-					if (newv!=oldv) {
-						if (newv.startDate)
-						if (newv.startDate<0) {
-							delete $scope.filter.range;
-							loadLastCodesStat($scope.filter,100);
-						}
-						else{
-							$scope.filter.range = rangeObjToTime(newv);
-							loadStats($scope.filter);
-						}
-					}
-				})
-				$scope.$watch('campaign',function(newv,oldv){
-					if (newv!=oldv){
-						if (newv=='all') delete $scope.filter.campaign;
-						else $scope.filter.campaign = newv;
-
-						if ($scope.range.startDate<0){
-							delete $scope.filter.range;
-							loadLastCodesStat($scope.filter,100);
-						}
-						else loadStats($scope.filter);
-					}
-				})
 
 				var filter = (security.user.role=='brand') ? {brand:security.user.uid} : {};
 
@@ -160,12 +136,61 @@
 					name:'Tutte le campagne'
 				})
 				campaignModel.bindAll($scope,'campaigns');
+
+				userModel.ejectAll();
+				userModel.findAll({role:"brand"})
+				userModel.inject({
+					id:'all',
+					name:'Tutti i brand'
+				})
+				userModel.bindAll($scope,'brands');
 			}
 
 
+
+			function filterChanged(value){
+				if (value=="lastCodes") {
+					$scope.rangeCollapsed=true;
+				}
+				else if (value=="range") {
+					$scope.rangeCollapsed = false;
+					delete $scope.filter.lastCodes;
+				}
+				else if (value=="brand"){
+					var filter = ($scope.filter.brand=="all") ? {} :  {brand:$scope.filter.brand};
+					campaignModel.ejectAll();
+					campaignModel.findAll(filter);
+					campaignModel.inject({
+						id:'all',
+						name:'Tutte le campagne'
+					})
+					campaignModel.bindAll($scope,'campaigns');					
+				}
+
+				//reload data
+				if (!!$scope.filter.lastCodes) loadLastCodesStat($scope.filter);
+				else loadStats($scope.filter);
+			}
+
+			function getLastCodesMenu(){
+				return [
+					{
+						value: 10,
+						name: "Ultimi 10 codici"
+					},
+					{
+						value: 100,
+						name: "Ultimi 100 codici"
+					},
+					{
+						value: 1000,
+						name: "Ultimi 1000 codici"
+					},
+				]
+			}
+
 			function onRegisterApi(gridApi){
 			      //set gridApi on scope
-			      // debugger
 			      $scope.gridApi = gridApi;
 			      gridApi.selection.on.rowSelectionChanged($scope,function(row){
 
@@ -191,14 +216,42 @@
 				//convert string range to timestamp range
 				var to = new Date();
 				var from = new Date();
-				if (range=='day') from.setDate(from.getDate()-1);
+				if (range=='day') {
+					// from.setDate(from.getDate()-1);
+					from.setHours(0);
+					from.setMinutes(0);
+				}
 				else if (range=='week') from.setDate(from.getDate()-7);
 				else if (range=='month') from.setMonth(from.getMonth()-1);
 				else if (range=='year') from.setFullYear(from.getFullYear()-1);
+				else if (range=='null') from.setFullYear(1990); //ugly workaround for setting a different date
 				else from = null;
 
 				var time = '';
 				if (!!from) time = from.getTime()+'-'+to.getTime();
+
+
+				return time;
+			}
+			function rangeToObj(range){
+				//convert string range to timestamp range
+				var to = new Date();
+				var from = new Date();
+
+				if (range=='day') {
+					from.setHours(0);
+					from.setMinutes(0);
+				}
+				else if (range=='week') from.setDate(from.getDate()-7);
+				else if (range=='month') from.setMonth(from.getMonth()-1);
+				else if (range=='year') from.setFullYear(from.getFullYear()-1);
+				else if (range=='null') from.setFullYear(1990); //ugly workaround for setting a different date
+				else from = null;
+				var time = '';
+				if (!!from) time = {
+					startDate: from,
+					endDate: to
+				};
 
 				return time;
 			}
@@ -208,11 +261,17 @@
 
 			function loadStats(filter){
 
+				var filter = angular.copy(filter);
+				if (filter.campaign=="all") delete filter.campaign;
+				if (filter.brand=="all") delete filter.brand;
+				if (typeof filter.range=="object") filter.range = rangeObjToTime(filter.range);
+
+				$scope.lastCodesView = false;
+
 				dashboardModel.ejectAll();
 				dashboardModel.findAll(filter)
 				.then(function(data){
 
-					$scope.lastCodesView = false;
 
 					data = (data.length) ? data[0] : {};
 
@@ -247,7 +306,6 @@
 						for (var i in cities){
 							$scope.cities.push(cities[i]);
 						}
-
 					//rebuild new User Chart
 						$scope.newUserData = [ 
 							{label: 'nuovi utenti', data: data.totalNew},
@@ -281,7 +339,9 @@
 			  	          { data: data.dates, label: 'Scansioni totali', points: { show: true }, lines: { show: true, fill: true, fillColor: { colors: [{ opacity: 0.1 }, { opacity: 0.1}] } } }, 
 			  	          { data: data.datesNew, label: 'Nuovi utenti', points: { show: true, radius: 4 }, lines: { show: true, fill: true, fillColor: { colors: [{ opacity: 0.1 }, { opacity: 0.1}] } } }
 			  	        ];
-						if ($scope.range=='day') $scope.plotOptions.xaxis.minTickSize = [1,'hour'];
+			  	        var range = $scope.filter.range;
+			  	        console.log((range.endDate-range.startDate)/1000/3600)
+			  	        if ((range.endDate-range.startDate)/1000/3600<=24) $scope.plotOptions.xaxis.minTickSize = [1,'hour'];
 						else $scope.plotOptions.xaxis.minTickSize = [1,'day'];
 						$.plot('#scan-plot',$scope.plotData,$scope.plotOptions);
 
@@ -301,12 +361,20 @@
 				})
 			}
 
-			function loadLastCodesStat(filter,num){
+			function loadLastCodesStat(filter){
 				//load last num scans
+
+				var filter = angular.copy(filter);
+				if (filter.campaign=="all") delete filter.campaign;
+				if (filter.brand=="all") delete filter.brand;
+				delete filter.range;
+				var num = filter.lastCodes;
+				delete filter.lastCodes;
+
 				$http.get(config.API.baseUrl+'dashboard/last/'+num,{params:filter})
 				.success(function(data,status){
 					if (status==200){
-						if ((!!data) && (data.length)){
+						if (!!data){
 							$scope.lastCodesView = true;
 
 							$scope.detailMapMarker = data
@@ -321,7 +389,6 @@
 									last_name: "",
 									address: ""
 								}
-								else console.log(code.user.first_name)
 								if ((!!code.user) && (!code.user.image)) code.user.image = "content/images_static/user_placeholder.png";
 
 								if ((!!code.lat) && (!!code.lng)){

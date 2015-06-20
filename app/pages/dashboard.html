@@ -1,12 +1,16 @@
 <div class="bg-light lter b-b wrapper-md relative" id="dashboard-page">
   <h1 class="m-n font-thin h3">Dashboard</h1>
   <div class="center">
-  	<i class="glyphicon glyphicon-filter"></i>
-  	<select ng-options="campaign.id as campaign.name for campaign in campaigns" ng-model="campaign" class="form-control m-b range-select"></select>
   </div>
-  <div class="right">
-  	<i class="glyphicon glyphicon-calendar"></i>
-  	<input date-range-picker class="form-control date-picker" type="text" ng-model="range" options="datePickerOptions"/>
+  <div class="right">  
+  	<i class="glyphicon glyphicon-tags"></i>
+  	<select ng-change="filterChanged('brand')" ng-options="brand.id as brand.name for brand in brands" ng-model="filter.brand" class="form-control m-b range-select"></select>
+  	<i class="glyphicon glyphicon-filter"></i>
+  	<select ng-change="filterChanged('campaign')" ng-options="campaign.id as campaign.name for campaign in campaigns" ng-model="filter.campaign" class="form-control m-b range-select"></select>
+  	<i ng-class="{'collapsed': !filter.lastCodes}" class="glyphicon glyphicon-list"></i>
+	<select ng-class="{'collapsed': !filter.lastCodes}" ng-change="filterChanged('lastCodes')" ng-options="last.value as last.name for last in lastCodesMenu" ng-model="filter.lastCodes" class="form-control m-b range-select"></select>
+  	<i class="glyphicon glyphicon-calendar" ng-class="{'collapsed': rangeCollapsed}"></i>
+  	<input ng-class="{'collapsed': rangeCollapsed}" id="date-range-picker" ng-change="filterChanged('range')" date-range-picker class="form-control date-picker" type="text" ng-model="filter.range" options="datePickerOptions"/>
   </div>
 </div>
 

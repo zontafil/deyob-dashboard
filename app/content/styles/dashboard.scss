@@ -3,6 +3,17 @@
 
 @import 'vars';
 
+#dashboard-page{
+	i.collapsed{
+		z-index: -1;
+
+	}
+	input.collapsed,select.collapsed{
+		width: 40px;
+		background: transparent;
+	}
+}
+
 body .app-content{
 
 	#dashboard-page{
