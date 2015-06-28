@@ -256,9 +256,15 @@ module.exports = function (grunt) {
     // Performs rewrites based on filerev and the useminPrepare configuration
     usemin: {
       html: ['<%= yeoman.dist %>/{,*/}*.html'],
+      js: ['<%= yeoman.dist %>/scripts/*.js'],
       css: ['<%= yeoman.dist %>/styles/{,*/}*.css'],
       options: {
-        assetsDirs: ['<%= yeoman.dist %>','<%= yeoman.dist %>/content/images']
+        assetsDirs: ['<%= yeoman.dist %>','<%= yeoman.dist %>/content/images'],
+        patterns: {
+            js: [
+                [/(content\/images\/.*?\.(?:gif|jpeg|jpg|png|webp))/gm, 'Update the JS to reference our revved images']
+            ]
+        }
       }
     },
 
