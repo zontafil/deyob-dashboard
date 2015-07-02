@@ -1,0 +1,148 @@
+(function(){
+	angular
+		.module("app")
+		.controller("Product",Product);
+
+		Product.$inject = [
+			"$scope",
+			"$routeParams",
+			"productModel",
+			"Upload",
+			"logService",
+			"config",
+			"imageproductModel"
+		];
+
+		function Product($scope,$routeParams,productModel,Upload,logService,config,imageproductModel){
+
+			initialize();
+
+			$scope.myImage='';
+			$scope.myCroppedImage='';
+			$scope.product = {};
+			$scope.save = save;
+			$scope.format = 'dd.MM.yyyy';
+			$scope.openDateStart = openDateStart;
+			$scope.openDateStop = openDateStop;
+			$scope.addImage = addImage;
+			$scope.deleteImage = deleteImage;
+
+			$scope.dateOptions = {
+			  formatYear: 'yy',
+			  startingDay: 1,
+			  class: 'datepicker'
+			};
+
+			function openDateStart($event) {
+			  $event.preventDefault();
+			  $event.stopPropagation();
+
+			  $scope.openedStart = true;
+			};
+			function openDateStop($event) {
+			  $event.preventDefault();
+			  $event.stopPropagation();
+
+			  $scope.openedStop = true;
+			};
+
+			function addImage(){
+				if (!!$scope.myCroppedImage){
+                	var blob = dataURItoBlob($scope.myCroppedImage)
+                    Upload.upload({
+                      url: config.API.baseUrl+'imageproduct', // upload.php script, node.js route, or servlet url
+                      method: 'POST',
+                      headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
+                      file: blob, // single file or a list of files. list is only for html5,
+                      fields:{
+                      	product: $scope.product.id
+                      }
+                    }).success(function(data, status, headers, config) {
+                        if ((status==200) || (status==201)) {
+                        	if (!$scope.product.images) $scope.product.images = [];
+                        	$scope.product.images.push(data);
+                        	var news = newsModel.get($scope.newsDetailObj.id);
+                        	if (!!news) news.images.push(data);
+                        	$scope.alert = {type:"success",text:"Immagine aggiunta con successo"};
+				        }
+                    });
+				}
+			}
+			function deleteImage(image){
+				if (!!image){
+					var id = image.id;
+					imageproductModel.inject(image);
+					imageproductModel.destroy(id)
+					.then(function(){
+						$scope.product.images.forEach(function(img,i){
+							if (img.id==id) $scope.product.images.splice(i,1);
+						})
+						var product = productModel.get($scope.product.id);
+						if (!!product) product.images.forEach(function(img,i){
+							if (img.id==id) product.images.splice(i,1);
+						})
+						$scope.alert = {type:"success",text:"Immagine eliminata con successo"};
+					})
+				}
+			}
+
+			function save(){
+				var id = $routeParams.id;
+
+				delete $scope.product.images;
+
+				console.log("asd")
+
+				var action = (id=="new") ? "create": "save";
+				productModel[action]($scope.product)
+				.then(function(product){
+					if (product) $scope.product = product;
+					$scope.alert = {type:"success",text:"Prodotto salvato con successo"};
+				})
+			}
+
+			function handleFileSelect(evt) {
+
+			  var file=evt.currentTarget.files[0];
+			  var reader = new FileReader();
+			  reader.onload = function (evt) {
+			    $scope.$apply(function($scope){
+			    	$scope.imageEdited = true;
+			      $scope.myImage=evt.target.result;
+			    });
+			  };
+			  console.log($scope.myImage)
+			  reader.readAsDataURL(file);
+
+			};
+
+	        function dataURItoBlob(dataURI, callback) {
+			    var byteCharacters = atob(dataURI.split(',')[1]);
+			    var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0]
+			    var byteNumbers = new Array(byteCharacters.length);
+				for (var i = 0; i < byteCharacters.length; i++) {
+				    byteNumbers[i] = byteCharacters.charCodeAt(i);
+				}
+				var byteArray = new Uint8Array(byteNumbers);
+				return new Blob([byteArray], {type: mimeString});
+			}
+
+			function initialize(){
+				var id;
+				if ((id=$routeParams.id)!='new'){
+					//fetch campaign
+					productModel.findAll({
+						id:id,
+					})
+					.then(function(product){
+					})
+					productModel.bindOne($scope,'product',id);
+				}
+
+				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
+
+			}
+
+
+		}
+})();

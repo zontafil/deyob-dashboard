@@ -31,6 +31,13 @@
             roles: ['admin']
           }
         })
+        .when('/products/:id', {
+          templateUrl: 'pages/product.html',
+          controller: 'Product',
+          data:{
+            roles: ['admin']
+          }
+        })
         .when('/campaigns/:id', {
           templateUrl: 'pages/campaign.html',
           controller: 'Campaign',
