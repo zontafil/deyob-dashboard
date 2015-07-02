@@ -91,8 +91,6 @@
 
 				delete $scope.product.images;
 
-				console.log("asd")
-
 				var action = (id=="new") ? "create": "save";
 				productModel[action]($scope.product)
 				.then(function(product){
