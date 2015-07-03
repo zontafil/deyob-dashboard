@@ -48,7 +48,7 @@
   
 
   <!-- PRODOTTI -->
-    <li>
+    <li ng-class="{'active': Utils.isActive('/products')}">
       <a ng-href="/#!/products" class="auto">      
         <span class="pull-right text-muted">
           <i class="fa fa-fw fa-angle-right text"></i>
@@ -58,9 +58,9 @@
         <span class="font-bold" translate="aside.prodotti">Prodotti</span>
       </a>
       <ul class="nav nav-sub dk">
-        <li ui-sref-active="active">
-          <a ui-sref="app.dashboard-v1">
-            <span>Prodotti</span>
+        <li ng-class="{'active': Utils.isActive('/products/')}">
+          <a href="/#!/products/new">
+            <span>Nuovo prodotto</span>
           </a>
         </li>
       </ul>
