@@ -43,7 +43,6 @@
                 },
                 controller: ['$scope', '$attrs', '$http','$timeout', function($scope, $attrs, $http, $timeout) {
                     $scope.downloadPdf = function() {
-                        console.log('porcodio')
                         if ($scope.downloaded){
                             $scope.downloaded = false;
 
