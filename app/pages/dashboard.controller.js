@@ -62,11 +62,12 @@
 		  	    $scope.plotOptions = {
 		  	          colors: [ '#23b7e5','#fad733' ],
 		  	          series: { shadowSize: 2 },
-		  	          xaxis:{ mode: 'time',minTickSize: [1,'hour'],font: { color: '#ccc' } },
+		  	          xaxis:{ timezone: "browser",mode: 'time',minTickSize: [1,'hour'],font: { color: '#ccc' } },
 		  	          yaxis:{ font: { color: '#ccc' } },
 		  	          grid: { hoverable: true, clickable: true, borderWidth: 0, color: '#ccc' },
 		  	          tooltip: true,
-		  	          tooltipOpts: { content: '%s of %x.1 is %y.4',  defaultTheme: false, shifts: { x: 0, y: 20 } }
+		  	          tooltipOpts: { content: '%s of %x.1 is %y.4',  defaultTheme: false, shifts: { x: 0, y: 20 } },
+		  	          timezone: "browser"
 		  	        };
 		  	    $scope.genderOptions = {
 			  	          series: { pie: { show: true, innerRadius: 0.5, stroke: { width: 0 }, label: { show: true, threshold: 0.05 } } },
