@@ -12,6 +12,13 @@
 		width: 40px;
 		background: transparent;
 	}
+
+	.active-users{
+		span{
+			display: block;
+			text-align: right;
+		}
+	}
 }
 
 body .app-content{

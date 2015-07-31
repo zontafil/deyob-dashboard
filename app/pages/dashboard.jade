@@ -20,6 +20,10 @@
             .text-primary-dk.font-thin.h1
               span {{scanTotal}}
             span.text-muted.text-xs Scansioni totali
+            .right.active-users(ng-show="campaign")
+              span.text-primary-dk.font-thin.h1 {{campaign.uniqueUsers}}
+              span.text-muted.text-xs Utenti attivi
+
     // COUNTRIES
     .col-sm-6(ng-show='!lastCodesView')
       .panel.panel-default

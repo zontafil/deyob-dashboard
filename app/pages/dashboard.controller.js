@@ -278,6 +278,7 @@
 
 					$scope.countries = data.countries;
 					$scope.scanTotal = data.total;
+					$scope.campaign = data.campaign;
 
 					//build countries and cities data
 						var countries = {}, cities = {};
