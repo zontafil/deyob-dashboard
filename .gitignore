@@ -5,3 +5,5 @@ dist
 bower_components
 dist*.tgz
 *.sublime*
+STATIC/
+releases/
