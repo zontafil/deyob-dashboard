@@ -4,8 +4,10 @@
           http: true
         },
         API:{
-          baseUrl: 'http://localhost:1337/apiv1/',
-          baseUrlAssets: 'http://localhost:1337/apiv1/store/',
+          baseUrl: 'http://localhost:14050/apiv1/',
+          baseUrlAssets: 'http://localhost:14050/apiv1/store/',
+          // baseUrl: 'http://52.25.62.75:14050/apiv1/',
+          // baseUrlAssets: 'http://52.25.62.75:14050/apiv1/store/',
           // baseUrl: 'http://api.deyob.com/apiv1/',
           // baseUrlAssets: 'http://api.deyob.com/apiv1/store/',
           idAttribute: 'id',

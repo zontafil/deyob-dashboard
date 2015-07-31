@@ -1,0 +1,23 @@
+.bg-light.lter.b-b.wrapper-md
+  h1.m-n.font-thin.h3 Esporta Codici
+#codes-bulk-page.wrapper-md
+  .panel.panel-success
+    .panel-body
+      form.form-horizontal(method='get')
+        // ID BEGIN / END
+        .form-group.id-range
+          label.col-sm-2.control-label ID iniziale
+          .col-sm-2
+            input.form-control.rounded(type='number', ng-model='codeParams.idBegin', ng-required='true')
+        .form-group.id-range
+          label.col-sm-2.control-label ID finale
+          .col-sm-2
+            input.form-control.rounded(type='number', ng-model='codeParams.idEnd', ng-required='true')
+        // ACTION BUTTONS
+        .line.line-dashed.b-b.line-lg.pull-in
+        .form-group
+          .col-sm-4.col-sm-offset-2
+            file-download(auth-download='', url='{{baseUrl}}code/export/{{codeParams.idBegin}}/{{codeParams.idEnd}}', filename='codesExport.csv')
+            // <button ng-click="exportCodes()" type="submit" class="btn btn-primary">Esporta Codici</button>
+  alert-message(message='logService.lastMessage')
+  alert-message(message='alert')

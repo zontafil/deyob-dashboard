@@ -1,0 +1,73 @@
+// list
+ul.nav
+  // DASHBOARD
+  li(ng-class="{'active': Utils.isActive('/dashboard')}")
+    a.auto(ng-href='/#!/')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-stats.icon.text-info-dker
+      span.font-bold(translate='aside.dashboard') Dashboard
+    ul.nav.nav-sub.dk
+  // BRANDS
+  li(ng-class="{'active': Utils.isActive('/brands')}")
+    a.auto(ng-href='/#!/brands')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-tags.icon.text-info-dker
+      span.font-bold(translate='aside.brands') Brands
+    ul.nav.nav-sub.dk
+      li(ng-class="{'active': Utils.isActive('/brands/new')}")
+        a(href='/#!/brands/new')
+          span Nuovo Brand
+  // PRODOTTI
+  li(ng-class="{'active': Utils.isActive('/products')}")
+    a.auto(ng-href='/#!/products')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-stats.icon.text-info-dker
+      span.font-bold(translate='aside.prodotti') Prodotti
+    ul.nav.nav-sub.dk
+      li(ng-class="{'active': Utils.isActive('/products/')}")
+        a(href='/#!/products/new')
+          span Nuovo prodotto
+  // CODICI
+  li(ng-class="{'active': Utils.isActive('/codes')}")
+    a.auto(ng-href='/#!/codes')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-qrcode.icon.text-info-dker
+      span.font-bold(translate='aside.codici') Codici
+    ul.nav.nav-sub.dk
+      li(ng-class="{'active': Utils.isActive('/codes/bulk')}")
+        a(href='/#!/codes/bulk')
+          span Modifica codici
+      li(ng-class="{'active': Utils.isActive('/codes/new')}")
+        a(href='/#!/codes/new')
+          span Crea Codici
+      li(ng-class="{'active': Utils.isActive('/codes/export')}")
+        a(href='/#!/codes/export')
+          span Esporta Codici
+  // CAMPAGNE
+  li(ng-class="{'active': Utils.isActive('/campaigns')}")
+    a.auto(ng-href='/#!/campaigns')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-bullhorn.icon.text-info-dker
+      span.font-bold(translate='aside.campagne') Campagne
+    ul.nav.nav-sub.dk
+      li(ng-class="{'active': Utils.isActive('/campaigns/new')}")
+        a(href='/#!/campaigns/new')
+          span Nuova campagna
+  // NEWS
+  li(ng-class="{'active': Utils.isActive('/news')}")
+    a.auto(ng-href='/#!/news')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-globe.icon.text-info-dker
+      span.font-bold(translate='aside.news') Notizie
