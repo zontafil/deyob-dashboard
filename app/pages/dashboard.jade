@@ -41,29 +41,38 @@
     .col-md-12(ng-show='!lastCodesView')
       .panel.panel-default
         .panel-heading.b-b.b-light Andamento scansioni
-        .panel-body
+        .panel-body.small
           #scan-plot(style='height:240px')
     // DONUTS
     .row(ng-show='!lastCodesView')
       .col-md-6
         .panel.panel-default
           .panel-heading.b-b.b-light Nuovi Utenti
-          .panel-body
+          .panel-body.small
             #new-user-chart(style='height:240px')
       .col-md-6
         .panel.panel-default
           .panel-heading.b-b.b-light Sesso
-          .panel-body
-            #gender-chart(style='height:240px')
+          .panel-body#gender-info.small
+            .male
+              img(src="/content/images/male.png")
+              .text
+                span.percentage {{genderData.malePercentage}} %
+                span.info Uomini
+            .female
+              img(src="/content/images/female.png")
+              .text
+                span.percentage {{genderData.femalePercentage}} %
+                span.info Donne
       .col-md-6
         .panel.panel-default
           .panel-heading.b-b.b-light Piattaforma
-          .panel-body
+          .panel-body.small
             #os-chart(style='height:240px')
       .col-md-6
         .panel.panel-default
           .panel-heading.b-b.b-light Eta
-          .panel-body
+          .panel-body.small
             #age-chart(style='height:240px')
     // MAP
     .col-sm-12.map-container
