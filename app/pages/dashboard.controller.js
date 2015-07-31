@@ -316,9 +316,14 @@
 						$.plot('#new-user-chart',$scope.newUserData,$scope.genderOptions);
 
 					//rebuild gender Chart
+						if (!data.male) data.male = 0;
+						if (!data.female) data.female = 0;
+						var malePercentage = (data.total) ? data.male / data.total * 100 : 0;
+						var femalePercentage = (data.total) ? data.female / data.total * 100 : 0;
+
 						$scope.genderData = {
-							malePercentage: data.male / data.total * 100,
-							femalePercentage: data.female / data.total * 100
+							malePercentage: malePercentage,
+							femalePercentage: femalePercentage
 						}
 
 					//rebuild os Chart
