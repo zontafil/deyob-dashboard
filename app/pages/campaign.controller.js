@@ -135,6 +135,9 @@
 				    resolve: {
 				        award: function(){
 				            return award;
+				        },
+				        campaign: function(){
+				        	return $scope.campaign;
 				        }
 				    }
 				});

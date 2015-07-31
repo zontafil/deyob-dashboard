@@ -3,11 +3,12 @@
         .module('app')
         .controller('EditAwardModal',EditAwardModal);
 
-        EditAwardModal.$inject = ['$scope','$modalInstance','award','config']
+        EditAwardModal.$inject = ['$scope','$modalInstance','award',"campaign",'config']
 
-        function EditAwardModal($scope,$modalInstance,award,config){
+        function EditAwardModal($scope,$modalInstance,award,campaign,config){
 
             $scope.award = award;
+            $scope.campaign = campaign;
             $scope.formSubmitted = false;
             $scope.imageEdited = false;
             $scope.formImage = '';
