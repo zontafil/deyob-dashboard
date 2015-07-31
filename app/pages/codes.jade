@@ -1,46 +1,28 @@
 #codes-page
-  .option-bar-container(ng-if='false')
-    .option-bar.bg-light.lter.b-b.wrapper-md(ng-class="{'active': gridApi.selection.getSelectedRows().length}")
-      .option-bar-content
-        li(ng-click='deleteSelected()')
-          i.glyphicon.glyphicon-remove
-          span Elimina
-        li(ng-click='editSelected()')
-          i.glyphicon.glyphicon-edit
-          span Modifica
+  #dashboard-page.bg-light.lter.b-b.wrapper-md.relative.acodes-header
+    h1.m-n.font-thin.h3(ng-show='!codeFilter.block') Codici
+    .codes-header-title(ng-show='!!codeFilter.block')
+      h1.m-n.font-thin.h3 {{codeFilter.block.begin}}
+      file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='codes.csv')
+      button.btn.btn-success(ng-click='editBlock(currentBlock)') Modifica
+    // <h1 class="m-n font-thin h3">Dashboard</h1>
+    .center
+    .right
+      i.glyphicon.glyphicon-bullhorn
+      select.form-control.m-b.range-select(ng-options='brand.id as brand.name for brand in brands', ng-model='codeFilter.brand')
+      i.glyphicon.glyphicon-filter
+      select.form-control.m-b.range-select(ng-options='campaign.id as campaign.name for campaign in campaigns', ng-model='campaign')
+      i.glyphicon.glyphicon-calendar
+      input.form-control.date-picker(date-range-picker='', type='text', ng-model='range', options='datePickerOptions')
+
   // FILTERS
   .sidebar.codes-sidebar
-    // campaigns
-    .add(ng-class="{'active': isNew}")
-      i.glyphicon.glyphicon-bullhorn
-      span Campagna
+    // blocks
     .item-list
-      .item(ng-repeat='campaign in campaigns', ng-class="{'active': codeFilter.campaign == campaign.id }")
-        span.title(ng-click='codeFilter.campaign=campaign.id') {{campaign.name}}
-        .icon(ng-click="removeFilter('campaign')")
-          i.glyphicon.glyphicon-remove
-    // brands
-    .add(ng-class="{'active': isNew}")
-      i.glyphicon.glyphicon-tags
-      span Brand
-    .item-list
-      .item(ng-repeat='brand in brands', ng-class="{'active': codeFilter.brand == brand.id }")
-        span.title(ng-click='codeFilter.brand=brand.id') {{brand.name}}
-        .icon(ng-click="removeFilter('brand')")
-          i.glyphicon.glyphicon-remove
-    // actions
-    .add(ng-class="{'active': isNew}")
-      i.glyphicon.glyphicon-play-circle
-      span Azione
-    .item-list
-      .item(ng-class="{'active': codeFilter.action == 1 }")
-        span.title(ng-click='codeFilter.action=1') Si
-        .icon(ng-click="removeFilter('action')")
-          i.glyphicon.glyphicon-remove
-      .item(ng-class="{'active': codeFilter.action == 0 }")
-        span.title(ng-click='codeFilter.action=0') No
-        .icon(ng-click="removeFilter('action')")
-          i.glyphicon.glyphicon-remove
+      .item(ng-click='codeFilter.block=block', ng-repeat='block in blocks', ng-class="{'active': codeFilter.block.id == block.id }")
+        span.title {{block.begin}} ({{block.quantity}})
+          .icon(ng-click="removeFilter('campaign')")
+            i.glyphicon.glyphicon-remove
   .codes-content(ng-show='blocks.length')
     .blocks-container.col-md-12
       .panel.wrapper
@@ -50,5 +32,5 @@
           button.btn.btn-success(ng-click='editBlock(currentBlock)') Modifica
         .block(ng-repeat="block in blocks | orderBy:'begin'", ng-class="{'active':(currentBlock.begin == block.begin)}")
           span.label.bg-primary(ng-click='loadCodes(block)') {{block.begin}} - {{block.end}}
-    .row.table-responsive.wrapper-md.codes-table(ng-show='gridOptions.data.length')
+    //- .row.table-responsive.wrapper-md.codes-table(ng-show='gridOptions.data.length')
       .grid(ui-grid='gridOptions', ui-grid-auto-resize='', ui-grid-selection='', adapt-to-window='')

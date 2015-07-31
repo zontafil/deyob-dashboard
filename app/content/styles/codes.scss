@@ -4,6 +4,12 @@
 	}
 	.codes-content{
 		margin-left: 200px;
+		position: absolute;
+		right: 0px;
+		left: 200px;
+		bottom: 0px;
+		top: 121px;
+		overflow-y: auto;
 	}
 	.block{
 		margin-right: 15px;
@@ -47,6 +53,9 @@
 		margin-right: 0px;
 	}
 
-
+	.sidebar{
+		margin-top: 66px;
+		overflow-y: auto;
+	}
 
 }
