@@ -47,6 +47,13 @@ module.exports = function (grunt) {
         files: ['test/spec/{,*/}*.js'],
         tasks: ['newer:jshint:test', 'karma']
       },
+      jade: {
+        files: ['<%= yeoman.app %>/{,*/}*.jade','<%= yeoman.app %>/pages/{,*/}*.jade','<%= yeoman.app %>/components/{,*/}*.jade'],
+        tasks: ['jade'],
+        options: {
+          livereload: '<%= connect.options.livereload %>'
+        }
+      },
       compass: {
         files: ['<%= yeoman.app %>/content/styles/{,*/}*.{scss,sass}'],
         tasks: ['compass:server', 'autoprefixer']
@@ -174,6 +181,26 @@ module.exports = function (grunt) {
         ignorePath: /(\.\.\/){1,2}bower_components\//
       }
     },
+
+    // JADE
+      jade: {
+        compile: {
+          options: {
+            data: {
+              debug: false
+            }
+          },
+          files: [ 
+            {
+                cwd: "app/",
+                src: "*/{,*/}*.jade",
+                dest: ".tmp/",
+                expand: true,
+                ext: ".html"
+            },
+          ]
+        }
+      },
 
     // Compiles Sass to CSS and generates necessary files if requested
     compass: {
@@ -427,6 +454,12 @@ module.exports = function (grunt) {
         },
         {
           expand: true,
+          cwd: '.tmp/',
+          dest: '<%= yeoman.dist %>',
+          src: '**/*.html'
+        },
+        {
+          expand: true,
           cwd: 'bower_components/font-awesome',
           src: 'fonts/*',
           dest: '<%= yeoman.dist %>'
@@ -467,7 +500,8 @@ module.exports = function (grunt) {
       server: [
         'compass:server',
         'less',
-        'copy:styles'
+        'copy:styles',
+        "jade"
       ],
       test: [
         'compass'
@@ -477,7 +511,8 @@ module.exports = function (grunt) {
         'less',
         'copy:styles',
         'imagemin',
-        'svgmin'
+        'svgmin',
+        "jade"
       ]
     },
 

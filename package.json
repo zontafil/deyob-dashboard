@@ -2,8 +2,9 @@
   "name": "caseificiosanrocco",
   "version": "0.0.0",
   "dependencies": {
-    "grunt-sails-linker": "^0.9.5",
-    "grunt-contrib-less": "~1.0.1"
+    "grunt-contrib-jade": "^0.15.0",
+    "grunt-contrib-less": "~1.0.1",
+    "grunt-sails-linker": "^0.9.5"
   },
   "devDependencies": {
     "grunt": "^0.4.1",
