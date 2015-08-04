@@ -35,20 +35,23 @@ ul.nav
           span Nuovo prodotto
   // CODICI
   li(ng-class="{'active': Utils.isActive('/codes')}")
-    a.auto(ng-href='/#!/codes')
+    a.auto(ng-href='/#!/codes/generate')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
         i.fa.fa-fw.fa-angle-down.text-active
       i.glyphicon.glyphicon-qrcode.icon.text-info-dker
       span.font-bold(translate='aside.codici') Codici
     ul.nav.nav-sub.dk
-      li(ng-class="{'active': Utils.isActive('/codes/bulk')}")
+      li(ng-class="{'active': Utils.isActive('/codes/generate')}")
+        a(href='/#!/codes/generate')
+          span Genera Codici
+      li(ng-class="{'active': Utils.isActive('/codes/edit')}")
+        a(href='/#!/codes/edit')
+          span Gestisci Codici
+      //- li(ng-class="{'active': Utils.isActive('/codes/bulk')}")
         a(href='/#!/codes/bulk')
           span Modifica codici
-      li(ng-class="{'active': Utils.isActive('/codes/new')}")
-        a(href='/#!/codes/new')
-          span Crea Codici
-      li(ng-class="{'active': Utils.isActive('/codes/export')}")
+      //- li(ng-class="{'active': Utils.isActive('/codes/export')}")
         a(href='/#!/codes/export')
           span Esporta Codici
   // CAMPAGNE

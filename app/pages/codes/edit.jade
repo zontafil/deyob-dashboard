@@ -1,0 +1,105 @@
+#codes-page
+
+  // HEADER
+  #dashboard-page.bg-light.lter.b-b.wrapper-md.relative.acodes-header
+    h1.m-n.font-thin.h3(ng-show='!codeFilter.block') Codici
+    .codes-header-title(ng-show='codeFilter.block')
+      h1.m-n.font-thin.h3 Blocco {{codeFilter.block.begin}} - {{codeFilter.block.end}}
+      h1.small    ({{codeFilter.block.end - codeFilter.block.begin + 1}} codici)
+    .center
+    .right.actions(ng-show="codeFilter.block")
+      .nonassigned-actions(ng-show="codeParams.block.assigned")
+        file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='codes.csv')
+        button.btn.btn-success(ng-click='editBlock(currentBlock)') Modifica
+      .assigned-actions(ng-show="!codeParams.block.assigned")
+        input.btn.btn-success(type="submit", ng-disabled="!form.$valid", ng-click='assignBlocks(codeFilter.block)', value="Assegna") 
+
+  // SIDEBAR
+  .sidebar.codes-sidebar
+
+    //assigned filters
+    .assigned-filters.row
+      .col-md-4.filter(ng-click="selectAssignedFilter('all')", ng-class="{'active':assignedFilter=='all'}") Tutti
+      .col-md-4.filter(ng-click="selectAssignedFilter('assigned')", ng-class="{'active':assignedFilter=='assigned'}") Assegnati
+      .col-md-4.filter(ng-click="selectAssignedFilter('unassigned')", ng-class="{'active':assignedFilter=='unassigned'}") Vuoti
+
+    //filters
+    .filters.row
+      .col-md-4.filter
+        i.glyphicon.glyphicon-bullhorn
+        select.col-md-4.form-control.m-b.range-select(ng-options='brand.id as brand.name for brand in brands', ng-model='codeFilter.brand')
+      .col-md-4.filter
+        i.glyphicon.glyphicon-filter
+        select.col-md-4.form-control.m-b.range-select(ng-options='campaign.id as campaign.name for campaign in campaigns', ng-model='campaign')
+      .col-md-4.filter
+        i.glyphicon.glyphicon-calendar
+        input.col-md-4.form-control.date-picker(date-range-picker='', type='text', ng-model='range', options='datePickerOptions')
+
+
+
+    // blocks
+    .item-list
+      .item(ng-click='selectBlock(block)', ng-repeat='block in blocks', ng-class="{'active': codeFilter.block.id == block.id }")
+        span.title {{block.begin}} ({{block.quantity}})
+
+  // BLOCK DETAIL
+  .block-detail(ng-show='codeFilter.block')
+    .panel.panel-success
+      .panel-body
+        form.form-horizontal(name='form', novalidate='', method='get', ng-submit='doBulk(form.$valid)', ng-class="{'submitted': formSubmitted}")
+          // ID BEGIN / END
+          .form-group.id-range
+            label.col-sm-2.control-label ID iniziale
+            .col-sm-2
+              input.form-control.rounded(type='text', name='idBegin', ng-change='rangeChanged()', ng-model='codeParams.idBegin', ng-required='true')
+            .custom-error(ng-show='form.idBegin.$invalid')
+              | Errore: 
+              span(ng-show='form.idBegin.$error.required') Campo obbligatorio
+          .form-group.id-range
+            label.col-sm-2.control-label Quantita
+            .col-sm-2
+              input.form-control.rounded(type='number', name='range', ng-change='rangeChanged()', ng-model='codeParams.range', ng-required='true')
+            .custom-error(ng-show='form.idEnd.$invalid')
+              | Errore: 
+              span(ng-show='form.idEnd.$error.required') Campo obbligatorio
+          // BRAND
+          .line.line-dashed.b-b.line-lg.pull-in
+          .form-group
+            label.col-sm-2.control-label Brand
+            .col-sm-10
+              select.form-control.m-b(required="true", ng-change="reloadCampaigns()", ng-options='brand.id as brand.name for brand in brands', ng-model='codeParams.brand')
+          // CAMPAIGN
+          .line.line-dashed.b-b.line-lg.pull-in
+          .form-group
+            label.col-sm-2.control-label Campagna
+            .col-sm-10
+              select.form-control.m-b(required, name="campaign", ng-options='campaign.id as campaign.name for campaign in campaigns', ng-model='codeParams.campaign')
+          .form-group(ng-if='!!codeParams.campaign && campaignsIndex[codeParams.campaign].type==2', ng-init='codeParams.winner=false')
+            label.col-sm-2.control-label Vincitore
+            .col-sm-10
+              select.form-control.m-b(ng-options='winner.value as winner.name for winner in instantWinValues', ng-model='codeParams.winner')
+          // ACTION LINK
+          .line.line-dashed.b-b.line-lg.pull-in
+          .form-group
+            label.col-sm-2.control-label Azione
+            .col-sm-10
+              select.form-control.m-b(ng-options='action.value as action.name for action in actionTypes', ng-model='actionType')
+          .form-group
+            label.col-sm-2.control-label
+            .col-sm-10(ng-if="actionType=='youtube'")
+              input.form-control(type='text', name='youtube', ng-model='$parent.youtubeLink', placeholder='Link video', ayoutube-validate='')
+            .col-sm-10(ng-show="actionType=='html'")
+              div(text-angular='', ng-model='$parent.actionHtml', ta-toolbar="[['h1','h2','h3','ul'],['bold','italics','underline']]")
+              // IMAGE CROP
+              .action-image-crop
+                .col-sm-3
+                  label.col-sm-12.control-label.no-padding Seleziona un'immagine
+                  input#fileInput.col-sm-12.no-padding(type='file')
+                .col-sm-6
+                  .col
+                    .wrapper-sm.b-a.bg-white.m-r-xs.m-b-xs
+                      .bg-light(style='height:320px')
+                        img-crop(image='actionImage', result-image='actionCroppedImage', result-image-size='160', area-type='square')
+            .custom-error(ng-show='form.youtube.$invalid')
+              | Errore: 
+              span(ng-show='form.youtube.$error.youtube') Inserisci un link youtube valido

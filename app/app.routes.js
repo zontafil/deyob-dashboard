@@ -62,24 +62,38 @@
             viewType: function(){return 'bulk';}
           }
         })
-        .when('/codes/bulk', {
-          templateUrl: 'pages/codesBulk.html',
-          controller: 'CodesBulk',
-          data:{
-            roles: ['admin','brand']
-          },
-          resolve:{
-            viewType: function(){return 'bulk';}
-          }
-        })
-        .when('/codes/new', {
-          templateUrl: 'pages/codesNew.html',
-          controller: 'CodesBulk',
+        // .when('/codes/bulk', {
+        //   templateUrl: 'pages/codesBulk.html',
+        //   controller: 'CodesBulk',
+        //   data:{
+        //     roles: ['admin','brand']
+        //   },
+        //   resolve:{
+        //     viewType: function(){return 'bulk';}
+        //   }
+        // })
+        // .when('/codes/new', {
+        //   templateUrl: 'pages/codesNew.html',
+        //   controller: 'CodesBulk',
+        //   data:{
+        //     roles: ['admin']
+        //   },
+        //   resolve:{
+        //     viewType: function(){return 'new';}
+        //   }
+        // })
+        .when('/codes/generate', {
+          templateUrl: 'pages/codes/generate.html',
+          controller: 'CodesGenerate',
           data:{
             roles: ['admin']
-          },
-          resolve:{
-            viewType: function(){return 'new';}
+          }
+        })
+        .when('/codes/edit', {
+          templateUrl: 'pages/codes/edit.html',
+          controller: 'CodesEdit',
+          data:{
+            roles: ['admin']
           }
         })
         .when('/codes/export', {
@@ -89,13 +103,13 @@
             roles: ['admin','brand']
           },
         })
-        .when('/codes', {
-          templateUrl: 'pages/codes.html',
-          controller: 'Codes',
-          data:{
-            roles: ['admin','brand']
-          }
-        })
+        // .when('/codes', {
+        //   templateUrl: 'pages/codes.html',
+        //   controller: 'Codes',
+        //   data:{
+        //     roles: ['admin','brand']
+        //   }
+        // })
         .when('/news', {
           templateUrl: 'pages/news.html',
           controller: 'News',
