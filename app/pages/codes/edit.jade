@@ -2,17 +2,17 @@
 
   // HEADER
   #dashboard-page.bg-light.lter.b-b.wrapper-md.relative.acodes-header
-    h1.m-n.font-thin.h3(ng-show='!codeFilter.block') Codici
-    .codes-header-title(ng-show='codeFilter.block')
-      h1.m-n.font-thin.h3 Blocco {{codeFilter.block.begin}} - {{codeFilter.block.end}}
-      h1.small    ({{codeFilter.block.end - codeFilter.block.begin + 1}} codici)
+    h1.m-n.font-thin.h3(ng-show='!currentBlock') Codici
+    .codes-header-title(ng-show='currentBlock')
+      h1.m-n.font-thin.h3 Blocco {{currentBlock.begin}} - {{currentBlock.end}}
+      h1.small    ({{currentBlock.end - currentBlock.begin + 1}} codici)
     .center
-    .right.actions(ng-show="codeFilter.block")
-      .nonassigned-actions(ng-show="codeParams.block.assigned")
+    .right.actions(ng-show="currentBlock")
+      .nonassigned-actions(ng-show="currentBlock.assigned")
         file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='codes.csv')
-        button.btn.btn-success(ng-click='editBlock(currentBlock)') Modifica
-      .assigned-actions(ng-show="!codeParams.block.assigned")
-        input.btn.btn-success(type="submit", ng-disabled="!form.$valid", ng-click='assignBlocks(codeFilter.block)', value="Assegna") 
+        button.btn.btn-success(ng-click='saveBlock(currentBlock)') Salva
+      .assigned-actions(ng-show="!currentBlock.assigned")
+        input.btn.btn-success(type="submit", ng-disabled="!formEmpty.$valid", ng-click='assignBlocks(codeParams)', value="Assegna") 
 
   // SIDEBAR
   .sidebar.codes-sidebar
@@ -39,27 +39,27 @@
 
     // blocks
     .item-list
-      .item(ng-click='selectBlock(block)', ng-repeat='block in blocks', ng-class="{'active': codeFilter.block.id == block.id }")
+      .item(ng-click='selectBlock(block)', ng-repeat='block in blocks | orderBy:"updatedAt":true', ng-class="{'active': currentBlock.id == block.id }")
         span.title {{block.begin}} ({{block.quantity}})
 
-  // BLOCK DETAIL
-  .block-detail(ng-show='codeFilter.block')
+  // BLOCK DETAIL EMPTY BLOCK
+  .block-detail(ng-show='currentBlock && !currentBlock.assigned')
     .panel.panel-success
       .panel-body
-        form.form-horizontal(name='form', novalidate='', method='get', ng-submit='doBulk(form.$valid)', ng-class="{'submitted': formSubmitted}")
+        form.form-horizontal(name='formEmpty', novalidate='', method='get', ng-submit='doBulk(form.$valid)', ng-class="{'submitted': formSubmitted}")
           // ID BEGIN / END
           .form-group.id-range
             label.col-sm-2.control-label ID iniziale
             .col-sm-2
               input.form-control.rounded(type='text', name='idBegin', ng-change='rangeChanged()', ng-model='codeParams.idBegin', ng-required='true')
-            .custom-error(ng-show='form.idBegin.$invalid')
+            //- .custom-error(ng-show='form.idBegin.$invalid')
               | Errore: 
               span(ng-show='form.idBegin.$error.required') Campo obbligatorio
           .form-group.id-range
             label.col-sm-2.control-label Quantita
             .col-sm-2
               input.form-control.rounded(type='number', name='range', ng-change='rangeChanged()', ng-model='codeParams.range', ng-required='true')
-            .custom-error(ng-show='form.idEnd.$invalid')
+            //- .custom-error(ng-show='form.idEnd.$invalid')
               | Errore: 
               span(ng-show='form.idEnd.$error.required') Campo obbligatorio
           // BRAND
@@ -78,6 +78,31 @@
             label.col-sm-2.control-label Vincitore
             .col-sm-10
               select.form-control.m-b(ng-options='winner.value as winner.name for winner in instantWinValues', ng-model='codeParams.winner')
+
+  // BLOCK DETAIL ASSIGNED BLOCK
+  .block-detail(ng-show='currentBlock && currentBlock.assigned')
+    .panel.panel-success
+      .panel-body
+        form.form-horizontal(name='formAssigned', novalidate='', method='get', ng-class="{'submitted': formSubmitted}")
+          // BRAND
+          .form-group
+            label.col-sm-2.control-label Brand
+            .col-sm-10
+              select.form-control.m-b(required="true", ng-change="reloadCampaigns()", ng-options='brand.id as brand.name for brand in brands', ng-model='currentBlock.brand')
+          // CAMPAIGN
+          .form-group
+            label.col-sm-2.control-label Campagna
+            .col-sm-10
+              select.form-control.m-b(required, name="campaign", ng-options='campaign.id as campaign.name for campaign in campaigns', ng-model='currentBlock.campaign')
+          .form-group(ng-if='!!codeParams.campaign && campaignsIndex[codeParams.campaign].type==2', ng-init='codeParams.winner=false')
+            label.col-sm-2.control-label Vincitore
+            .col-sm-10
+              select.form-control.m-b(ng-options='winner.value as winner.name for winner in instantWinValues', ng-model='codeParams.winner')
+          // PRODOTTO
+          .form-group
+            label.col-sm-2.control-label Prodotto
+            .col-sm-10
+              select.form-control.m-b(ng-options='product.id as product.name for product in products', ng-model='currentBlock.product')
           // ACTION LINK
           .line.line-dashed.b-b.line-lg.pull-in
           .form-group
@@ -103,3 +128,5 @@
             .custom-error(ng-show='form.youtube.$invalid')
               | Errore: 
               span(ng-show='form.youtube.$error.youtube') Inserisci un link youtube valido
+alert-message(message='logService.lastMessage')
+alert-message(message='alert')

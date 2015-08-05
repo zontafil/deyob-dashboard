@@ -14,10 +14,11 @@
 			'$http',
 			'config',
 			"codeblockModel",
-			"Upload"
+			"Upload",
+			"productModel"
 		];
 
-		function CodesEdit($scope,$location, codeModel, campaignModel, userModel, security, $q,$http,config,codeblockModel,Upload){
+		function CodesEdit($scope,$location, codeModel, campaignModel, userModel, security, $q,$http,config,codeblockModel,Upload,productModel){
 
 
 			$scope.deleteSelected = deleteSelected;
@@ -32,6 +33,7 @@
 			$scope.codeParams = {};
 			$scope.codeFilter = {};
 			$scope.assignBlocks = assignBlocks;
+			$scope.saveBlock = saveBlock;
 			$scope.selectAssignedFilter = selectAssignedFilter;
 
 			initialize();
@@ -42,6 +44,10 @@
 
 				userModel.findAll({role:"brand"});
 				userModel.bindAll($scope,"brands",{role:"brand"});
+
+				productModel.ejectAll();
+				productModel.findAll();
+				productModel.bindAll($scope,"products");
 
 				reloadBlocks();
 
@@ -56,48 +62,71 @@
 				}
 			}
 
-			function assignBlocks(block){
+			function saveBlock(block){
 				if (block){
-					var codeParams = $scope.codeParams;
-					var range = codeParams.range;
 					var actionType = $scope.actionType;
 
 					var blob;
 					if (actionType){
-						if (actionType=='youtube') codeParams.action = buildEmbedYoutubeCode($scope.youtubeLink);
-						else if (actionType=='empty') codeParams.action = '';
+						if (actionType=='youtube') block.action = buildEmbedYoutubeCode($scope.youtubeLink);
+						else if (actionType=='empty') block.action = '';
 						else if (actionType=='html') {
-							codeParams.action = $scope.actionHtml;
+							block.action = $scope.actionHtml;
 							if ($scope.imageEdited) blob = dataURItoBlob($scope.actionCroppedImage)
 						}
 					}
 
+					for (var i in block){
+						if ((typeof block[i] != "number") && (!block[i])) delete block[i];
+					}
+
 					var uploadConfig = {
-					  url: config.API.baseUrl+'code/bulk', // upload.php script, node.js route, or servlet url
+					  url: config.API.baseUrl+'codeblock/'+block.id, // upload.php script, node.js route, or servlet url
 					  method: "put",
-					  fields: codeParams,
+					  fields: block,
 					  headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
 					}
 					if (blob) uploadConfig.file = blob; // single file or a list of files. list is only for html5,
 
 					Upload.upload(uploadConfig)
 					.success(function(data,status){
-						if (status==200) $scope.alert = {type:'success',text:range+' codici aggiornati con successo'};
+						if (status==200) $scope.alert = {type:'success',text:'blocco modificato con successo'};
 						else if ((status==400) && (data.errorCode==5001)) $scope.alert = {type:'danger',text:"Impossibile modificare i codici. Range non valido"};
 						else if ((status==400) && (data.errorCode==5002)) $scope.alert = {type:'danger',text:"Impossibile modificare tutti i codici. Modificati "+data.records+" codici."};
 						else if (data.summary) $scope.alert = {type:'danger',text:"Errore: "+data.summary};
 						else $scope.alert = {type:'danger',text:"Errore: Impossibile creare i codici"};
 
 					})
+				}
+			}
+			function assignBlocks(codeParams){
+				if (codeParams){
 
+					$http.put(config.API.baseUrl+'code/bulk',codeParams)
+					.success(function(data,status){
+						if (status==200) $scope.alert = {type:'success',text:codeParams.range+' codici modificati con successo'};
+						else if ((status==400) && (data.errorCode==5001)) $scope.alert = {type:'danger',text:"Impossibile modificare i codici. Range non valido"};
+						else if ((status==400) && (data.errorCode==5002)) $scope.alert = {type:'danger',text:"Impossibile modificare tutti i codici. Modificati "+data.records+" codici."};
+						else if (data.summary) $scope.alert = {type:'danger',text:"Errore: "+data.summary};
+						else $scope.alert = {type:'danger',text:"Errore: Impossibile creare i codici"};
+						initialize();
+					})
 				}
 			}
 
 			function selectBlock(block){
 				if (block){
-					$scope.codeFilter.block = block;
-					$scope.codeParams.idBegin = block.begin;
-					$scope.codeParams.range = block.end - block.begin+1;
+					$scope.currentBlock = block;
+					if (!block.assigned){
+						$scope.codeParams = {
+							idBegin : block.begin,
+							range : block.end - block.begin+1
+						}
+					}
+					else{
+						campaignModel.findAll();
+						campaignModel.bindAll($scope,"campaigns");
+					}
 				}
 			}
 
@@ -120,6 +149,22 @@
 						value: 'empty'
 					},
 				];
+			}
+
+			function buildEmbedYoutubeCode(link){
+				if (!!link){
+					//compute video link for iframe and thumb
+					var regExp = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#\&\?]*).*/;
+					var match = link.match(regExp);
+					var videoId = match[7];
+					if (match&&match[7].length==11){
+						var embedLink = 'https://www.youtube.com/embed/'+videoId;
+						var thumb = 'http://img.youtube.com/vi/'+videoId+'/mqdefault.jpg';
+						return '<iframe src="'+embedLink+'" frameborder="0" allowfullscreen></iframe>';
+					}
+					else return '';
+				}
+				else return '';
 			}
 
 
@@ -158,26 +203,9 @@
 				}
 			}
 			function reloadBlocks(){
+				codeblockModel.ejectAll();
 				codeblockModel.findAll($scope.codeFilter);
 				codeblockModel.bindAll($scope,"blocks");
-				// $http.get(config.API.baseUrl+'codeblock',{params:{
-				// 	campaign: $scope.codeFilter.campaign,
-				// 	brand: $scope.codeFilter.brand,
-				// 	action: $scope.codeFilter.action
-				// }})
-				// .then(function(data){
-
-				// 	if (data.status==200) $scope.blocks = data.data;
-
-				// 	//find minimum block and print to table
-				// 	// var minBlock = {};
-				// 	// $scope.blocks.forEach(function(block){
-				// 	// 	if ((!minBlock.begin) || (block.begin<minBlock.begin)) minBlock = block;
-				// 	// })
-
-				// 	// if (!!minBlock.begin) loadCodes(minBlock); 
-
-				// })
 			}
 
 			function onRegisterApi(gridApi){
