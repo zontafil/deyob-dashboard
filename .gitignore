@@ -7,3 +7,4 @@ dist*.tgz
 *.sublime*
 STATIC/
 releases/
+prod/
