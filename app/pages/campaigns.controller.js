@@ -3,9 +3,9 @@
 		.module('app')
 		.controller('Campaigns',Campaigns);
 
-		Campaigns.$inject = ['$scope','$location', 'campaignModel','userModel','security'];
+		Campaigns.$inject = ['$scope','$location', 'campaignModel','userModel','security',"lodash","config"];
 
-		function Campaigns($scope,$location, campaignModel,userModel,security){
+		function Campaigns($scope,$location, campaignModel,userModel,security,_,config){
 
 			$scope.editSelected = editSelected;
 			$scope.deleteSelected = deleteSelected;
@@ -44,11 +44,16 @@
 					})
 				}
 
+				$scope.campaignTypesIndex = _.indexBy(config.campaignTypes,"type");
+
 				campaignModel.ejectAll();
 				campaignModel.findAll()
 				.then(function(campaigns){
 					$scope.gridOptions.data = campaigns;
-					// campaigns.forEach(campaignPopulate);
+
+					campaigns.forEach(function(campaign){
+						campaign.typeName = $scope.campaignTypesIndex[campaign.type].typeName;
+					})
 				})
 			}
 

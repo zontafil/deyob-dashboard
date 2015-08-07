@@ -28,19 +28,23 @@
         campaignTypes:[
           {
             type: 1,
-            typeName: 'lotteria'
+            typeName: 'Estrazione'
           },
           {
             type: 3,
-            typeName: 'raccolta punti'
+            typeName: 'Raccolta Punti'
           },
           {
             type: 4,
-            typeName: 'acquisto prodotti'
+            typeName: 'Carta Fedeltà'
           },
           {
             type: 2,
-            typeName: 'instant win'
+            typeName: 'Instant Win'
+          },
+          {
+            type: 5,
+            typeName: 'Virale'
           },
         ]
     }
