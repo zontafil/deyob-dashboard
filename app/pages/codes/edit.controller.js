@@ -15,10 +15,11 @@
 			'config',
 			"codeblockModel",
 			"Upload",
-			"productModel"
+			"productModel",
+			"lodash"
 		];
 
-		function CodesEdit($scope,$location, codeModel, campaignModel, userModel, security, $q,$http,config,codeblockModel,Upload,productModel){
+		function CodesEdit($scope,$location, codeModel, campaignModel, userModel, security, $q,$http,config,codeblockModel,Upload,productModel,_){
 
 
 			$scope.deleteSelected = deleteSelected;
@@ -27,6 +28,7 @@
 			$scope.editBlock = editBlock;
 			$scope.removeFilter = removeFilter;
 			$scope.baseUrl = config.API.baseUrl;
+			$scope.reloadBrandRelatedModels = reloadBrandRelatedModels;
 			$scope.reloadCampaigns = reloadCampaigns;
 			$scope.actionTypes = getActionTypes();
 			$scope.selectBlock = selectBlock;
@@ -35,6 +37,7 @@
 			$scope.assignBlocks = assignBlocks;
 			$scope.saveBlock = saveBlock;
 			$scope.selectAssignedFilter = selectAssignedFilter;
+			$scope.config = config;
 
 			initialize();
 
@@ -48,6 +51,8 @@
 				productModel.ejectAll();
 				productModel.findAll();
 				productModel.bindAll($scope,"products");
+
+				$scope.campaignTypesIndex = _.indexBy(config.campaignTypes,"type");
 
 				reloadBlocks();
 
@@ -124,8 +129,8 @@
 						}
 					}
 					else{
-						campaignModel.findAll();
-						campaignModel.bindAll($scope,"campaigns");
+						if (block.brand) reloadBrandRelatedModels(block.brand);
+						$scope.codeParams = {};
 					}
 				}
 			}
@@ -168,11 +173,27 @@
 			}
 
 
-			function reloadCampaigns(){
-				if ($scope.codeParams.brand){
+			function reloadBrandRelatedModels(brand){
+				if (brand){
+					reloadCampaigns(brand);
+					productModel.findAll({brand:brand,populate:"none"});
+					productModel.bindAll($scope,"products",{brand:brand});
+				}
+
+			}
+
+			function reloadCampaigns(brand){
+				if (brand){
 					campaignModel.ejectAll();
-					campaignModel.findAll({brand:$scope.codeParams.brand});
-					campaignModel.bindAll($scope,"campaigns");
+					campaignModel.findAll({brand:brand,populate:"none"})
+					.then(function(campaigns){
+						campaigns.forEach(function(campaign){
+							campaign.typeName = $scope.campaignTypesIndex[campaign.type].typeName;
+							campaign.fullName = campaign.name + " ("+campaign.typeName+")";
+						})
+						$scope.campaignsIndex = _.indexBy(campaigns,"id");
+					})
+					campaignModel.bindAll($scope,"campaigns",{brand:brand});
 				}
 			}
 
@@ -197,14 +218,25 @@
 						sort: "trackingCode ASC",
 						limit:200})
 					.then(function(codes){
-
 						$scope.gridOptions.data = formatCodes(codes);
 					})
 				}
 			}
 			function reloadBlocks(){
+				// $scope.codeFilter.populate = "product,campaign,brand";
 				codeblockModel.ejectAll();
-				codeblockModel.findAll($scope.codeFilter);
+				codeblockModel.findAll($scope.codeFilter)
+				.then(function(blocks){
+					// debugger
+				})
+				// codeblockModel.findAll($scope.codeFilter,{where:{
+				// 	populate: "campaign,brand,product"
+				// }})
+				// .then(function(blocks){
+				// 	blocks.forEach(function(block){
+				// 		codeblockModel.populateAll();
+				// 	})
+				// })
 				codeblockModel.bindAll($scope,"blocks");
 			}
 

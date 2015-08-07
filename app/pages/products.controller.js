@@ -24,6 +24,7 @@
 			    { name: 'Nome', field:'name' },
 			    { name: 'Scadenza',field: 'expire' },
 			    { name: 'Punti',field:'points' },
+			    { name: 'Brand',field:'brand.name' },
 			  ],
 			  data: []
 			};

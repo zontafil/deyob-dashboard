@@ -10,10 +10,11 @@
 			"Upload",
 			"logService",
 			"config",
-			"imageproductModel"
+			"imageproductModel",
+			"userModel"
 		];
 
-		function Product($scope,$routeParams,productModel,Upload,logService,config,imageproductModel){
+		function Product($scope,$routeParams,productModel,Upload,logService,config,imageproductModel,userModel){
 
 			initialize();
 
@@ -23,7 +24,6 @@
 			$scope.save = save;
 			$scope.format = 'dd.MM.yyyy';
 			$scope.openDateStart = openDateStart;
-			$scope.openDateStop = openDateStop;
 			$scope.addImage = addImage;
 			$scope.deleteImage = deleteImage;
 
@@ -39,13 +39,6 @@
 
 			  $scope.openedStart = true;
 			};
-			function openDateStop($event) {
-			  $event.preventDefault();
-			  $event.stopPropagation();
-
-			  $scope.openedStop = true;
-			};
-
 			function addImage(){
 				if (!!$scope.myCroppedImage){
                 	var blob = dataURItoBlob($scope.myCroppedImage)
@@ -94,7 +87,7 @@
 				var action = (id=="new") ? "create": "save";
 				productModel[action]($scope.product)
 				.then(function(product){
-					if (product) $scope.product = product;
+					if (product) productModel.inject(sanitizeProduct(product));
 					$scope.alert = {type:"success",text:"Prodotto salvato con successo"};
 				})
 			}
@@ -129,16 +122,23 @@
 				var id;
 				if ((id=$routeParams.id)!='new'){
 					//fetch campaign
-					productModel.findAll({
-						id:id,
-					})
-					.then(function(product){
-					})
+					productModel.findAll({id:id})
+					.then(sanitizeProduct);
 					productModel.bindOne($scope,'product',id);
 				}
 
+				userModel.findAll({role:"brand"});
+				userModel.bindAll($scope,"brands",{role:"brand"});
+
 				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
 
+			}
+
+			function sanitizeProduct(product){
+				if (product){
+					if (typeof product.brand=="object") product.brand = product.brand.id;
+					return product;
+				}
 			}
 
 

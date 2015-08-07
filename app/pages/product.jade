@@ -4,6 +4,12 @@
       | Modifica Prodotto
     .panel-body
       form.form-horizontal(method='get')
+        // BRAND
+        .line.line-dashed.b-b.line-lg.pull-in
+        .form-group
+          label.col-sm-2.control-label Brand
+          .col-sm-10
+            select.form-control.m-b(ng-options='brand.id as brand.name for brand in brands', ng-model='product.brand', ng-required='true')
         // NAME
         .form-group
           label.col-sm-2.control-label Nome
@@ -13,13 +19,7 @@
           label.col-sm-2.control-label Descrizione
           .col-sm-10
             textarea.form-control(rows='5', ng-model='product.description', ng-required='false')
-        // POINTS
-        .line.line-dashed.b-b.line-lg.pull-in
-        .form-group
-          label.col-sm-2.control-label Punti
-          .col-sm-2
-            input.form-control(type='number', rows='5', ng-model='product.points', ng-required='false')
-        // DATE BEGIN
+        // SCADENZA
         .line.line-dashed.b-b.line-lg.pull-in
         .form-group
           label.col-sm-2.control-label Scadenza

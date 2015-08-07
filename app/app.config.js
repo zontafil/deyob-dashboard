@@ -46,6 +46,16 @@
             type: 5,
             typeName: 'Virale'
           },
+        ],
+        viralTypes:[
+          {
+            value: 1,
+            name: "Mother Code"
+          },
+          {
+            value: 2,
+            name: "Spot Code"
+          }
         ]
     }
 
