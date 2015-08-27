@@ -56,6 +56,20 @@
             value: 2,
             name: "Spot Code"
           }
+        ],
+        actionTypes:[
+          {
+            name: "Youtube link",
+            value: 1
+          },
+          {
+            name: "Testo e immagine",
+            value: 2
+          },
+          {
+            name: "Nessuna",
+            value: 0
+          },
         ]
     }
 

@@ -35,7 +35,7 @@
 			$scope.reloadCampaigns = reloadCampaigns;
 			$scope.reloadFilterCampaigns = reloadFilterCampaigns;
 			$scope.formatFilterCampaign = formatFilterCampaign;
-			$scope.actionTypes = getActionTypes();
+			$scope.actionTypes = config.actionTypes,
 			$scope.selectBlock = selectBlock;
 			$scope.codeParams = {};
 			$scope.codeFilter = {};
@@ -43,6 +43,9 @@
 			$scope.saveBlock = saveBlock;
 			$scope.selectAssignedFilter = selectAssignedFilter;
 			$scope.config = config;
+			$scope.imageEdited = false;
+			$scope.actionCroppedImage = "";
+			$scope.imagetmp = "";
 
 			$scope.codeFilters = {
 				brand:{id:10002}
@@ -65,6 +68,8 @@
 
 				$scope.campaignTypesIndex = _.indexBy(config.campaignTypes,"type");
 
+				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
+
 				reloadBlocks();
 
 			}
@@ -79,16 +84,20 @@
 
 			function saveBlock(block){
 				if (block){
-					var actionType = $scope.actionType;
+					var actionType = block.actionType;
 
 					var blob;
 					if (actionType){
-						if (actionType=='youtube') block.action = buildEmbedYoutubeCode($scope.youtubeLink);
-						else if (actionType=='empty') block.action = '';
-						else if (actionType=='html') {
-							block.action = $scope.actionHtml;
-							if ($scope.imageEdited) blob = dataURItoBlob($scope.actionCroppedImage)
+						block.action = true;
+						if (!actionType) {
+							block.action = false;
+							block.actionText = "";
 						}
+						else if ((actionType==2) && ($scope.imageEdited)) blob = dataURItoBlob($scope.actionCroppedImage);
+					}
+					else{
+						block.action = false;
+						block.actionType = 0;
 					}
 
 					for (var i in block){
@@ -154,27 +163,6 @@
 						$scope.codeParams = {};
 					}
 				}
-			}
-
-			function getActionTypes(){
-				return [
-					{
-						name: '',
-						value: ''
-					},
-					{
-						name: "Youtube link",
-						value: 'youtube'
-					},
-					{
-						name: "Testo e immagine",
-						value: 'html'
-					},
-					{
-						name: "Nessuna",
-						value: 'empty'
-					},
-				];
 			}
 
 			function buildEmbedYoutubeCode(link){
@@ -320,6 +308,32 @@
 			        });
 			    }
 			}
+
+			function handleFileSelect(evt) {
+
+			  var file=evt.currentTarget.files[0];
+			  var reader = new FileReader();
+			  reader.onload = function (evt) {
+			    $scope.$apply(function($scope){
+			    	$scope.imageEdited = true;
+			      	$scope.imagetmp=evt.target.result;
+			    });
+			  };
+			  reader.readAsDataURL(file);
+
+			};
+
+	        function dataURItoBlob(dataURI, callback) {
+			    var byteCharacters = atob(dataURI.split(',')[1]);
+			    var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0]
+			    var byteNumbers = new Array(byteCharacters.length);
+				for (var i = 0; i < byteCharacters.length; i++) {
+				    byteNumbers[i] = byteCharacters.charCodeAt(i);
+				}
+				var byteArray = new Uint8Array(byteNumbers);
+				return new Blob([byteArray], {type: mimeString});
+			}
+
 
 		}
 })();

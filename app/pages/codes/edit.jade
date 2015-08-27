@@ -98,6 +98,7 @@
             label.col-sm-2.control-label Prodotto
             .col-sm-10
               select.form-control.m-b(ng-options='product.id as product.name for product in products', ng-model='currentBlock.product')
+                option(value="")
 
 
           .line.line-dashed.b-b.line-lg.pull-in
@@ -126,23 +127,26 @@
           .form-group
             label.col-sm-2.control-label Azione
             .col-sm-10
-              select.form-control.m-b(ng-options='action.value as action.name for action in actionTypes', ng-model='actionType')
+              select.form-control.m-b(ng-options='action.value as action.name for action in actionTypes', ng-model='currentBlock.actionType')
           .form-group
             label.col-sm-2.control-label
-            .col-sm-10(ng-if="actionType=='youtube'")
-              input.form-control(type='text', name='youtube', ng-model='$parent.youtubeLink', placeholder='Link video', ayoutube-validate='')
-            .col-sm-10(ng-show="actionType=='html'")
-              div(text-angular='', ng-model='$parent.actionHtml', ta-toolbar="[['h1','h2','h3','ul'],['bold','italics','underline']]")
+            //- YOUTUBE
+            .col-sm-10(ng-if="currentBlock.actionType==1")
+              input.form-control(type='text', name='youtube', ng-model='$parent.currentBlock.actionText', placeholder='Link video', ayoutube-validate='')
+            //- HTML
+            .col-sm-10(ng-show="currentBlock.actionType==2")
+              div(text-angular='', ng-model='currentBlock.actionText', ta-toolbar="[['h1','h2','h3','ul'],['bold','italics','underline']]")
               // IMAGE CROP
               .action-image-crop
                 .col-sm-3
                   label.col-sm-12.control-label.no-padding Seleziona un'immagine
                   input#fileInput.col-sm-12.no-padding(type='file')
-                .col-sm-6
-                  .col
-                    .wrapper-sm.b-a.bg-white.m-r-xs.m-b-xs
-                      .bg-light(style='height:320px')
-                        img-crop(image='actionImage', result-image='actionCroppedImage', result-image-size='160', area-type='square')
+                .col-sm-6(ng-show="currentBlock.actionImage && !imageEdited")
+                  img(ng-src="{{currentBlock.actionImage}}")
+                .col-sm-6(ng-show="imageEdited")
+                  .wrapper-sm.b-a.bg-white.m-r-xs.m-b-xs
+                    .bg-light(style='height:320px')
+                      img-crop(image='imagetmp', result-image='actionCroppedImage', result-image-size='160', area-type='square')
             .custom-error(ng-show='form.youtube.$invalid')
               | Errore: 
               span(ng-show='form.youtube.$error.youtube') Inserisci un link youtube valido
