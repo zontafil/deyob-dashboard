@@ -1,18 +1,5 @@
 #codes-page
 
-  // HEADER
-  #dashboard-page.bg-light.lter.b-b.wrapper-md.relative.acodes-header
-    h1.m-n.font-thin.h3(ng-show='!currentBlock') Codici
-    .codes-header-title(ng-show='currentBlock')
-      h1.m-n.font-thin.h3 Blocco {{currentBlock.begin}} - {{currentBlock.end}}
-      h1.small    ({{currentBlock.end - currentBlock.begin + 1}} codici)
-    .center
-    .right.actions(ng-show="currentBlock")
-      .nonassigned-actions(ng-show="currentBlock.assigned")
-        file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='codes.csv')
-        button.btn.btn-success(ng-click='saveBlock(currentBlock)') Salva
-      .assigned-actions(ng-show="!currentBlock.assigned")
-        input.btn.btn-success(type="submit", ng-disabled="!formEmpty.$valid", ng-click='assignBlocks(codeParams)', value="Assegna") 
 
   // SIDEBAR
   .sidebar.codes-sidebar
@@ -25,22 +12,44 @@
     //filters
     .filters.row
       .col-md-4.filter
-        i.glyphicon.glyphicon-bullhorn
-        select.col-md-4.form-control.m-b.range-select(ng-options='brand.id as brand.name for brand in brands', ng-model='codeFilter.brand')
+        i.glyphicon.glyphicon-bullhorn(ng-class="{'active':codeFilter.brand}")
+        select.col-md-4.form-control.m-b.range-select(ng-options='brand as brand.name for brand in brands', ng-change="reloadFilterCampaigns(codeFilter.brand.id)", ng-model='codeFilter.brand')
+          option(value="")
       .col-md-4.filter
-        i.glyphicon.glyphicon-filter
-        select.col-md-4.form-control.m-b.range-select(ng-options='campaign.id as campaign.name for campaign in campaigns', ng-model='campaign')
-      .col-md-4.filter
+        i.glyphicon.glyphicon-filter(ng-class="{'active':codeFilter.campaign}")
+        select.col-md-4.form-control.m-b.range-select(ang-change="formatFilterCampaign()",ng-options='campaign as campaign.name for campaign in filterCampaigns', ng-model='codeFilter.campaign')
+          option(value="")
+      //- .col-md-4.filter
         i.glyphicon.glyphicon-calendar
         input.col-md-4.form-control.date-picker(date-range-picker='', type='text', ng-model='range', options='datePickerOptions')
 
     // blocks
     .item-list
-      .item(ng-show="assignedFilter==block.assigned", ng-click='selectBlock(block)', ng-repeat='block in blocks | orderBy:"createdAt":true', ng-class="{'active': currentBlock.id == block.id }")
+      .item(ng-if="assignedFilter==block.assigned", ng-click='selectBlock(block)', ng-repeat='block in blocks | block: codeFilter | orderBy:"createdAt":true', ng-class="{'active': currentBlock.id == block.id }")
         span.title {{block.begin}} ({{block.quantity}})
+        .block-fields
+          .brand(ng-class="{'active':block.brand.id==codeFilter.brand.id}") {{block.brand.name}}
+          .campaign(ng-class="{'active':block.campaign.id==codeFilter.campaign.id}") {{block.campaign.name}}
+        .block-date {{block.createdAt | amDateFormat:'l'}}
+
+  // HEADER
+  .block-header.dashboard-page.bg-light.lter.b-b.wrapper-md.relative.acodes-header
+    h1.m-n.font-thin.h3(ng-show='!currentBlock') 
+    .codes-header-title(ng-show='currentBlock')
+      h1.m-n.font-thin.h3 Blocco {{currentBlock.begin}} - {{currentBlock.end}}
+      h1.small    ({{currentBlock.end - currentBlock.begin + 1}} codici)
+    .center
+    .right.actions(ng-show="currentBlock")
+      .nonassigned-actions(ng-show="currentBlock.assigned")
+        file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='codes.csv')
+        button.btn.btn-success(ng-click='saveBlock(currentBlock)') Salva
+      .assigned-actions(ng-show="!currentBlock.assigned")
+        input.btn.btn-success(type="submit", ng-disabled="!formEmpty.$valid", ng-click='assignBlocks(codeParams)', value="Assegna") 
 
   // BLOCK DETAIL EMPTY BLOCK
   .block-detail(ng-show='currentBlock && !currentBlock.assigned')
+
+
     .panel.panel-success
       .panel-body
         form.form-horizontal(name='formEmpty', novalidate='', method='get', ng-submit='doBulk(form.$valid)', ng-class="{'submitted': formSubmitted}")

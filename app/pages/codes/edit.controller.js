@@ -23,13 +23,18 @@
 
 
 			$scope.deleteSelected = deleteSelected;
-			$scope.codeFilter = {};
+			$scope.codeFilter = {
+				brand: {},
+				campaign: {}
+			};
 			$scope.loadCodes = loadCodes;
 			$scope.editBlock = editBlock;
 			$scope.removeFilter = removeFilter;
 			$scope.baseUrl = config.API.baseUrl;
 			$scope.reloadBrandRelatedModels = reloadBrandRelatedModels;
 			$scope.reloadCampaigns = reloadCampaigns;
+			$scope.reloadFilterCampaigns = reloadFilterCampaigns;
+			$scope.formatFilterCampaign = formatFilterCampaign;
 			$scope.actionTypes = getActionTypes();
 			$scope.selectBlock = selectBlock;
 			$scope.codeParams = {};
@@ -39,6 +44,11 @@
 			$scope.selectAssignedFilter = selectAssignedFilter;
 			$scope.config = config;
 
+			$scope.codeFilters = {
+				brand:{id:10002}
+			}
+
+
 			initialize();
 
 			function initialize(){
@@ -47,6 +57,7 @@
 
 				userModel.findAll({role:"brand"});
 				userModel.bindAll($scope,"brands",{role:"brand"});
+				reloadFilterCampaigns();
 
 				productModel.ejectAll();
 				productModel.findAll();
@@ -120,7 +131,15 @@
 
 			function selectBlock(block){
 				if (block){
-					$scope.currentBlock = block;
+					var currentBlock = angular.copy(block);
+
+					//delete relations from object
+					if (typeof block.campaign=="object") currentBlock.campaign = block.campaign.id;
+					if (typeof block.product=="object") currentBlock.product = block.product.id;
+					if (typeof block.brand=="object") currentBlock.brand = block.brand.id;
+
+					$scope.currentBlock = currentBlock;
+
 					if (!block.assigned){
 						$scope.codeParams = {
 							idBegin : block.begin,
@@ -128,7 +147,7 @@
 						}
 					}
 					else{
-						if (block.brand) reloadBrandRelatedModels(block.brand);
+						if (block.brand) reloadBrandRelatedModels(block.brand.id);
 						$scope.codeParams = {};
 					}
 				}
@@ -181,9 +200,24 @@
 
 			}
 
+			function formatFilterCampaign(){
+				var id = $scope.codeFilter.campaign.id;
+				$scope.codeFilter.campaign = {id:id};
+			}
+
+
+			function reloadFilterCampaigns(brand){
+				if (brand){
+					campaignModel.findAll({brand:brand,populate:"none"});
+					campaignModel.bindAll($scope,"filterCampaigns",{brand:brand});
+				}
+				else{
+					campaignModel.findAll({populate:"none"});
+					campaignModel.bindAll($scope,"filterCampaigns");
+				}
+			}
 			function reloadCampaigns(brand){
 				if (brand){
-					campaignModel.ejectAll();
 					campaignModel.findAll({brand:brand,populate:"none"})
 					.then(function(campaigns){
 						campaigns.forEach(function(campaign){
@@ -222,20 +256,9 @@
 				}
 			}
 			function reloadBlocks(){
-				// $scope.codeFilter.populate = "product,campaign,brand";
 				codeblockModel.ejectAll();
-				codeblockModel.findAll($scope.codeFilter)
-				.then(function(blocks){
-					// debugger
-				})
-				// codeblockModel.findAll($scope.codeFilter,{where:{
-				// 	populate: "campaign,brand,product"
-				// }})
-				// .then(function(blocks){
-				// 	blocks.forEach(function(block){
-				// 		codeblockModel.populateAll();
-				// 	})
-				// })
+				codeblockModel.findAll({populate : "product,campaign,brand"});
+
 				codeblockModel.bindAll($scope,"blocks");
 			}
 

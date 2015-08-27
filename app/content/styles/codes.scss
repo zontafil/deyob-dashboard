@@ -59,13 +59,48 @@
 	}
 
 	.sidebar{
-		margin-top: 66px;
+		// margin-top: 66px;
 		overflow-y: auto;
-		width: 300px;
+		width: 400px;
+
+		.item-list{
+			margin-top: -5px;
+			.item{
+				height: 51px;
+			    padding-top: 4px;
+			    padding-bottom: 0px;
+			    position: relative;
+
+			    .block-date{
+			    	margin-top: 2px;
+			    	opacity: 0.8;
+			    	opacity: 0.7;
+		    	    font-size: 13px;
+			    }
+			    .block-fields{
+			    	position: absolute;
+		    	    right: 15px;
+		    	    top: 4px;
+		    	    text-align: right;
+		    	    font-size: 13px;
+		    	    > *.active{
+		    	    	font-weight: bold;
+		    	    }
+			    }
+			    .title{
+			    	font-weight: bold;
+			    }
+			}
+		}
+
+	}
+
+	.block-header{
+		margin-left: 401px;
 	}
 
 	.block-detail{
-		margin-left: 300px;
+		margin-left: 400px;
 		position: absolute;
 		right: 0px;
 		left: 200px;
@@ -94,26 +129,60 @@
 	}
 
 	.filters{
-		margin-top: 10px;
+		margin-top: 0px;
+		width: 120px;
+		display: inline-block;
+		height: 40px;
+		.filter{
+			padding: 0px;
+			height: 40px;
+		}
 		> .form-control{
 			width: 33.333%;
 		}
+		.form-control{
+			border-color: #eee;
+		}
 		i{
 			position: absolute;
-			left: 50%;
-			transform: translate(-50%,0);
-			top: 10px;
+		    left: 50%;
+		    -webkit-transform: translate(-50%, 0);
+		    transform: translate(-50%, 0);
+		    padding: 13px;
+		    background: #FAFAFA;
+		    width: 39px;
+		    height: 39px;
+		    top: 0px;
+		    &.active{
+		    	background: $main-blue;
+		    	color: white;
+		    }
 		}
 		select,input{
 			background: transparent;
-			color: transparent;
+			// color: transparent;
+			margin-bottom: 0px;
+			height: 40px;
+			&:hover{
+				cursor: pointer;
+			}
+		}
+		select{
+			-webkit-appearance: none;
+			-moz-appearance: none;
+			text-indent: 1px;
+			text-overflow: '';
+			padding: 0px 20px;
 		}
 	}
 	.assigned-filters{
 		height: 40px;
-		  // padding: 2px;
-		  background-color: #eee;
-		  text-align: center;
+		width: 280px;
+    	display: inline-block;
+		// padding: 2px;
+		background-color: #eee;
+		background-color: #F6F8F8;
+		text-align: center;
 
 		.filter{
 			height: 100%;
