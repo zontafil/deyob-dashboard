@@ -320,6 +320,8 @@
 						if (!data.female) data.female = 0;
 						var malePercentage = (data.total) ? data.male / data.total * 100 : 0;
 						var femalePercentage = (data.total) ? data.female / data.total * 100 : 0;
+						malePercentage = Math.round(malePercentage*10)/10;
+						femalePercentage = Math.round(femalePercentage*10)/10;
 
 						$scope.genderData = {
 							malePercentage: malePercentage,
