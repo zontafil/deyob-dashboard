@@ -212,7 +212,7 @@
 					campaignModel.findAll({brand:brand,populate:"none"})
 					.then(function(campaigns){
 						campaigns.forEach(function(campaign){
-							campaign.typeName = $scope.campaignTypesIndex[campaign.type].typeName;
+							campaign.typeName = ($scope.campaignTypesIndex[campaign.type]) ? $scope.campaignTypesIndex[campaign.type].typeName : "";
 							campaign.fullName = campaign.name + " ("+campaign.typeName+")";
 						})
 						$scope.campaignsIndex = _.indexBy(campaigns,"id");

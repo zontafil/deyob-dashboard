@@ -12,7 +12,9 @@
 			$scope.imageEdited = false;
 			$scope.dtStart = new Date();
 			$scope.dtStop = new Date();
-			$scope.campaign = {};
+			$scope.campaign = {
+				type: 1
+			};
 			$scope.save = save;
 			$scope.campaignTypes = config.campaignTypes;
 			$scope.format = 'dd.MM.yyyy';
