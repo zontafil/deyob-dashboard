@@ -6,7 +6,6 @@
 		Campaign.$inject = ['$scope','$routeParams','$location', 'campaignModel', 'userModel', 'Upload', 'config','$modal','awardModel'];
 
 		function Campaign($scope,$routeParams,$location, campaignModel, userModel, Upload, config, $modal, awardModel){
-			initialize();
 
 			$scope.myImage='';
 			$scope.myCroppedImage='';
@@ -19,9 +18,12 @@
 			$scope.format = 'dd.MM.yyyy';
 			$scope.openDateStart = openDateStart;
 			$scope.openDateStop = openDateStop;
+			$scope.newCampaign = false;
 
 			$scope.editAward = editAward;
 			$scope.deleteAward = deleteAward;
+
+			initialize();
 
 			$scope.dateOptions = {
 			  formatYear: 'yy',
@@ -101,7 +103,6 @@
 			      $scope.myImage=evt.target.result;
 			    });
 			  };
-			  console.log($scope.myImage)
 			  reader.readAsDataURL(file);
 
 			};
@@ -193,7 +194,7 @@
 							if (typeof campaign.brand == 'object') campaign.brand = campaign.brand.id;
 
 							awardModel.ejectAll();
-							if (!!campaign) campaign.awards.forEach(function(award){
+							if ((campaign) && (campaign.awards)) campaign.awards.forEach(function(award){
 								awardModel.inject(award);
 							});							
 						}
@@ -202,6 +203,7 @@
 					awardModel.bindAll($scope,'awards');
 
 				}
+				else $scope.newCampaign = true;
 
 				userModel.ejectAll();
 				userModel.findAll({role:'brand'});

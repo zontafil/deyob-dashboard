@@ -61,7 +61,7 @@
             img(ng-src='{{campaign.image}}')
         // AWARDS
         .line.line-dashed.b-b.line-lg.pull-in
-        .form-group
+        .form-group(ng-show="!newCampaign")
           label.col-sm-2.control-label Premi
           .col-xs-10.premi-list
             .col-xs-12
@@ -77,6 +77,7 @@
                       span {{award.name}}
             .col-xs-12.add-award
               button.btn.btn-primary(ng-click='editAward()') Aggiungi Premio
+        h3.save-alert(ng-show="newCampaign") Salva la campagna per aggiungere dei premi
         // SUBMIT BUTTONS
         .line.line-dashed.b-b.line-lg.pull-in
         .form-group.submit-buttons
