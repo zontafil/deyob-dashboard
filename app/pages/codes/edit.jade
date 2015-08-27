@@ -19,9 +19,8 @@
 
     //assigned filters
     .assigned-filters.row
-      .col-md-4.filter(ng-click="selectAssignedFilter('all')", ng-class="{'active':assignedFilter=='all'}") Tutti
-      .col-md-4.filter(ng-click="selectAssignedFilter('assigned')", ng-class="{'active':assignedFilter=='assigned'}") Assegnati
-      .col-md-4.filter(ng-click="selectAssignedFilter('unassigned')", ng-class="{'active':assignedFilter=='unassigned'}") Vuoti
+      .col-md-6.filter(ng-click="selectAssignedFilter('assigned')", ng-class="{'active':assignedFilter=='assigned'}") Assegnati
+      .col-md-6.filter(ng-click="selectAssignedFilter('unassigned')", ng-class="{'active':assignedFilter=='unassigned'}") Vuoti
 
     //filters
     .filters.row

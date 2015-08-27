@@ -43,7 +43,7 @@
 
 			function initialize(){
 
-				$scope.assignedFilter = "all";
+				$scope.assignedFilter = "assigned";
 
 				userModel.findAll({role:"brand"});
 				userModel.bindAll($scope,"brands",{role:"brand"});
