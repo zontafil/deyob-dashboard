@@ -43,7 +43,7 @@
 
 			function initialize(){
 
-				$scope.assignedFilter = "assigned";
+				$scope.assignedFilter = true;
 
 				userModel.findAll({role:"brand"});
 				userModel.bindAll($scope,"brands",{role:"brand"});
@@ -60,7 +60,6 @@
 
 			function selectAssignedFilter(filter){
 				if (filter){
-					if (filter=="all") codeblockModel.bindAll($scope,"blocks");
 					if (filter=="assigned") codeblockModel.bindAll($scope,"blocks",{assigned: true});
 					if (filter=="unassigned") codeblockModel.bindAll($scope,"blocks",{assigned: false});
 					$scope.assignedFilter = filter;

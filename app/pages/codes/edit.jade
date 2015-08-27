@@ -19,8 +19,8 @@
 
     //assigned filters
     .assigned-filters.row
-      .col-md-6.filter(ng-click="selectAssignedFilter('assigned')", ng-class="{'active':assignedFilter=='assigned'}") Assegnati
-      .col-md-6.filter(ng-click="selectAssignedFilter('unassigned')", ng-class="{'active':assignedFilter=='unassigned'}") Vuoti
+      .col-md-6.filter(ng-click="assignedFilter=true", ng-class="{'active':assignedFilter}") Assegnati
+      .col-md-6.filter(ng-click="assignedFilter=false", ng-class="{'active':!assignedFilter}") Vuoti
 
     //filters
     .filters.row
@@ -34,11 +34,9 @@
         i.glyphicon.glyphicon-calendar
         input.col-md-4.form-control.date-picker(date-range-picker='', type='text', ng-model='range', options='datePickerOptions')
 
-
-
     // blocks
     .item-list
-      .item(ng-click='selectBlock(block)', ng-repeat='block in blocks | orderBy:"updatedAt":true', ng-class="{'active': currentBlock.id == block.id }")
+      .item(ng-show="assignedFilter==block.assigned", ng-click='selectBlock(block)', ng-repeat='block in blocks | orderBy:"createdAt":true', ng-class="{'active': currentBlock.id == block.id }")
         span.title {{block.begin}} ({{block.quantity}})
 
   // BLOCK DETAIL EMPTY BLOCK
