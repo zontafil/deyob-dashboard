@@ -82,16 +82,19 @@
             label.col-sm-2.control-label Brand
             .col-sm-10
               select.form-control.m-b(required, ng-change="reloadBrandRelatedModels(currentBlock.brand)", ng-options='brand.id as brand.name for brand in brands', ng-model='currentBlock.brand')
-          // PRODOTTO
-          .form-group
-            label.col-sm-2.control-label Prodotto
-            .col-sm-10
-              select.form-control.m-b(ng-options='product.id as product.name for product in products', ng-model='currentBlock.product')
           // CAMPAIGN
           .form-group
             label.col-sm-2.control-label Campagna
             .col-sm-10
               select.form-control.m-b(required, ng-options='campaign.id as campaign.fullName for campaign in campaigns', ng-model='currentBlock.campaign')
+          // PRODOTTO
+          .form-group
+            label.col-sm-2.control-label Prodotto
+            .col-sm-10
+              select.form-control.m-b(ng-options='product.id as product.name for product in products', ng-model='currentBlock.product')
+
+
+          .line.line-dashed.b-b.line-lg.pull-in
           //INSTANT WIN OPTIONS
           .form-group(ng-if='currentBlock.campaign && campaignsIndex[currentBlock.campaign].type==2')
             label.col-sm-2.control-label Numero Vincitori
@@ -101,12 +104,16 @@
           .form-group(ng-if='currentBlock.campaign && campaignsIndex[currentBlock.campaign].type==5')
             label.col-sm-2.control-label Tipologia
             .col-sm-10
-              select.form-control.m-b(ng-options="type.value as type.name for type in config.viralTypes",ng-model="currentBlock.viralType", ng-init="codeParams.viralType=1")
+              select.form-control.m-b(ng-options="type.value as type.name for type in config.viralTypes",ng-model="currentBlock.type", ng-init="codeParams.type=1")
+            label.col-sm-2.control-label Punti
+            .col-sm-3
+              input.form-control(type="number", ng-model="currentBlock.points")
           //COLLECTION POINTS OPTIONS
           .form-group(ng-if='currentBlock.campaign && campaignsIndex[currentBlock.campaign].type==3')
             label.col-sm-2.control-label Punti
             .col-sm-1
               input(type="number",ng-model="currentBlock.points")
+
           
           // ACTION LINK
           .line.line-dashed.b-b.line-lg.pull-in
