@@ -134,7 +134,10 @@
 					var currentBlock = angular.copy(block);
 
 					//delete relations from object
-					if (typeof block.campaign=="object") currentBlock.campaign = block.campaign.id;
+					if (typeof block.campaign=="object") {
+						currentBlock.campaignType = block.campaign.type;
+						currentBlock.campaign = block.campaign.id;
+					}
 					if (typeof block.product=="object") currentBlock.product = block.product.id;
 					if (typeof block.brand=="object") currentBlock.brand = block.brand.id;
 

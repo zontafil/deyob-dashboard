@@ -5,7 +5,6 @@
 
 		function block() {
 		  return function (items,filter) {
-		  	console.log("cazzo")
 		  	var blocks = [];
 		  	if (items.length) items.forEach(function(block){
 		  		var valid = true;

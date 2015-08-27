@@ -49,7 +49,6 @@
   // BLOCK DETAIL EMPTY BLOCK
   .block-detail(ng-show='currentBlock && !currentBlock.assigned')
 
-
     .panel.panel-success
       .panel-body
         form.form-horizontal(name='formEmpty', novalidate='', method='get', ng-submit='doBulk(form.$valid)', ng-class="{'submitted': formSubmitted}")
@@ -103,12 +102,12 @@
 
           .line.line-dashed.b-b.line-lg.pull-in
           //INSTANT WIN OPTIONS
-          .form-group(ng-if='currentBlock.campaign && campaignsIndex[currentBlock.campaign].type==2')
+          .form-group(ng-if='currentBlock.campaignType==2')
             label.col-sm-2.control-label Numero Vincitori
             .col-sm-1
               input(type="number",ng-model="currentBlock.winners")
           //VIRAL OPTIONS
-          .form-group(ng-if='currentBlock.campaign && campaignsIndex[currentBlock.campaign].type==5')
+          .form-group(ng-if='currentBlock.campaignType==5')
             label.col-sm-2.control-label Tipologia
             .col-sm-10
               select.form-control.m-b(ng-options="type.value as type.name for type in config.viralTypes",ng-model="currentBlock.type", ng-init="codeParams.type=1")
@@ -116,7 +115,7 @@
             .col-sm-3
               input.form-control(type="number", ng-model="currentBlock.points")
           //COLLECTION POINTS OPTIONS
-          .form-group(ng-if='currentBlock.campaign && campaignsIndex[currentBlock.campaign].type==3')
+          .form-group(ng-if='currentBlock.campaignType==3')
             label.col-sm-2.control-label Punti
             .col-sm-1
               input(type="number",ng-model="currentBlock.points")
