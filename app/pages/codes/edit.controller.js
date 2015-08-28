@@ -31,10 +31,13 @@
 			$scope.editBlock = editBlock;
 			$scope.removeFilter = removeFilter;
 			$scope.baseUrl = config.API.baseUrl;
+
 			$scope.reloadBrandRelatedModels = reloadBrandRelatedModels;
 			$scope.reloadCampaigns = reloadCampaigns;
 			$scope.reloadFilterCampaigns = reloadFilterCampaigns;
 			$scope.formatFilterCampaign = formatFilterCampaign;
+			$scope.selectCampaign = selectCampaign;
+
 			$scope.actionTypes = config.actionTypes,
 			$scope.selectBlock = selectBlock;
 			$scope.codeParams = {};
@@ -194,6 +197,14 @@
 			function formatFilterCampaign(){
 				var id = $scope.codeFilter.campaign.id;
 				$scope.codeFilter.campaign = {id:id};
+			}
+
+			function selectCampaign(block){
+				if (block){
+					campaignModel.getAll().forEach(function(campaign){
+						if (campaign.id == block.campaign) block.campaignType = campaign.type;
+					})
+				}
 			}
 
 

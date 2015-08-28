@@ -92,7 +92,7 @@
           .form-group
             label.col-sm-2.control-label Campagna
             .col-sm-10
-              select.form-control.m-b(required, ng-options='campaign.id as campaign.fullName for campaign in campaigns', ng-model='currentBlock.campaign')
+              select.form-control.m-b(required, ng-options='campaign.id as campaign.fullName for campaign in campaigns', ng-model='currentBlock.campaign', ng-change="selectCampaign(currentBlock)")
           // PRODOTTO
           .form-group
             label.col-sm-2.control-label Prodotto
