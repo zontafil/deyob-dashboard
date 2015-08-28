@@ -101,6 +101,7 @@
 					else{
 						block.action = false;
 						block.actionType = 0;
+						block.actionText = "";
 					}
 
 					for (var i in block){
