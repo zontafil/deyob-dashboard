@@ -318,8 +318,9 @@
 					//rebuild gender Chart
 						if (!data.male) data.male = 0;
 						if (!data.female) data.female = 0;
-						var malePercentage = (data.total) ? data.male / data.total * 100 : 0;
-						var femalePercentage = (data.total) ? data.female / data.total * 100 : 0;
+						var total = data.male + data.female;
+						var malePercentage = (total) ? data.male / total * 100 : 0;
+						var femalePercentage = (total) ? data.female / total * 100 : 0;
 						malePercentage = Math.round(malePercentage*10)/10;
 						femalePercentage = Math.round(femalePercentage*10)/10;
 
