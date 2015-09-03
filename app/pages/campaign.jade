@@ -38,6 +38,11 @@
           label.col-sm-2.control-label Tipologia
           .col-sm-10
             select.form-control.m-b(ng-options='type.type as type.typeName for type in campaignTypes', ng-model='campaign.type', ng-required='true') {{campaignType.typeName}}
+        //LINK
+        .form-group
+          label.col-sm-2.control-label Link
+          .col-sm-10
+            input.form-control(type='text', ng-model='campaign.link', ng-required='true')
         // BRAND
         .line.line-dashed.b-b.line-lg.pull-in
         .form-group
