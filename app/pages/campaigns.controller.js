@@ -29,8 +29,6 @@
 			  data: []
 			};
 
-			// $scope.gridOptions.multiSelect = false;
-			// $scope.gridOptions.modifierKeysToMultiSelect = false;
 			$scope.gridOptions.noUnselect = true;
 
 			initialize();
@@ -47,7 +45,7 @@
 				$scope.campaignTypesIndex = _.indexBy(config.campaignTypes,"type");
 
 				campaignModel.ejectAll();
-				campaignModel.findAll()
+				campaignModel.findAll({showexpired:true})
 				.then(function(campaigns){
 					$scope.gridOptions.data = campaigns;
 
