@@ -29,6 +29,11 @@
               span.input-group-btn
                 button.btn.btn-default(type='button', ng-click='openDateStart($event)')
                   i.glyphicon.glyphicon-calendar
+        //LINK
+        .form-group
+          label.col-sm-2.control-label Link
+          .col-sm-10
+            input.form-control(type='text', ng-model='product.link', ng-required='true')
         // IMMAGINI
         .line.line-dashed.b-b.line-lg.pull-in(ng-show='product.id && product.images.length')
         .form-group(ng-show='product.id && product.images.length')
