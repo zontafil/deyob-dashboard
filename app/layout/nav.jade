@@ -10,6 +10,14 @@ ul.nav
       span.font-bold(translate='aside.dashboard') Dashboard
     ul.nav.nav-sub.dk
   // BRANDS
+  li(ng-class="{'active': Utils.isActive('/invalidators')}")
+    a.auto(ng-href='/#!/invalidators')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-tags.icon.text-info-dker
+      span.font-bold(translate='aside.invalidators') Invalidatori
+  // INVALIDATORS
   li(ng-class="{'active': Utils.isActive('/brands')}")
     a.auto(ng-href='/#!/brands')
       span.pull-right.text-muted
@@ -48,12 +56,6 @@ ul.nav
       li(ng-class="{'active': Utils.isActive('/codes/edit')}")
         a(href='/#!/codes/edit')
           span Gestisci Codici
-      //- li(ng-class="{'active': Utils.isActive('/codes/bulk')}")
-        a(href='/#!/codes/bulk')
-          span Modifica codici
-      //- li(ng-class="{'active': Utils.isActive('/codes/export')}")
-        a(href='/#!/codes/export')
-          span Esporta Codici
   // CAMPAGNE
   li(ng-class="{'active': Utils.isActive('/campaigns')}")
     a.auto(ng-href='/#!/campaigns')

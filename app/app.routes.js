@@ -24,6 +24,13 @@
             roles: ['admin']
           }
         })
+        .when('/invalidators', {
+          templateUrl: 'pages/invalidators.html',
+          controller: 'Invalidators',
+          data:{
+            roles: ['admin']
+          }
+        })
         .when('/products', {
           templateUrl: 'pages/products.html',
           controller: 'Products',

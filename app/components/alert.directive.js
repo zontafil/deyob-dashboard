@@ -21,7 +21,6 @@
 			return directive;
 
 			function link(scope,element,attrs){
-				// debugger
 				scope.$watch('message.text',function(newm,oldm){
 					if (!!newm){
 						var timeout = scope.message.timeout || 5000;

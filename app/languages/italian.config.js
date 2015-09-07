@@ -17,6 +17,7 @@
                 "aside":{
                     "dashboard": "Dashboard",
                     "brands": "Brands",
+                    "invalidators": "Invalidatori",
                     "prodotti": "Prodotti",
                     "codici": "Codici",
                     "campagne": "Campagne",
