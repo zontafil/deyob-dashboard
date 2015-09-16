@@ -189,9 +189,12 @@
 					campaignModel.findAll({
 						id:id,
 						// populate: 'awards,brand'
+						populate: 'awards'
 					})
-					.then(function(campaign){
-						if (!!campaign){
+					.then(function(campaigns){
+						if (campaigns.length){
+
+							var campaign = campaigns[0];
 
 							if (typeof campaign.brand == 'object') campaign.brand = campaign.brand.id;
 
