@@ -20,8 +20,8 @@
             .text-primary-dk.font-thin.h1
               span {{scanTotal}}
             span.text-muted.text-xs Scansioni totali
-            .right.active-users(ng-show="campaign")
-              span.text-primary-dk.font-thin.h1 {{campaign.uniqueUsers}}
+            .right.active-users
+              span.text-primary-dk.font-thin.h1 {{totalNew}}
               span.text-muted.text-xs Utenti attivi
 
     // COUNTRIES
@@ -84,15 +84,15 @@
             button.btn.btn-default.btn-sm(ng-click="changeMap('it_mill_en')", ng-class="{'btn-info':mapOptions.map=='it_mill_en'}") Italia
         .panel-body
           .row
-            div(ng-class="{'col-sm-8':!lastCodeView,'col-sm-12':!!lastCodeView}", ng-show='!lastCodesView')
+            div(ng-class="{'col-sm-8':!lastCodeView,'col-sm-12':lastCodeView}", ng-show='!lastCodesView')
               #geo-map(style='height:300px;')
             .col-sm-4(ng-show='!lastCodesView')
               .h4.m-b.font-thin Città più attive
-              div(ng-repeat="city in cities | orderBy: 'value':true")
+              div(ng-repeat="city in cities | orderBy: 'value':true | limitTo:6")
                 p.m-b-xs {{city.value}} - {{city.name}}
                 .progress.progress-xs
                   .progress-bar.progress-bar-info(data-toggle='tooltip', data-original-title='100%', style='width: {{city.value / scanTotal * 100}}%')
-            .col-sm-12(ng-if='!!lastCodesView')
+            .col-sm-12(ng-if='lastCodesView')
               .detail-map
                 ui-gmap-google-map(center='detailMap.center', zoom='detailMap.zoom')
                   ui-gmap-markers(models='detailMapMarker', coords="'self'", icon="'icon'")

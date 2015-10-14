@@ -279,6 +279,7 @@
 					$scope.countries = data.countries;
 					$scope.scanTotal = data.total;
 					$scope.campaign = data.campaign;
+					$scope.totalNew = data.totalNew;
 
 					//build countries and cities data
 						var countries = {}, cities = {};
@@ -306,7 +307,7 @@
 							$scope.countries.push(countries[i]);
 						}
 						for (var i in cities){
-							$scope.cities.push(cities[i]);
+							if ((i.length>0) && (i!="null")) $scope.cities.push(cities[i]);
 						}
 					//rebuild new User Chart
 						$scope.newUserData = [ 
