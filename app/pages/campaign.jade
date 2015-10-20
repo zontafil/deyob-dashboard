@@ -59,8 +59,8 @@
           .col-sm-6(ng-show='imageEdited')
             .col
               .wrapper-sm.b-a.bg-white.m-r-xs.m-b-xs
-                .bg-light(style='height:320px')
-                  img-crop(image='myImage', result-image='myCroppedImage', result-image-size='320', area-type='square')
+                .bg-light(style='height:500px')
+                  img-crop(image='myImage', result-image='myCroppedImage', result-image-size='500', area-type='square')
           // EXISTING IMAGE
           .col-sm-4(ng-show='!imageEdited')
             img(ng-src='{{campaign.image}}')
