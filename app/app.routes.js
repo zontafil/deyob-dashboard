@@ -7,7 +7,7 @@
           templateUrl: 'pages/dashboard.html',
           controller: 'Dashboard',
           data:{
-            roles: ['admin','brand']
+            roles: ['admin','brand', 'dashboard']
           }
         })
         .when('/brands/:id', {

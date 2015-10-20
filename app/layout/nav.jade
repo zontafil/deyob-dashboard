@@ -1,7 +1,7 @@
 // list
 ul.nav
   // DASHBOARD
-  li(ng-class="{'active': Utils.isActive('/dashboard')}")
+  li(ng-class="{'active': Utils.isActive('/dashboard')}", ng-show="security.isAuthorized(['admin','dashboard'])")
     a.auto(ng-href='/#!/')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
@@ -10,7 +10,7 @@ ul.nav
       span.font-bold(translate='aside.dashboard') Dashboard
     ul.nav.nav-sub.dk
   // BRANDS
-  li(ng-class="{'active': Utils.isActive('/invalidators')}")
+  li(ng-class="{'active': Utils.isActive('/invalidators')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/invalidators')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
@@ -18,7 +18,7 @@ ul.nav
       i.glyphicon.glyphicon-tags.icon.text-info-dker
       span.font-bold(translate='aside.invalidators') Invalidatori
   // INVALIDATORS
-  li(ng-class="{'active': Utils.isActive('/brands')}")
+  li(ng-class="{'active': Utils.isActive('/brands')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/brands')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
@@ -30,7 +30,7 @@ ul.nav
         a(href='/#!/brands/new')
           span Nuovo Brand
   // PRODOTTI
-  li(ng-class="{'active': Utils.isActive('/products')}")
+  li(ng-class="{'active': Utils.isActive('/products')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/products')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
@@ -42,7 +42,7 @@ ul.nav
         a(href='/#!/products/new')
           span Nuovo prodotto
   // CODICI
-  li(ng-class="{'active': Utils.isActive('/codes')}")
+  li(ng-class="{'active': Utils.isActive('/codes')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/codes/generate')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
@@ -57,7 +57,7 @@ ul.nav
         a(href='/#!/codes/edit')
           span Gestisci Codici
   // CAMPAGNE
-  li(ng-class="{'active': Utils.isActive('/campaigns')}")
+  li(ng-class="{'active': Utils.isActive('/campaigns')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/campaigns')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
@@ -69,7 +69,7 @@ ul.nav
         a(href='/#!/campaigns/new')
           span Nuova campagna
   // NEWS
-  li(ng-class="{'active': Utils.isActive('/news')}")
+  li(ng-class="{'active': Utils.isActive('/news')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/news')
       span.pull-right.text-muted
         i.fa.fa-fw.fa-angle-right.text
