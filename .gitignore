@@ -8,3 +8,5 @@ dist*.tgz
 STATIC/
 releases/
 prod/
+*.tgz
+ec2-user*
