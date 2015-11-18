@@ -9,7 +9,7 @@ ul.nav
       i.glyphicon.glyphicon-stats.icon.text-info-dker
       span.font-bold(translate='aside.dashboard') Dashboard
     ul.nav.nav-sub.dk
-      li(ng-if="!exportLink")
+      li(ng-if="!exportLink && security.user.role=='admin'")
         a(ng-click="exportUsers()")
           span Esporta Utenti
       li(ng-if="exportLink")
