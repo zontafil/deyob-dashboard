@@ -9,6 +9,13 @@ ul.nav
       i.glyphicon.glyphicon-stats.icon.text-info-dker
       span.font-bold(translate='aside.dashboard') Dashboard
     ul.nav.nav-sub.dk
+      li(ng-if="!exportLink")
+        a(ng-click="exportUsers()")
+          span Esporta Utenti
+      li(ng-if="exportLink")
+          a(ng-href="{{exportLink}}",target="blank_")
+            i.glyphicon.glyphicon-download-alt
+            span Salva Utenti
   // BRANDS
   li(ng-class="{'active': Utils.isActive('/invalidators')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/invalidators')

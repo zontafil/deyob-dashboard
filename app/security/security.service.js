@@ -14,6 +14,7 @@
         isAuthenticated: false,
         isAuthorized: isAuthorized,
         getRole: getRole,
+        user: {}
 
       };
 
