@@ -7,10 +7,11 @@
 			"$scope",
 			"$routeParams",
 			"config",
-			"$http"
+			"$http",
+			"security"
 		];
 
-		function CodesGenerate($scope,$routeParams,config,$http){
+		function CodesGenerate($scope,$routeParams,config,$http, security){
 
 			//public properties
 			$scope.codeTypes = getCodeTypes();
@@ -96,13 +97,13 @@
 				$scope.formSubmitted = true;
 				if (valid){
 
-					$http.post(config.API.baseUrl+'code/bulk',{
+					$http.post(config.API.baseUrlGenerateCodes+'code/bulk',{
 						idBegin: $scope.codeParams.idBegin,
 						idEnd: $scope.codeParams.idBegin + $scope.codeParams.range -1,
 						exported: $scope.codeParams.exported
 					})
 					.success(function(data,status){
-						if (status==200) $scope.alert = {type:'success',text:$scope.codeParams.range+' codici generati con successo'};
+						if (status==200) $scope.alert = {type:'success',text:"Generazione codici iniziata. Controlla la mail   "+security.user.email+"   per aggiornamenti"};
 						else if ((status==400) && (data.errorCode==5001)) $scope.alert = {type:'danger',text:"Impossibile modificare i codici. Range non valido"};
 						else if ((status==400) && (data.errorCode==5002)) $scope.alert = {type:'danger',text:"Impossibile modificare tutti i codici. Modificati "+data.records+" codici."};
 						else if (data.summary) $scope.alert = {type:'danger',text:"Errore: "+data.summary};
