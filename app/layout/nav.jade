@@ -8,7 +8,7 @@ ul.nav
         i.fa.fa-fw.fa-angle-down.text-active
       i.glyphicon.glyphicon-stats.icon.text-info-dker
       span.font-bold(translate='aside.dashboard') Dashboard
-    ul.nav.nav-sub.dk
+    //- ul.nav.nav-sub.dk
       li(ng-if="!exportLink && security.user.role=='admin'")
         a(ng-click="exportUsers()")
           span Esporta Utenti
@@ -83,3 +83,11 @@ ul.nav
         i.fa.fa-fw.fa-angle-down.text-active
       i.glyphicon.glyphicon-globe.icon.text-info-dker
       span.font-bold(translate='aside.news') Notizie
+  // USERS EXPORT
+  li(ng-class="{'active': Utils.isActive('/users/export')}", ng-show="security.isAuthorized(['admin'])")
+    a.auto(ng-href='/#!/users/export')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-download-alt
+      span.font-bold(translate='aside.export') Esporta Utenti

@@ -3,17 +3,22 @@
         .module('app')
         .factory('campaignModel',campaignModel);
 
-        campaignModel.$inject = ['DS'];
+        campaignModel.$inject = ['DS', "config", "lodash"];
 
-        function campaignModel(DS){
+        function campaignModel(DS, config, _){
 
             return DS.defineResource({
                 name: 'campaign',
-                // hasMany:{
-                //     awards:{
-                //         localField: 'awards',
-                //     }
-                // }
+                beforeInject: function(resource,campaign){
+
+                    //build full name with campaign type name inside
+
+                    var campaignTypesIndex = _.indexBy(config.campaignTypes,"type");
+
+                    campaign.typeName = (campaignTypesIndex[campaign.type]) ? campaignTypesIndex[campaign.type].typeName : "";
+                    campaign.fullName = campaign.name + " ("+campaign.typeName+")";
+
+                }
 
             });
         }

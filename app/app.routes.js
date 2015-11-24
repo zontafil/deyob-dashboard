@@ -128,6 +128,13 @@
           templateUrl: 'admin/login.html',
           controller: 'Login',
         })
+        .when('/users/export', {
+          templateUrl: 'pages/usersExport.html',
+          controller: 'UsersExport',
+          data:{
+            roles: ['admin']
+          },
+        })
         .otherwise({
           redirectTo: '/dashboard'
         });

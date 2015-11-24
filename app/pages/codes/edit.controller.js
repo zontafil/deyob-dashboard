@@ -223,6 +223,8 @@
 				if (brand){
 					campaignModel.findAll({brand:brand,populate:"none"})
 					.then(function(campaigns){
+						//build full name with campaign type name. 
+						//This should be unnecessary. This code is already in category.model.js
 						campaigns.forEach(function(campaign){
 							campaign.typeName = ($scope.campaignTypesIndex[campaign.type]) ? $scope.campaignTypesIndex[campaign.type].typeName : "";
 							campaign.fullName = campaign.name + " ("+campaign.typeName+")";

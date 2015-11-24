@@ -24,7 +24,8 @@
                     "produzione": "Produzione",
                     "milestone": "Milestone",
                     "release": "Release",
-                    "news": "Notizie"
+                    "news": "Notizie",
+                    "export": "Esporta Utenti"
                 }
 
 
