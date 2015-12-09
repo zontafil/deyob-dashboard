@@ -118,7 +118,10 @@
 
 					Upload.upload(uploadConfig)
 					.success(function(data,status){
-						if (status==200) $scope.alert = {type:'success',text:'blocco modificato con successo'};
+						if (status==200) {
+							reloadBlocks();
+							$scope.alert = {type:'success',text:'blocco modificato con successo'};
+						}
 						else if ((status==400) && (data.errorCode==5001)) $scope.alert = {type:'danger',text:"Impossibile modificare i codici. Range non valido"};
 						else if ((status==400) && (data.errorCode==5002)) $scope.alert = {type:'danger',text:"Impossibile modificare tutti i codici. Modificati "+data.records+" codici."};
 						else if (data.summary) $scope.alert = {type:'danger',text:"Errore: "+data.summary};
