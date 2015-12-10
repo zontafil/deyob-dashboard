@@ -1,223 +1,230 @@
-(function(){
-	angular
-		.module('app')
-		.controller('Campaign',Campaign);
+(function() {
+    angular
+        .module('app')
+        .controller('Campaign', Campaign);
 
-		Campaign.$inject = ['$scope','$routeParams','$location', 'campaignModel', 'userModel', 'Upload', 'config','$modal','awardModel'];
+    Campaign.$inject = ['$scope', '$routeParams', '$location', 'campaignModel', 'userModel', 'Upload', 'config', '$modal', 'awardModel'];
 
-		function Campaign($scope,$routeParams,$location, campaignModel, userModel, Upload, config, $modal, awardModel){
+    function Campaign($scope, $routeParams, $location, campaignModel, userModel, Upload, config, $modal, awardModel) {
 
-			$scope.myImage='';
-			$scope.myCroppedImage='';
-			$scope.imageEdited = false;
-			$scope.dtStart = new Date();
-			$scope.dtStop = new Date();
-			$scope.campaign = {
-				type: 1
-			};
-			$scope.save = save;
-			$scope.campaignTypes = config.campaignTypes;
-			$scope.format = 'dd.MM.yyyy';
-			$scope.openDateStart = openDateStart;
-			$scope.openDateStop = openDateStop;
-			$scope.newCampaign = false;
+        $scope.myImage = '';
+        $scope.myCroppedImage = '';
+        $scope.imageEdited = false;
+        $scope.dtStart = new Date();
+        $scope.dtStop = new Date();
+        $scope.campaign = {
+            type: 1
+        };
+        $scope.save = save;
+        $scope.campaignTypes = config.campaignTypes;
+        $scope.format = 'dd.MM.yyyy';
+        $scope.openDateStart = openDateStart;
+        $scope.openDateStop = openDateStop;
+        $scope.newCampaign = false;
 
-			$scope.editAward = editAward;
-			$scope.deleteAward = deleteAward;
+        $scope.editAward = editAward;
+        $scope.deleteAward = deleteAward;
 
-			initialize();
+        initialize();
 
-			$scope.dateOptions = {
-			  formatYear: 'yy',
-			  startingDay: 1,
-			  class: 'datepicker'
-			};
+        $scope.dateOptions = {
+            formatYear: 'yy',
+            startingDay: 1,
+            class: 'datepicker'
+        };
 
-			function openDateStart($event) {
-			  $event.preventDefault();
-			  $event.stopPropagation();
+        function openDateStart($event) {
+            $event.preventDefault();
+            $event.stopPropagation();
 
-			  $scope.openedStart = true;
-			};
-			function openDateStop($event) {
-			  $event.preventDefault();
-			  $event.stopPropagation();
+            $scope.openedStart = true;
+        };
 
-			  $scope.openedStop = true;
-			};
+        function openDateStop($event) {
+            $event.preventDefault();
+            $event.stopPropagation();
+
+            $scope.openedStop = true;
+        };
 
 
 
-			function save(){
-				var id = $routeParams.id;
+        function save() {
+            var id = $routeParams.id;
 
-				var brand = (typeof $scope.campaign.brand == 'object') ? $scope.campaign.brand.id : $scope.campaign.brand;
+            var brand = (typeof $scope.campaign.brand == 'object') ? $scope.campaign.brand.id : $scope.campaign.brand;
 
-				delete $scope.campaign.brand;
-				delete $scope.campaign.awards;
-				if (!!brand) $scope.campaign.brand = brand;
+            delete $scope.campaign.brand;
+            delete $scope.campaign.awards;
+            if (!!brand) $scope.campaign.brand = brand;
 
-				//rebuild typeName
-				config.campaignTypes.forEach(function(type){
-					if (type.type==$scope.campaign.type) $scope.campaign.typeName = type.typeName;
-				})
+            //rebuild typeName
+            config.campaignTypes.forEach(function(type) {
+                if (type.type == $scope.campaign.type) $scope.campaign.typeName = type.typeName;
+            })
 
-				if (id!='new'){
-					campaignModel.save($scope.campaign)
-					.then(postSave);
-				}
-				else{
-					campaignModel.create($scope.campaign)
-					.then(function(campaign){
-						$scope.campaign = campaign;
-						postSave();
-					})					
-				}
-			}
+            if ($scope.campaign.link.substring(0, 7) != 'http://') {
+                $scope.campaign.link = 'http://' + $scope.campaign.link;
+            }
 
-			function postSave(){
-				//UGLY SHIT -- SHOULD USE ONE SINGLE CALL FOR FORM AND UPLOAD IMAGE
-				//upload image
-				if  (($scope.imageEdited) && (!!$scope.myCroppedImage)){
-                	var blob = dataURItoBlob($scope.myCroppedImage)
-                    Upload.upload({
-                      url: config.API.baseUrl+'campaign/'+$scope.campaign.id+'/image', // upload.php script, node.js route, or servlet url
-                      method: 'POST',
-                      headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
-                      file: blob, // single file or a list of files. list is only for html5,
-                    }).success(function(data, status, headers, config) {
-                        if (status==200){
-                        	$scope.campaign.image = data;
-				        }
-				        $location.path('/campaigns');
-                    });
-				}
-				else $location.path('/campaigns');
-			}
+            if (id != 'new') {
+                campaignModel.save($scope.campaign)
+                    .then(postSave);
+            } else {
+                campaignModel.create($scope.campaign)
+                    .then(function(campaign) {
+                        $scope.campaign = campaign;
+                        postSave();
+                    })
+            }
+        }
 
-			function handleFileSelect(evt) {
+        function postSave() {
+            //UGLY SHIT -- SHOULD USE ONE SINGLE CALL FOR FORM AND UPLOAD IMAGE
+            //upload image
+            if (($scope.imageEdited) && (!!$scope.myCroppedImage)) {
+                var blob = dataURItoBlob($scope.myCroppedImage)
+                Upload.upload({
+                    url: config.API.baseUrl + 'campaign/' + $scope.campaign.id + '/image', // upload.php script, node.js route, or servlet url
+                    method: 'POST',
+                    headers: {
+                        'Authorization': 'bearer ' + localStorage.getItem("token")
+                    }, // only for html5
+                    file: blob, // single file or a list of files. list is only for html5,
+                }).success(function(data, status, headers, config) {
+                    if (status == 200) {
+                        $scope.campaign.image = data;
+                    }
+                    $location.path('/campaigns');
+                });
+            } else $location.path('/campaigns');
+        }
 
-			  var file=evt.currentTarget.files[0];
-			  var reader = new FileReader();
-			  reader.onload = function (evt) {
-			    $scope.$apply(function($scope){
-			    	$scope.imageEdited = true;
-			      $scope.myImage=evt.target.result;
-			    });
-			  };
-			  reader.readAsDataURL(file);
+        function handleFileSelect(evt) {
 
-			};
+            var file = evt.currentTarget.files[0];
+            var reader = new FileReader();
+            reader.onload = function(evt) {
+                $scope.$apply(function($scope) {
+                    $scope.imageEdited = true;
+                    $scope.myImage = evt.target.result;
+                });
+            };
+            reader.readAsDataURL(file);
 
-	        function dataURItoBlob(dataURI, callback) {
-			    var byteCharacters = atob(dataURI.split(',')[1]);
-			    var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0]
-			    var byteNumbers = new Array(byteCharacters.length);
-				for (var i = 0; i < byteCharacters.length; i++) {
-				    byteNumbers[i] = byteCharacters.charCodeAt(i);
-				}
-				var byteArray = new Uint8Array(byteNumbers);
-				return new Blob([byteArray], {type: mimeString});
-			}
+        };
 
-			function deleteAward(award){
-				if (!!award){
-					awardModel.destroy(award);
-				}
-			}
+        function dataURItoBlob(dataURI, callback) {
+            var byteCharacters = atob(dataURI.split(',')[1]);
+            var mimeString = dataURI.split(',')[0].split(':')[1].split(';')[0]
+            var byteNumbers = new Array(byteCharacters.length);
+            for (var i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            var byteArray = new Uint8Array(byteNumbers);
+            return new Blob([byteArray], {
+                type: mimeString
+            });
+        }
 
-			function editAward(award){
+        function deleteAward(award) {
+            if (!!award) {
+                awardModel.destroy(award);
+            }
+        }
 
-				if (!award) award = {
-					campaign: $scope.campaign.id
-				}
+        function editAward(award) {
 
-				var modalInstance = $modal.open({
-				    templateUrl: '/components/modals/editAward.html',
-				    controller: 'EditAwardModal',
-				    resolve: {
-				        award: function(){
-				            return award;
-				        },
-				        campaign: function(){
-				        	return $scope.campaign;
-				        }
-				    }
-				});
+            if (!award) award = {
+                campaign: $scope.campaign.id
+            }
 
-				modalInstance.result.then(function(award){
-					if (!!award){
-						//check if we should upload a new image
-						$scope.blob = award.blob;
-						delete award.blob;
+            var modalInstance = $modal.open({
+                templateUrl: '/components/modals/editAward.html',
+                controller: 'EditAwardModal',
+                resolve: {
+                    award: function() {
+                        return award;
+                    },
+                    campaign: function() {
+                        return $scope.campaign;
+                    }
+                }
+            });
 
-						if (!!award.id){
-							awardModel.inject(award);
-							awardModel.save(award.id).then(postSave);
-						}
-						else{
-							//create new
-							awardModel.create(award).then(postSave);
-						}
+            modalInstance.result.then(function(award) {
+                if (!!award) {
+                    //check if we should upload a new image
+                    $scope.blob = award.blob;
+                    delete award.blob;
 
-						function postSave(award){
-							if (!!$scope.blob){
-								var blob = dataURItoBlob($scope.blob);
-			                    Upload.upload({
-			                      url: config.API.baseUrl+'award/'+award.id+'/image', // upload.php script, node.js route, or servlet url
-			                      method: 'POST',
-			                      headers: {'Authorization': 'bearer '+localStorage.getItem("token")}, // only for html5
-			                      file: blob, // single file or a list of files. list is only for html5,
-			                    }).success(function(data, status, headers, config) {
-			                        if (status==200){
-			                        	award.image = data;
-			                        	awardModel.inject(award);
-							        }
-			                    });
+                    if (!!award.id) {
+                        awardModel.inject(award);
+                        awardModel.save(award.id).then(postSave);
+                    } else {
+                        //create new
+                        awardModel.create(award).then(postSave);
+                    }
 
-							}
-						}
-					}
-				})
+                    function postSave(award) {
+                        if (!!$scope.blob) {
+                            var blob = dataURItoBlob($scope.blob);
+                            Upload.upload({
+                                url: config.API.baseUrl + 'award/' + award.id + '/image', // upload.php script, node.js route, or servlet url
+                                method: 'POST',
+                                headers: {
+                                    'Authorization': 'bearer ' + localStorage.getItem("token")
+                                }, // only for html5
+                                file: blob, // single file or a list of files. list is only for html5,
+                            }).success(function(data, status, headers, config) {
+                                if (status == 200) {
+                                    award.image = data;
+                                    awardModel.inject(award);
+                                }
+                            });
 
-			}
+                        }
+                    }
+                }
+            })
 
-			function initialize(){
-				var id;
-				if ((id=$routeParams.id)!='new'){
-					//fetch campaign
-					campaignModel.findAll({
-						id:id,
-						// populate: 'awards,brand'
-						populate: 'awards'
-					})
-					.then(function(campaigns){
-						if (campaigns.length){
+        }
 
-							var campaign = campaigns[0];
+        function initialize() {
+            var id;
+            if ((id = $routeParams.id) != 'new') {
+                //fetch campaign
+                campaignModel.findAll({
+                        id: id,
+                        // populate: 'awards,brand'
+                        populate: 'awards'
+                    })
+                    .then(function(campaigns) {
+                        if (campaigns.length) {
 
-							if (typeof campaign.brand == 'object') campaign.brand = campaign.brand.id;
+                            var campaign = campaigns[0];
 
-							awardModel.ejectAll();
-							if ((campaign) && (campaign.awards)) campaign.awards.forEach(function(award){
-								awardModel.inject(award);
-							});							
-						}
-					})
-					campaignModel.bindOne($scope,'campaign',id);
-					awardModel.bindAll($scope,'awards');
+                            if (typeof campaign.brand == 'object') campaign.brand = campaign.brand.id;
 
-				}
-				else $scope.newCampaign = true;
+                            awardModel.ejectAll();
+                            if ((campaign) && (campaign.awards)) campaign.awards.forEach(function(award) {
+                                awardModel.inject(award);
+                            });
+                        }
+                    })
+                campaignModel.bindOne($scope, 'campaign', id);
+                awardModel.bindAll($scope, 'awards');
 
-				userModel.ejectAll();
-				userModel.findAll({role:'brand'});
-				userModel.bindAll($scope,'brands');
+            } else $scope.newCampaign = true;
 
-				angular.element(document.querySelector('#fileInput')).on('change',handleFileSelect);
+            userModel.ejectAll();
+            userModel.findAll({
+                role: 'brand'
+            });
+            userModel.bindAll($scope, 'brands');
 
-			}
-		}
+            angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
+
+        }
+    }
 })();
-
-	
