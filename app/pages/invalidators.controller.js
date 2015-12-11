@@ -70,7 +70,7 @@
 
 			function findUser(value){
 				if (value){
-					return $http.get(config.API.baseUrl+"invalidator/find", {
+					return $http.get(config.API.baseUrl+"user/find", {
 					      params: {
 					      	value: value
 					      }
