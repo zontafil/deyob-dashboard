@@ -25,7 +25,8 @@
                     "milestone": "Milestone",
                     "release": "Release",
                     "news": "Notizie",
-                    "export": "Esporta Utenti"
+                    "export": "Esporta Utenti",
+                    "notifications": "Notifiche"
                 }
 
 

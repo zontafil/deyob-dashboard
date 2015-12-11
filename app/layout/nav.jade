@@ -83,6 +83,14 @@ ul.nav
         i.fa.fa-fw.fa-angle-down.text-active
       i.glyphicon.glyphicon-globe.icon.text-info-dker
       span.font-bold(translate='aside.news') Notizie
+  // PUSH NOTIFICATIONS
+  li(ng-class="{'active': Utils.isActive('/notifications')}", ng-show="security.isAuthorized(['admin'])")
+    a.auto(ng-href='/#!/notifications')
+      span.pull-right.text-muted
+        i.fa.fa-fw.fa-angle-right.text
+        i.fa.fa-fw.fa-angle-down.text-active
+      i.glyphicon.glyphicon-envelope.icon.text-info-dker
+      span.font-bold(translate='aside.notifications') Notifiche
   // USERS EXPORT
   li(ng-class="{'active': Utils.isActive('/users/export')}", ng-show="security.isAuthorized(['admin'])")
     a.auto(ng-href='/#!/users/export')

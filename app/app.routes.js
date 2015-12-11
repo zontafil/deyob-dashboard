@@ -124,6 +124,13 @@
             roles: ['admin']
           }
         })
+        .when('/notifications', {
+          templateUrl: 'pages/notifications.html',
+          controller: 'Notifications',
+          data:{
+            roles: ['admin']
+          }
+        })
         .when('/login', {
           templateUrl: 'admin/login.html',
           controller: 'Login',
