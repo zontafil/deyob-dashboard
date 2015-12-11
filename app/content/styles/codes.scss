@@ -60,11 +60,17 @@
 
 	.sidebar{
 		// margin-top: 66px;
-		overflow-y: auto;
+		// overflow-y: auto;
 		width: 400px;
 
 		.item-list{
 			margin-top: -5px;
+			position: absolute;
+			left: 0px;
+			right: 0px;
+			top: 44px;
+			bottom: 0px;
+			overflow-y: auto;
 			.item{
 				height: 51px;
 			    padding-top: 4px;
