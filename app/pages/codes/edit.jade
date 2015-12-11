@@ -72,7 +72,7 @@
           .form-group
             label.col-sm-2.control-label Campagna
             .col-sm-10
-              select.form-control.m-b(required, name="campaign", ng-options='campaign.id as campaign.fullName for campaign in campaigns', ng-model='codeParams.campaign')
+              select.form-control.m-b(name="campaign", ng-options='campaign.id as campaign.fullName for campaign in campaigns', ng-model='codeParams.campaign')
           .form-group(ng-if='!!codeParams.campaign && campaignsIndex[codeParams.campaign].type==2', ng-init='codeParams.winner=false')
             label.col-sm-2.control-label Vincitore
             .col-sm-10
