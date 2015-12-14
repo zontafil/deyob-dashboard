@@ -67,8 +67,6 @@
                     if ((status == 200) || (status == 201)) {
                         if (!$scope.product.images) $scope.product.images = [];
                         $scope.product.images.push(data);
-                        var news = newsModel.get($scope.newsDetailObj.id);
-                        if (!!news) news.images.push(data);
                         // $scope.alert = {
                         //     type: "success",
                         //     text: "Immagine aggiunta con successo"
@@ -86,7 +84,7 @@
 
         function deleteImages() {
             for (i = 0; i < $scope.imagesToDelete.length; i++) {
-                $scope.deleteImage(imagesToDelete[i]);
+                $scope.deleteImage($scope.imagesToDelete[i]);
             }
         }
 
@@ -137,6 +135,7 @@
                 if (image.id) {
                     // if the image is already on db, then delete it
                     deleteImage(image);
+
                 } else {
                     var path = image.path;
                     $scope.product.images.forEach(function(img, i) {
