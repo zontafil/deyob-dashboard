@@ -26,11 +26,13 @@
     // blocks
     .item-list
       .item(ng-if="assignedFilter==block.assigned", ng-click='selectBlock(block)', ng-repeat='block in blocks | block: codeFilter | orderBy:"createdAt":true', ng-class="{'active': currentBlock.id == block.id }")
-        span.title {{block.begin}} ({{block.quantity}})
+        span.description {{block.description}}
         .block-fields
           .brand(ng-class="{'active':block.brand.id==codeFilter.brand.id}") {{block.brand.name}}
           .campaign(ng-class="{'active':block.campaign.id==codeFilter.campaign.id}") {{block.campaign.name}}
-        .block-date {{block.createdAt | amDateFormat:'l'}}
+        .block-bottom
+          span.date {{block.createdAt | amDateFormat:'l'}}
+          span.title {{block.begin}} ({{block.quantity}})
 
   // HEADER
   .block-header.dashboard-page.bg-light.lter.b-b.wrapper-md.relative.acodes-header
@@ -83,6 +85,11 @@
     .panel.panel-success
       .panel-body
         form.form-horizontal(name='formAssigned', novalidate='', method='get', ng-class="{'submitted': formSubmitted}")
+          // DESCRIPTION
+          .form-group
+            label.col-sm-2.control-label Descrizione
+            .col-sm-10
+              input.form-control(ng-model="currentBlock.description")
           // BRAND
           .form-group
             label.col-sm-2.control-label Brand
