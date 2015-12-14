@@ -17,11 +17,11 @@
           option(value="")
       .col-md-4.filter
         i.glyphicon.glyphicon-filter(ng-class="{'active':codeFilter.campaign}")
-        select.col-md-4.form-control.m-b.range-select(ang-change="formatFilterCampaign()",ng-options='campaign as campaign.name for campaign in filterCampaigns', ng-model='codeFilter.campaign')
+        select.col-md-4.form-control.m-b.range-select(ng-change="formatFilterCampaign()",ng-options='campaign as campaign.name for campaign in filterCampaigns', ng-model='codeFilter.campaign')
           option(value="")
-      //- .col-md-4.filter
-        i.glyphicon.glyphicon-calendar
-        input.col-md-4.form-control.date-picker(date-range-picker='', type='text', ng-model='range', options='datePickerOptions')
+      .col-md-4.filter
+        i.glyphicon.glyphicon-calendar(ng-class="{'active':codeFilter.range}")
+        input.col-md-4.form-control.date-picker(date-range-picker='', type='text', ng-model='codeFilter.range', ng-change="formatFilterRange(codeFilter.range)", options='datePickerOptions')
 
     // blocks
     .item-list

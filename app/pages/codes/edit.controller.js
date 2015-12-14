@@ -302,6 +302,19 @@
             }
         }
 
+        function formatFilterRange(range) {
+
+        	console.log(range);
+
+            if (range) {
+
+                var id = $scope.codeFilter.range.id;
+                $scope.codeFilter.range = {
+                    id: id
+                };
+            }
+        }
+
         function editBlock(block) {
             if (!!block) {
                 $location.path("/codes/bulk/" + block.begin + "/" + block.end);
