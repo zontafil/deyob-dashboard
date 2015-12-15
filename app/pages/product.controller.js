@@ -30,6 +30,7 @@
         $scope.imagesToSave = []; // support array to keep track of new images to save on db
         $scope.deleteImageLocal = deleteImageLocal; // delete image locally to delete at the end
         $scope.initialStateProduct = {};
+        $scope.cancel = cancel;
 
         $scope.dateOptions = {
             formatYear: 'yy',
@@ -236,13 +237,20 @@
         }
 
         function sanitizeProduct(product) {
-
-            console.log(product);
-
             if (product) {
                 if (typeof product.brand == "object") product.brand = product.brand.id;
                 return product;
             }
+        }
+
+
+        function cancel(){
+            $scope.product = angular.copy($scope.initialStateProduct);
+            $scope.imagesToSave = [];
+            $scope.imagesToDelete = [];
+            $scope.dataImage = {};
+            $scope.myImage = '';
+            $scope.myCroppedImage = '';
         }
 
 
