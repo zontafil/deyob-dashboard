@@ -16,8 +16,6 @@
 
     function Product($scope, $routeParams, productModel, Upload, logService, config, imageproductModel, userModel) {
 
-
-
         $scope.myImage = '';
         $scope.myCroppedImage = '';
         $scope.product = {};
@@ -67,10 +65,6 @@
                     if ((status == 200) || (status == 201)) {
                         if (!$scope.product.images) $scope.product.images = [];
                         $scope.product.images.push(data);
-                        // $scope.alert = {
-                        //     type: "success",
-                        //     text: "Immagine aggiunta con successo"
-                        // };
                     }
                 });
             }
@@ -213,9 +207,21 @@
                 //fetch campaign
                 productModel.findAll({
                         id: id
-                    })
-                    .then(sanitizeProduct);
-                productModel.bindOne($scope, 'product', id);
+                    }).then(function(product){
+                        console.log('inside then after findAll, product='+product);
+                        if(product.length){
+                            // if js-data re-map the object in array 
+                            $scope.product = sanitizeProduct(product[0]);
+                            console.log('brand product='+$scope.product.brand);
+                            $scope.initialStateProduct = angular.copy($scope.product);
+                        }else if(product){
+                            console.log('inside then after findAll, into if');
+                            $scope.product = sanitizeProduct(product);
+                            console.log('brand product='+$scope.product.brand);
+                            $scope.initialStateProduct = angular.copy($scope.product);
+                        }
+                    });
+
             }
 
             userModel.findAll({
@@ -227,11 +233,12 @@
 
             angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
 
-            angular.copy($scope.product,$scope.initialStateProduct);
-
         }
 
         function sanitizeProduct(product) {
+
+            console.log(product);
+
             if (product) {
                 if (typeof product.brand == "object") product.brand = product.brand.id;
                 return product;
