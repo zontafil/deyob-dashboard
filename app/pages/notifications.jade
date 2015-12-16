@@ -26,7 +26,7 @@
         .form-group
           label.col-sm-2.control-label Utente
           .col-sm-4
-            input.form-control.col-sm-12(type="text", ng-disabled="messageParams.campaign || !messageParams.brand", placeholder="Cerca email o nome utente", typeahead="user as user.fullName for user in findUser($viewValue)", ng-model="messageParams.user") 
+            input.form-control.col-sm-12(type="text", ng-disabled="messageParams.campaign", placeholder="Cerca email o nome utente", typeahead="user as user.fullName for user in findUser($viewValue)", ng-model="messageParams.user") 
 
 
         // TEXT MESSAGE
