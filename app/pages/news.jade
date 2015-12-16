@@ -32,9 +32,14 @@
             label.col-sm-2.control-label Descrizione
             .col-sm-10
               input.form-control(type='text', ng-model='newsDetailObj.description', ng-required='false')
+          //LINK
+          .form-group
+            label.col-sm-2.control-label Link
+            .col-sm-10
+              input.form-control(type='text', ng-model='newsDetailObj.link', ng-required='false')
           // IMMAGINI
-          .line.line-dashed.b-b.line-lg.pull-in
-          .form-group(ng-show='!!newsDetailObj.id')
+          .line.line-dashed.b-b.line-lg.pull-in(ng-show='newsDetailObj.images.length')
+          .form-group(ng-show='newsDetailObj.images.length')
             label.col-sm-2.control-label Immagini
             .col-xs-10.news-list
               .col-xs-12
@@ -43,9 +48,8 @@
                     img(ng-src='{{image.path}}')
                     .image-content
                       .image-actions.pull-right
-                        i.glyphicon.glyphicon-trash(ng-click='deleteImage(image)')
-          .line.line-dashed.b-b.line-lg.pull-in
-          .form-gorup.add-image(ng-show='!!newsDetailObj.id')
+                        i.glyphicon.glyphicon-trash(ng-click='deleteImageLocal(image)')
+          .form-gorup.add-image
             label.col-sm-2.control-label Aggiungi un'immagine
             .col-xs-10
               .col-sm-6
@@ -57,9 +61,9 @@
                       .bg-light(style='height:320px')
                         img-crop(image='myImage', result-image='myCroppedImage', result-image-size='500', area-type='square')
                 .col-sm-12
-                  button.btn.btn-success(type='button', ng-show='imageEdited', ng-click='addImage()') Aggiungi
+                  button.btn.btn-success(type='button', ng-show='imageEdited', ng-click='addImageLocal()') Aggiungi
           .col-xs-12.text-center(ng-show='!newsDetailObj.id')
-            h4 Salvare la notizia prima di caricare un'immagine
+
           // SUBMIT BUTTONS
           .line.line-dashed.b-b.line-lg.pull-in
           .form-group.submit-buttons
