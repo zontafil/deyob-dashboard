@@ -149,7 +149,7 @@
             var id = $routeParams.id;
 
             if ($scope.product.link) {
-                if ($scope.product.link.substring(0, 7) != 'http://') {
+                if ($scope.product.link.substring(0, 7) != 'http://' && $scope.product.link.substring(0, 8) != 'https://') {
                     $scope.product.link = 'http://' + $scope.product.link;
                 }
             }

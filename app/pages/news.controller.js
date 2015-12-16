@@ -72,14 +72,14 @@
             $scope.formSubmitted = true;
 
             if ($scope.newsDetailObj.link) {
-                if ($scope.newsDetailObj.link.substring(0, 7) != 'http://') {
+                if ($scope.newsDetailObj.link.substring(0, 7) != 'http://' && $scope.newsDetailObj.link.substring(0, 8) != 'https://') {
                     $scope.newsDetailObj.link = 'http://' + $scope.newsDetailObj.link;
                 }
             }
 
             if (valid) {
 
-            	// delete $scope.newsDetailObj.images;
+                // delete $scope.newsDetailObj.images;
 
                 if (!$scope.newsDetailObj.id) {
                     //create new news
@@ -143,6 +143,9 @@
                 $scope.newsDetailObj = angular.copy(news);
                 $scope.showDetail = true;
                 $scope.imageEdited = false;
+                $scope.imagesToDelete = []; // support array to keep track of images to delete (already saved on db)
+                $scope.imagesToSave = []; // support array to keep track of new images to save on db
+                // $scope.initialStateNews = angular.copy($scope.newsDetailObj);
                 delete $scope.myImage
             }
         }
