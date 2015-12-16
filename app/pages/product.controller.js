@@ -16,8 +16,6 @@
 
     function Product($scope, $routeParams, productModel, Upload, logService, config, imageproductModel, userModel) {
 
-        initialize();
-
         $scope.myImage = '';
         $scope.myCroppedImage = '';
         $scope.product = {};
@@ -26,12 +24,21 @@
         $scope.openDateStart = openDateStart;
         $scope.addImage = addImage;
         $scope.deleteImage = deleteImage;
+        $scope.dataImage = {};
+        $scope.imagesToDelete = []; // support array to keep track of images to delete (already saved on db)
+        $scope.addImageLocal = addImageLocal; // add image locally to save at the end
+        $scope.imagesToSave = []; // support array to keep track of new images to save on db
+        $scope.deleteImageLocal = deleteImageLocal; // delete image locally to delete at the end
+        $scope.initialStateProduct = {};
+        $scope.cancel = cancel;
 
         $scope.dateOptions = {
             formatYear: 'yy',
             startingDay: 1,
             class: 'datepicker'
         };
+
+        initialize();
 
         function openDateStart($event) {
             $event.preventDefault();
@@ -40,9 +47,11 @@
             $scope.openedStart = true;
         };
 
-        function addImage() {
-            if (!!$scope.myCroppedImage) {
-                var blob = dataURItoBlob($scope.myCroppedImage)
+        function addImage(imageToSaveURI) {
+            if (imageToSaveURI) {
+
+                var blob = dataURItoBlob(imageToSaveURI);
+
                 Upload.upload({
                     url: config.API.baseUrl + 'imageproduct', // upload.php script, node.js route, or servlet url
                     method: 'POST',
@@ -57,14 +66,41 @@
                     if ((status == 200) || (status == 201)) {
                         if (!$scope.product.images) $scope.product.images = [];
                         $scope.product.images.push(data);
-                        var news = newsModel.get($scope.newsDetailObj.id);
-                        if (!!news) news.images.push(data);
-                        $scope.alert = {
-                            type: "success",
-                            text: "Immagine aggiunta con successo"
-                        };
                     }
                 });
+            }
+        }
+
+        function saveImages() {
+            for (i = 0; i < $scope.imagesToSave.length; i++) {
+                addImage($scope.imagesToSave[i]);
+            }
+        }
+
+        function deleteImages() {
+            for (i = 0; i < $scope.imagesToDelete.length; i++) {
+                $scope.deleteImage($scope.imagesToDelete[i]);
+            }
+        }
+
+        function addImageLocal() {
+            if ($scope.myCroppedImage) {
+                var blob = dataURItoBlob($scope.myCroppedImage);
+
+                $scope.dataImage.path = $scope.myCroppedImage;
+                $scope.dataImage.id = null;
+                $scope.dataImage.product = null;
+
+                if (!$scope.product.images) $scope.product.images = [];
+                // Add image (for view)
+                $scope.product.images.push($scope.dataImage);
+                // Add image to temp array of images to save at the end
+                $scope.imagesToSave.push($scope.myCroppedImage);
+
+                $scope.imageEdited = false;
+                $scope.myCroppedImage = '';
+                $scope.dataImage = {};
+
             }
         }
 
@@ -89,19 +125,47 @@
             }
         }
 
+        function deleteImageLocal(image) {
+            if (!!image) {
+                if (image.id) {
+                    // if the image is already on db, then delete it
+                    deleteImage(image);
+
+                } else {
+                    var path = image.path;
+                    $scope.product.images.forEach(function(img, i) {
+                        if (img.path == path) $scope.product.images.splice(i, 1);
+                    })
+                    $scope.imagesToDelete.push(image); // add image to delete list
+                    $scope.imagesToSave.forEach(function(img, i) {
+                        if (img == path) $scope.imagesToSave.splice(i, 1); // remove image from to save list
+                    })
+                }
+            }
+        }
+
         function save() {
+            console.log('in save()');
             var id = $routeParams.id;
 
-            if ($scope.product.link.substring(0, 7) != 'http://') {
-                $scope.product.link = 'http://' + $scope.product.link;
+            if ($scope.product.link) {
+                if ($scope.product.link.substring(0, 7) != 'http://' && $scope.product.link.substring(0, 8) != 'https://') {
+                    $scope.product.link = 'http://' + $scope.product.link;
+                }
             }
-            
+
             delete $scope.product.images;
 
             var action = (id == "new") ? "create" : "save";
             productModel[action]($scope.product)
                 .then(function(product) {
                     if (product) productModel.inject(sanitizeProduct(product));
+
+                    $scope.product.id = product.id;
+
+                    saveImages(); // save images to db
+                    deleteImages(); // delete images from db
+
                     $scope.alert = {
                         type: "success",
                         text: "Prodotto salvato con successo"
@@ -111,6 +175,7 @@
 
         function handleFileSelect(evt) {
 
+            $scope.myImage = '';
             var file = evt.currentTarget.files[0];
             var reader = new FileReader();
             reader.onload = function(evt) {
@@ -143,9 +208,21 @@
                 //fetch campaign
                 productModel.findAll({
                         id: id
-                    })
-                    .then(sanitizeProduct);
-                productModel.bindOne($scope, 'product', id);
+                    }).then(function(product){
+                        console.log('inside then after findAll, product='+product);
+                        if(product.length){
+                            // if js-data re-map the object in array 
+                            $scope.product = sanitizeProduct(product[0]);
+                            console.log('brand product='+$scope.product.brand);
+                            $scope.initialStateProduct = angular.copy($scope.product);
+                        }else if(product){
+                            console.log('inside then after findAll, into if');
+                            $scope.product = sanitizeProduct(product);
+                            console.log('brand product='+$scope.product.brand);
+                            $scope.initialStateProduct = angular.copy($scope.product);
+                        }
+                    });
+
             }
 
             userModel.findAll({
@@ -164,6 +241,16 @@
                 if (typeof product.brand == "object") product.brand = product.brand.id;
                 return product;
             }
+        }
+
+
+        function cancel(){
+            $scope.product = angular.copy($scope.initialStateProduct);
+            $scope.imagesToSave = [];
+            $scope.imagesToDelete = [];
+            $scope.dataImage = {};
+            $scope.myImage = '';
+            $scope.myCroppedImage = '';
         }
 
 

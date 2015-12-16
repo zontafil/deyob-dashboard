@@ -49,6 +49,7 @@
         $scope.imageEdited = false;
         $scope.actionCroppedImage = "";
         $scope.imagetmp = "";
+        $scope.cleanLink = cleanLink;
 
         $scope.codeFilters = {
             brand: {
@@ -302,6 +303,19 @@
             }
         }
 
+        function formatFilterRange(range) {
+
+            console.log(range);
+
+            if (range) {
+
+                var id = $scope.codeFilter.range.id;
+                $scope.codeFilter.range = {
+                    id: id
+                };
+            }
+        }
+
         function editBlock(block) {
             if (!!block) {
                 $location.path("/codes/bulk/" + block.begin + "/" + block.end);
@@ -426,6 +440,9 @@
             });
         }
 
-
+        // if I compile link and after change the action, I have to remove text from actionText
+        function cleanLink() {
+            if($scope.actionType!=1) $scope.currentBlock.actionText = '';
+        }
     }
 })();

@@ -3,22 +3,24 @@
     .panel-heading.font-bold
       | Modifica Prodotto
     .panel-body
-      form.form-horizontal(method='get')
+      form.form-horizontal(name='productForm',method='get',ng-submit='save()')
         // BRAND
         .line.line-dashed.b-b.line-lg.pull-in
         .form-group
           label.col-sm-2.control-label Brand
           .col-sm-10
-            select.form-control.m-b(ng-options='brand.id as brand.name for brand in brands', ng-model='product.brand', ng-required='true')
+            select.form-control.m-b(ng-model="product.brand", required, value="{{product.brand}}")
+              option(value="", selected="{{!product.brand}}")
+              option(ng-repeat="brand in brands", value="{{brand.id}}", ng-selected="{{product.brand==brand.id}}") {{brand.name}}
         // NAME
         .form-group
           label.col-sm-2.control-label Nome
           .col-sm-10
-            input.form-control(type='text', ng-model='product.name', ng-required='true')
+            input.form-control(type='text', ng-model='product.name', required)
         .form-group
           label.col-sm-2.control-label Descrizione
           .col-sm-10
-            textarea.form-control(rows='5', ng-model='product.description', ng-required='false')
+            textarea.form-control(rows='5', ng-model='product.description')
         // SCADENZA
         .line.line-dashed.b-b.line-lg.pull-in
         .form-group
@@ -33,10 +35,10 @@
         .form-group
           label.col-sm-2.control-label Link
           .col-sm-10
-            input.form-control(type='text', ng-model='product.link', ng-required='true')
+            input.form-control(type='text', ng-model='product.link')
         // IMMAGINI
-        .line.line-dashed.b-b.line-lg.pull-in(ng-show='product.id && product.images.length')
-        .form-group(ng-show='product.id && product.images.length')
+        .line.line-dashed.b-b.line-lg.pull-in(ng-show='product.path && product.images.length')
+        .form-group(ng-show='product.images.length')
           label.col-sm-2.control-label Immagini
           .col-xs-10.news-list
             .col-xs-12
@@ -45,9 +47,10 @@
                   img(ng-src='{{image.path}}')
                   .image-content
                     .image-actions.pull-right
-                      i.glyphicon.glyphicon-trash(ng-click='deleteImage(image)')
+                      i.glyphicon.glyphicon-trash(ng-click='deleteImageLocal(image)')
         .line.line-dashed.b-b.line-lg.pull-in
-        .form-gorup.add-image(ng-show='product.id')
+        .form-gorup.add-image
+          //- (ng-show='product.id')
           label.col-sm-2.control-label Aggiungi un'immagine
           .col-xs-10
             .col-sm-6
@@ -59,14 +62,15 @@
                     .bg-light(style='height:320px')
                       img-crop(image='myImage', result-image='myCroppedImage', result-image-size='500', area-type='square')
               .col-sm-12
-                button.btn.btn-success(type='button', ng-show='imageEdited', ng-click='addImage()') Aggiungi
-        .col-xs-12.text-center(ng-show='!product.id')
-          h4 Salvare il prodotto prima di caricare un'immagine
-    // SUBMIT BUTTONS
-    .line.line-dashed.b-b.line-lg.pull-in
-    .form-group.submit-buttons.row
-      .col-sm-4.col-sm-offset-2.pull-right
-        button.btn.btn-default(type='submit') Annulla
-        button.btn.btn-primary(ng-click='save()', type='submit') Salva Cambiamenti
+                button.btn.btn-success(type='button', ng-show='imageEdited', ng-click='addImageLocal()') Aggiungi
+        //- .col-xs-12.text-center
+          //- (ng-show='!product.id')
+          //- h4 Salvare il prodotto prima di caricare un'immagine
+        // SUBMIT BUTTONS
+        .line.line-dashed.b-b.line-lg.pull-in
+        .form-group.submit-buttons.row
+          .col-sm-4.col-sm-offset-2.pull-right
+            button.btn.btn-default(type='button',ng-click='cancel()') Annulla
+            button.btn.btn-primary(type='submit') Salva Cambiamenti
 alert-message(message='logService.lastMessage')
 alert-message(message='alert')
