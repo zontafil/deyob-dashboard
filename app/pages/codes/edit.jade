@@ -42,7 +42,7 @@
     .right.actions(ng-show="currentBlock")
       .nonassigned-actions(ng-show="currentBlock.assigned")
         file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='codes.csv')
-        button.btn.btn-success(ng-click='saveBlock(currentBlock)') Salva
+        button.btn.btn-success(ng-click='saveBlock(currentBlock)' ng-disabled="formAssigned.$invalid") Salva
       .assigned-actions(ng-show="!currentBlock.assigned")
         input.btn.btn-success(type="submit", ng-disabled="!formEmpty.$valid", ng-click='assignBlocks(codeParams)', value="Assegna") 
 
@@ -128,11 +128,13 @@
             label.col-sm-2.control-label Azione
             .col-sm-10
               select.form-control.m-b(ng-options='action.value as action.name for action in actionTypes', ng-model='currentBlock.actionType')
-          .form-group
+          .form-groupname
             label.col-sm-2.control-label
             //- YOUTUBE
-            .col-sm-10(ng-if="currentBlock.actionType==1")
-              input.form-control(type='text', name='youtube', ng-model='$parent.currentBlock.actionText', placeholder='Link video', ayoutube-validate='')
+            .col-sm-10(ng-if="currentBlock.actionType==1", ng-class='{"has-error" : formAssigned.youtube.$invalid && !formAssigned.youtube.$pristine}')
+              label(ng-show="formAssigned.youtube.$invalid && !formAssigned.youtube.$pristine",class='control-label',for='inputLinkYoutube') Inserisci un link youtube valido.
+              input.form-control(type='text', name='youtube', ng-model='$parent.currentBlock.actionText', placeholder='Link video', youtube-validate='',id='inputLinkYoutube')
+              
             //- HTML
             .col-sm-10(ng-show="currentBlock.actionType==2")
               div(text-angular='', ng-model='currentBlock.actionText', ta-toolbar="[['h1','h2','h3','ul'],['bold','italics','underline']]")
@@ -147,8 +149,6 @@
                   .wrapper-sm.b-a.bg-white.m-r-xs.m-b-xs
                     .bg-light(style='height:500px')
                       img-crop(image='imagetmp', result-image='actionCroppedImage', result-image-size='500', area-type='square')
-            .custom-error(ng-show='form.youtube.$invalid')
-              | Errore: 
-              span(ng-show='form.youtube.$error.youtube') Inserisci un link youtube valido
+
 alert-message(message='logService.lastMessage')
 alert-message(message='alert')

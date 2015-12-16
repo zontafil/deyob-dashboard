@@ -49,6 +49,7 @@
         $scope.imageEdited = false;
         $scope.actionCroppedImage = "";
         $scope.imagetmp = "";
+        $scope.cleanLink = cleanLink;
 
         $scope.codeFilters = {
             brand: {
@@ -304,7 +305,7 @@
 
         function formatFilterRange(range) {
 
-        	console.log(range);
+            console.log(range);
 
             if (range) {
 
@@ -439,6 +440,9 @@
             });
         }
 
-
+        // if I compile link and after change the action, I have to remove text from actionText
+        function cleanLink() {
+            if($scope.actionType!=1) $scope.currentBlock.actionText = '';
+        }
     }
 })();

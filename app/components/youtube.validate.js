@@ -17,18 +17,19 @@
             // ctrl = the controller for ngModel.
             link: function(scope, elem, attr, ctrl) {
                 // create the regex obj.
-                var regex = /^.*((youtu.be\/)|(v\/)|(\/u\/\w\/)|(embed\/)|(watch\?))\??v?=?([^#\&\?]*).*/;        
+                var regex = /^(?:https?:\/\/)?(?:www\.)?(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))((\w|-){11})(?:\S+)?$/;        
                             
                 // add a parser that will process each time the value is 
                 // parsed into the model when the user updates it.
                 ctrl.$parsers.unshift(function(value) {
-                    // test and set the validity after update.
+                    // // test and set the validity after update.
                     var valid = regex.test(value);
+
                     ctrl.$setValidity('youtube', valid);
 
                     // if it's valid, return the value to the model, 
                     // otherwise return undefined.
-                    return valid ? value : undefined;
+                    return value;
                 });
                 
                 // add a formatter that will process each time the value 
