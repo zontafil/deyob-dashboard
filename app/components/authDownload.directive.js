@@ -13,7 +13,7 @@
          
                     // When the download starts, disable the link
                     scope.$on('download-start', function() {
-                        $(anchor).attr('disabled', 'disabled');
+                        $(anchor).attr('disabled', 'disabled')
                     });
                     scope.$on('reset', function() {
                         console.log("reset")
@@ -30,9 +30,10 @@
                             download: attr.filename
                         })
                             .removeAttr('disabled')
-                            .text('Save')
+                            .text('Download')
                             .removeClass('btn-primary')
                             .addClass('btn-success');
+                            
 
                         // Also overwrite the download pdf function to do nothing.
                         // scope.downloadPdf = function() {
