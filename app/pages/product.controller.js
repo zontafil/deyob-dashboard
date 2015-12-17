@@ -11,10 +11,11 @@
         "logService",
         "config",
         "imageproductModel",
-        "userModel"
+        "userModel",
+        "$q"
     ];
 
-    function Product($scope, $routeParams, productModel, Upload, logService, config, imageproductModel, userModel) {
+    function Product($scope, $routeParams, productModel, Upload, logService, config, imageproductModel, userModel, q) {
 
         $scope.myImage = '';
         $scope.myCroppedImage = '';
@@ -72,15 +73,41 @@
         }
 
         function saveImages() {
-            for (i = 0; i < $scope.imagesToSave.length; i++) {
-                addImage($scope.imagesToSave[i]);
-            }
+
+            q.all($scope.imagesToSave.map(function(image) {
+                    return addImage(image);
+                }))
+                .then(function() {
+                    return productModel.find($scope.product.id, {
+                        bypassCache: true
+                    });
+                })
+                .then(function(product) {
+                    $scope.product = angular.copy(product);
+                })
+
+            delete $scope.imagesToSave;
+
+
         }
 
         function deleteImages() {
-            for (i = 0; i < $scope.imagesToDelete.length; i++) {
-                $scope.deleteImage($scope.imagesToDelete[i]);
-            }
+
+
+            q.all($scope.imagesToDelete.map(function(image) {
+                    return deleteImage(image);
+                }))
+                .then(function() {
+                    return productModel.find($scope.product.id, {
+                        bypassCache: true
+                    });
+                })
+                .then(function(product) {
+                    $scope.product = angular.copy(product);
+                })
+
+            delete $scope.imagesToDelete;
+
         }
 
         function addImageLocal() {
@@ -160,17 +187,16 @@
             productModel[action]($scope.product)
                 .then(function(product) {
                     if (product) productModel.inject(sanitizeProduct(product));
-
-                    $scope.product.id = product.id;
-
-                    saveImages(); // save images to db
-                    deleteImages(); // delete images from db
-
+                })
+                .then(saveImages)
+                .then(deleteImages)
+                .then(function(){
                     $scope.alert = {
                         type: "success",
                         text: "Prodotto salvato con successo"
                     };
                 })
+
         }
 
         function handleFileSelect(evt) {
@@ -207,21 +233,25 @@
             if ((id = $routeParams.id) != 'new') {
                 //fetch campaign
                 productModel.findAll({
-                        id: id
-                    }).then(function(product){
-                        console.log('inside then after findAll, product='+product);
-                        if(product.length){
-                            // if js-data re-map the object in array 
-                            $scope.product = sanitizeProduct(product[0]);
-                            console.log('brand product='+$scope.product.brand);
-                            $scope.initialStateProduct = angular.copy($scope.product);
-                        }else if(product){
-                            console.log('inside then after findAll, into if');
-                            $scope.product = sanitizeProduct(product);
-                            console.log('brand product='+$scope.product.brand);
-                            $scope.initialStateProduct = angular.copy($scope.product);
-                        }
-                    });
+                    id: id
+                }, {
+                    bypassCache: true
+                }).then(function(product) {
+                    console.log('inside then after findAll, product=' + product);
+                    if (product.length) {
+                        // if js-data re-map the object in array 
+                        $scope.product = sanitizeProduct(product[0]);
+                        console.log('brand product=' + $scope.product.brand);
+                        $scope.initialStateProduct = {};
+                        $scope.initialStateProduct = angular.copy($scope.product);
+                    } else if (product) {
+                        console.log('inside then after findAll, into if');
+                        $scope.product = sanitizeProduct(product);
+                        console.log('brand product=' + $scope.product.brand);
+                        $scope.initialStateProduct = {};
+                        $scope.initialStateProduct = angular.copy($scope.product);
+                    }
+                });
 
             }
 
@@ -244,8 +274,9 @@
         }
 
 
-        function cancel(){
-            $scope.product = angular.copy($scope.initialStateProduct);
+        function cancel() {
+            initialize();
+            // $scope.product = angular.copy($scope.initialStateProduct);
             $scope.imagesToSave = [];
             $scope.imagesToDelete = [];
             $scope.dataImage = {};

@@ -75,9 +75,20 @@
         }
 
         function deleteImages() {
-            for (i = 0; i < $scope.imagesToDelete.length; i++) {
-                $scope.deleteImage($scope.imagesToDelete[i]);
-            }
+
+            q.all($scope.imagesToDelete.map(function(image) {
+                    return deleteImage(image);
+                }))
+                .then(function() {
+                    return newsModel.find($scope.newsDetailObj.id, {
+                        bypassCache: true
+                    });
+                })
+                .then(function(news) {
+                    $scope.newsDetailObj = angular.copy(news);
+                })
+
+
             delete $scope.imagesToDelete;
         }
 
@@ -99,6 +110,7 @@
                             $scope.newsDetailObj = angular.copy(newsSaved);
                         })
                         .then(saveImages)
+                        .then(deleteImages)
                         .then(function() {
                             return newsModel.find($scope.newsDetailObj.id, {
                                 bypassCache: true
@@ -120,6 +132,7 @@
                 delete news.images;
                 newsModel.update(news.id, news)
                     .then(saveImages)
+                    .then(deleteImages)
                     .then(function() {
 
                         $scope.alert = {
