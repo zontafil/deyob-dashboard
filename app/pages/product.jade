@@ -10,7 +10,7 @@
           label.col-sm-2.control-label Brand
           .col-sm-10
             select.form-control.m-b(ng-model="product.brand", required, value="{{product.brand}}")
-              option(value="", selected="{{!product.brand}}")
+              option(value="", selected="{{!product.brand}}") Nessun brand
               option(ng-repeat="brand in brands", value="{{brand.id}}", ng-selected="{{product.brand==brand.id}}") {{brand.name}}
         // NAME
         .form-group

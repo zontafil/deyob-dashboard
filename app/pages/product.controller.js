@@ -74,17 +74,18 @@
 
         function saveImages() {
 
-            q.all($scope.imagesToSave.map(function(image) {
+            return q.all($scope.imagesToSave.map(function(image) {
                     return addImage(image);
                 }))
-                .then(function() {
-                    return productModel.find($scope.product.id, {
-                        bypassCache: true
-                    });
-                })
-                .then(function(product) {
-                    $scope.product = angular.copy(product);
-                })
+                // .then(function() {
+                //     return productModel.find($scope.product.id, {
+                //         bypassCache: true
+                //     });
+                // })
+                // .then(function(product) {
+                //     $scope.product = angular.copy(product);
+
+                // })
 
             delete $scope.imagesToSave;
 
@@ -94,17 +95,17 @@
         function deleteImages() {
 
 
-            q.all($scope.imagesToDelete.map(function(image) {
+            return q.all($scope.imagesToDelete.map(function(image) {
                     return deleteImage(image);
                 }))
-                .then(function() {
-                    return productModel.find($scope.product.id, {
-                        bypassCache: true
-                    });
-                })
-                .then(function(product) {
-                    $scope.product = angular.copy(product);
-                })
+                // .then(function() {
+                //     return productModel.find($scope.product.id, {
+                //         bypassCache: true
+                //     });
+                // })
+                // .then(function(product) {
+                //     $scope.product = angular.copy(product);
+                // })
 
             delete $scope.imagesToDelete;
 
@@ -187,14 +188,19 @@
             productModel[action]($scope.product)
                 .then(function(product) {
                     if (product) {
-                        productModel.inject(sanitizeProduct(product));
+                        // productModel.inject(sanitizeProduct(product));
                         $scope.product.id = product.id;
                     }
                 })
                 .then(saveImages)
                 .then(deleteImages)
                 .then(function() {
-                    // sanitizeProduct($scope.product);
+                    console.log('after saveImages');
+                    return productModel.find($scope.product.id, {
+                        bypassCache: true
+                    });
+                })
+                .then(function() {
                     console.log('end save: brand product=' + $scope.product.brand);
                     initialize();
                     $scope.alert = {
@@ -257,12 +263,15 @@
                         $scope.initialStateProduct = {};
                         $scope.initialStateProduct = angular.copy($scope.product);
                     }
+            
                 });
 
             } else {
                 $scope.imageEdited = false;
             }
 
+            console.log('product='+$scope.product.brand);
+            
             userModel.findAll({
                 role: "brand"
             });
@@ -275,6 +284,8 @@
             $scope.dataImage = {};
             $scope.myImage = '';
             $scope.myCroppedImage = '';
+
+            
 
             angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
 
