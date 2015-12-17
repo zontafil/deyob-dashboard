@@ -62,15 +62,15 @@
                     return addImage(image);
                 }))
                 .then(function() {
-                    return newsModel.find($scope.newsDetailObj.id,{bypassCache:true});
+                    return newsModel.find($scope.newsDetailObj.id, {
+                        bypassCache: true
+                    });
                 })
                 .then(function(news) {
                     $scope.newsDetailObj = angular.copy(news);
                 })
 
             delete $scope.imagesToSave;
-            // newsModel.findAll();
-            // newsModel.bindAll($scope, 'newsList');
 
         }
 
@@ -95,14 +95,17 @@
                 if (!$scope.newsDetailObj.id) {
                     //create new news
                     newsModel.create($scope.newsDetailObj)
+                        .then(function(newsSaved) {
+                            $scope.newsDetailObj = angular.copy(newsSaved);
+                        })
                         .then(saveImages)
                         .then(function() {
-                            return newsModel.find($scope.newsDetailObj.id);
+                            return newsModel.find($scope.newsDetailObj.id, {
+                                bypassCache: true
+                            });
                         })
                         .then(function(newsDetail) {
-
-                            $scope.newsDetailObj = angular.copy(newsDetail);
-                            selectNews(news);
+                            selectNews(newsDetail);
                             $scope.alert = {
                                 type: "success",
                                 text: "Notizia salvata con successo"
