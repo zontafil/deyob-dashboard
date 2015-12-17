@@ -112,6 +112,7 @@
 
         function addImageLocal() {
             if ($scope.myCroppedImage) {
+                $scope.imageEdited = false;
                 var blob = dataURItoBlob($scope.myCroppedImage);
 
                 $scope.dataImage.path = $scope.myCroppedImage;
@@ -124,7 +125,6 @@
                 // Add image to temp array of images to save at the end
                 $scope.imagesToSave.push($scope.myCroppedImage);
 
-                $scope.imageEdited = false;
                 $scope.myCroppedImage = '';
                 $scope.dataImage = {};
 
@@ -186,11 +186,17 @@
             var action = (id == "new") ? "create" : "save";
             productModel[action]($scope.product)
                 .then(function(product) {
-                    if (product) productModel.inject(sanitizeProduct(product));
+                    if (product) {
+                        productModel.inject(sanitizeProduct(product));
+                        $scope.product.id = product.id;
+                    }
                 })
                 .then(saveImages)
                 .then(deleteImages)
-                .then(function(){
+                .then(function() {
+                    // sanitizeProduct($scope.product);
+                    console.log('end save: brand product=' + $scope.product.brand);
+                    initialize();
                     $scope.alert = {
                         type: "success",
                         text: "Prodotto salvato con successo"
@@ -253,6 +259,8 @@
                     }
                 });
 
+            } else {
+                $scope.imageEdited = false;
             }
 
             userModel.findAll({
@@ -261,6 +269,12 @@
             userModel.bindAll($scope, "brands", {
                 role: "brand"
             });
+
+            $scope.imagesToSave = [];
+            $scope.imagesToDelete = [];
+            $scope.dataImage = {};
+            $scope.myImage = '';
+            $scope.myCroppedImage = '';
 
             angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
 
