@@ -3,9 +3,9 @@
         .module('app')
         .controller('News', News);
 
-    News.$inject = ['$scope', 'config', 'newsModel', 'logService', 'lodash', 'imagenewsModel', 'Upload'];
+    News.$inject = ['$scope', 'config', 'newsModel', 'logService', 'lodash', 'imagenewsModel', 'Upload', '$q'];
 
-    function News($scope, config, newsModel, logService, _, imagenewsModel, Upload) {
+    function News($scope, config, newsModel, logService, _, imagenewsModel, Upload, q) {
 
         $scope.showDetail = false;
         $scope.isNew = false;
@@ -57,15 +57,39 @@
         };
 
         function saveImages() {
-            for (i = 0; i < $scope.imagesToSave.length; i++) {
-                addImage($scope.imagesToSave[i]);
-            }
+
+            q.all($scope.imagesToSave.map(function(image) {
+                    return addImage(image);
+                }))
+                .then(function() {
+                    return newsModel.find($scope.newsDetailObj.id, {
+                        bypassCache: true
+                    });
+                })
+                .then(function(news) {
+                    $scope.newsDetailObj = angular.copy(news);
+                })
+
+            delete $scope.imagesToSave;
+
         }
 
         function deleteImages() {
-            for (i = 0; i < $scope.imagesToDelete.length; i++) {
-                $scope.deleteImage($scope.imagesToDelete[i]);
-            }
+
+            q.all($scope.imagesToDelete.map(function(image) {
+                    return deleteImage(image);
+                }))
+                .then(function() {
+                    return newsModel.find($scope.newsDetailObj.id, {
+                        bypassCache: true
+                    });
+                })
+                .then(function(news) {
+                    $scope.newsDetailObj = angular.copy(news);
+                })
+
+
+            delete $scope.imagesToDelete;
         }
 
         function save(valid) {
@@ -79,43 +103,47 @@
 
             if (valid) {
 
-                // delete $scope.newsDetailObj.images;
-
                 if (!$scope.newsDetailObj.id) {
                     //create new news
                     newsModel.create($scope.newsDetailObj)
-                        .then(function(news) {
-                            selectNews(news);
-
-                            $scope.newsDetailObj.id = news.id;
-
-                            saveImages(); // save images to db
-                            deleteImages(); // delete images from db
-                            $scope.alert = {
-                                type: "success",
-                                text: "Notizia salvata con successo"
-                            };
-                        });
-                } else {
-                    //update
-                    var news = angular.copy($scope.newsDetailObj);
-                    delete news.images;
-                    newsModel.update(news.id, news)
-                        .then(function(news) {
-
-                            $scope.newsDetailObj.id = news.id;
-
-                            saveImages(); // save images to db
-                            deleteImages(); // delete images from db
-
-                            $scope.alert = {
-                                type: "success",
-                                text: "Notizia salvata con successo"
-                            };
+                        .then(function(newsSaved) {
+                            $scope.newsDetailObj = angular.copy(newsSaved);
                         })
+                        .then(saveImages)
+                        .then(deleteImages)
+                        .then(function() {
+                            return newsModel.find($scope.newsDetailObj.id, {
+                                bypassCache: true
+                            });
+                        })
+                        .then(function(newsDetail) {
+                            selectNews(newsDetail);
+                            $scope.alert = {
+                                type: "success",
+                                text: "Notizia salvata con successo"
+                            }
+                        })
+                        .then(newsModel.findAll);
                 }
+
+            } else {
+                //update
+                var news = angular.copy($scope.newsDetailObj);
+                delete news.images;
+                newsModel.update(news.id, news)
+                    .then(saveImages)
+                    .then(deleteImages)
+                    .then(function() {
+
+                        $scope.alert = {
+                            type: "success",
+                            text: "Notizia salvata con successo"
+                        };
+                    })
+                    .then(newsModel.findAll);
             }
         }
+
 
         function addNews() {
             $scope.showDetail = true;
@@ -140,6 +168,7 @@
         function selectNews(news) {
             if (!!news) {
                 $scope.isNew = false;
+                // $scope.newsDetailObj = news;
                 $scope.newsDetailObj = angular.copy(news);
                 $scope.showDetail = true;
                 $scope.imageEdited = false;
@@ -211,11 +240,26 @@
                     fields: {
                         news: $scope.newsDetailObj.id
                     }
-                }).success(function(data, status, headers, config) {
+                }).then(function(data, status, headers, config) {
                     if ((status == 200) || (status == 201)) {
-                        // $scope.newsDetailObj.images.push(data);
                         var news = newsModel.get($scope.newsDetailObj.id);
                         if (!!news) news.images.push(data);
+
+                        // $scope.newsDetailObj.images.forEach(function(image, i) {
+                        //     if ($data.path == image.path){
+                        //     	delete $scope.newsDetailObj.images[i];
+                        //     	$scope.newsDetailObj.images.push(data);
+                        //     } 
+                        // })
+
+                        // selectNews(news);
+
+                        // $scope.newsList.forEach(function(newsDomain, i) {
+                        //     if (newsDomain.id == $scope.newsDetailObj.id) newsDomain.images.push(data);
+                        // })
+
+
+
                         // $scope.alert = {
                         //     type: "success",
                         //     text: "Immagine aggiunta con successo"
@@ -230,9 +274,11 @@
             if ($scope.myCroppedImage) {
                 var blob = dataURItoBlob($scope.myCroppedImage);
 
+                console.log('blob: ' + blob);
+
                 $scope.dataImage.path = $scope.myCroppedImage;
                 $scope.dataImage.id = null;
-                // $scope.dataImage.product = null;
+                $scope.dataImage.news = null;
 
                 if (!$scope.newsDetailObj.images) $scope.newsDetailObj.images = [];
                 // Add image (for view)
@@ -266,8 +312,6 @@
                 }
             }
         }
+    }
 
-
-
-    };
 })();
