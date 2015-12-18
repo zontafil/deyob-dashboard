@@ -77,15 +77,6 @@
             return q.all($scope.imagesToSave.map(function(image) {
                     return addImage(image);
                 }))
-                // .then(function() {
-                //     return productModel.find($scope.product.id, {
-                //         bypassCache: true
-                //     });
-                // })
-                // .then(function(product) {
-                //     $scope.product = angular.copy(product);
-
-                // })
 
             delete $scope.imagesToSave;
 
@@ -97,15 +88,9 @@
 
             return q.all($scope.imagesToDelete.map(function(image) {
                     return deleteImage(image);
-                }))
-                // .then(function() {
-                //     return productModel.find($scope.product.id, {
-                //         bypassCache: true
-                //     });
-                // })
-                // .then(function(product) {
-                //     $scope.product = angular.copy(product);
-                // })
+                })).then(function(){
+
+            })
 
             delete $scope.imagesToDelete;
 
@@ -169,6 +154,8 @@
                         if (img == path) $scope.imagesToSave.splice(i, 1); // remove image from to save list
                     })
                 }
+
+
             }
         }
 
@@ -247,7 +234,7 @@
                 productModel.findAll({
                     id: id
                 }, {
-                    bypassCache: true
+                    bypassCache: false
                 }).then(function(product) {
                     console.log('inside then after findAll, product=' + product);
                     if (product.length) {
@@ -302,11 +289,11 @@
         function cancel() {
             initialize();
             // $scope.product = angular.copy($scope.initialStateProduct);
-            $scope.imagesToSave = [];
-            $scope.imagesToDelete = [];
-            $scope.dataImage = {};
-            $scope.myImage = '';
-            $scope.myCroppedImage = '';
+            // $scope.imagesToSave = [];
+            // $scope.imagesToDelete = [];
+            // $scope.dataImage = {};
+            // $scope.myImage = '';
+            // $scope.myCroppedImage = '';
         }
 
 
