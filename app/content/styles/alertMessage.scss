@@ -8,6 +8,7 @@
 	border-radius: 0px;
 	margin-right: 0px;
 	bottom: -53px;
+	z-index: -100px;
 	transition: bottom 0.5s;
 	&.active{
 		bottom: 0px;

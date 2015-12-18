@@ -234,7 +234,7 @@
                 productModel.findAll({
                     id: id
                 }, {
-                    bypassCache: false
+                    bypassCache: true
                 }).then(function(product) {
                     console.log('inside then after findAll, product=' + product);
                     if (product.length) {
