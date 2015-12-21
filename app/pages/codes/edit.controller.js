@@ -16,11 +16,10 @@
         "codeblockModel",
         "Upload",
         "productModel",
-        "lodash",
-        "security"
+        "lodash"
     ];
 
-    function CodesEdit($scope, $location, codeModel, campaignModel, userModel, security, $q, $http, config, codeblockModel, Upload, productModel, _, security) {
+    function CodesEdit($scope, $location, codeModel, campaignModel, userModel, security, $q, $http, config, codeblockModel, Upload, productModel, _) {
 
 
         $scope.deleteSelected = deleteSelected;
