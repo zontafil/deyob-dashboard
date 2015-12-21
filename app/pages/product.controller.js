@@ -32,6 +32,7 @@
         $scope.deleteImageLocal = deleteImageLocal; // delete image locally to delete at the end
         $scope.initialStateProduct = {};
         $scope.cancel = cancel;
+        
 
         $scope.dateOptions = {
             formatYear: 'yy',
@@ -53,7 +54,7 @@
 
                 var blob = dataURItoBlob(imageToSaveURI);
 
-                Upload.upload({
+                return Upload.upload({
                     url: config.API.baseUrl + 'imageproduct', // upload.php script, node.js route, or servlet url
                     method: 'POST',
                     headers: {
@@ -75,25 +76,18 @@
         function saveImages() {
 
             return q.all($scope.imagesToSave.map(function(image) {
-                    return addImage(image);
-                }))
+                return addImage(image);
+            }))
 
-            delete $scope.imagesToSave;
+
 
 
         }
 
         function deleteImages() {
-
-
             return q.all($scope.imagesToDelete.map(function(image) {
-                    return deleteImage(image);
-                })).then(function(){
-
-            })
-
-            delete $scope.imagesToDelete;
-
+                return deleteImage(image);
+            }))
         }
 
         function addImageLocal() {
@@ -121,7 +115,7 @@
             if (!!image) {
                 var id = image.id;
                 imageproductModel.inject(image);
-                imageproductModel.destroy(id)
+                return imageproductModel.destroy(id)
                     .then(function() {
                         $scope.product.images.forEach(function(img, i) {
                             if (img.id == id) $scope.product.images.splice(i, 1);
@@ -162,6 +156,8 @@
         function save() {
             console.log('in save()');
             var id = $routeParams.id;
+            $scope.saveLabelObj.disable = true;
+            $scope.saveLabelObj.text = 'Salvando...';
 
             if ($scope.product.link) {
                 if ($scope.product.link.substring(0, 7) != 'http://' && $scope.product.link.substring(0, 8) != 'https://') {
@@ -175,7 +171,6 @@
             productModel[action]($scope.product)
                 .then(function(product) {
                     if (product) {
-                        // productModel.inject(sanitizeProduct(product));
                         $scope.product.id = product.id;
                     }
                 })
@@ -183,6 +178,9 @@
                 .then(deleteImages)
                 .then(function() {
                     console.log('after saveImages');
+                    delete $scope.imagesToSave;
+                    delete $scope.imagesToDelete;
+
                     return productModel.find($scope.product.id, {
                         bypassCache: true
                     });
@@ -195,6 +193,14 @@
                         text: "Prodotto salvato con successo"
                     };
                 })
+                .catch(function(err){
+                            $scope.alert = {
+                                type: "error",
+                                text: "Errore salvando le modifiche:"
+                            };
+                            initialize();
+                            selectNews(newsDetail);
+                        })
 
         }
 
@@ -250,15 +256,20 @@
                         $scope.initialStateProduct = {};
                         $scope.initialStateProduct = angular.copy($scope.product);
                     }
-            
+
                 });
 
             } else {
                 $scope.imageEdited = false;
             }
 
-            console.log('product='+$scope.product.brand);
-            
+            $scope.saveLabelObj = {
+            text: 'Salva Cambiamenti',
+            disable: false
+        };
+
+            console.log('product=' + $scope.product.brand);
+
             userModel.findAll({
                 role: "brand"
             });
@@ -272,7 +283,7 @@
             $scope.myImage = '';
             $scope.myCroppedImage = '';
 
-            
+
 
             angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
 
