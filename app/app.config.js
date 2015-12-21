@@ -11,9 +11,10 @@
           // baseUrl: 'http://api.deyob.com/apiv1/', //deyob production
 
           //secondary server for codes generation
-          // baseUrlGenerateCodes: 'http://localhost:14050/apiv1/', //localhost
+          baseUrlGenerateCodes: 'http://localhost:14050/apiv1/', //localhost
+          // baseUrlGenerateCodes: 'http://baseUrlpiv1/', //deyob unstable
           // baseUrlGenerateCodes: 'http://52.27.167.111:14050/apiv1/', //deyob production secondary (gen codes)
-          baseUrlGenerateCodes: 'http://api.deyob.com/apiv1/', //deyob production 
+          // baseUrlGenerateCodes: 'http://api.deyob.com/apiv1/', //deyob production 
 
           idAttribute: 'id',
         },
