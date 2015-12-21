@@ -32,7 +32,7 @@
         $scope.deleteImageLocal = deleteImageLocal; // delete image locally to delete at the end
         $scope.initialStateProduct = {};
         $scope.cancel = cancel;
-        
+
 
         $scope.dateOptions = {
             formatYear: 'yy',
@@ -114,21 +114,23 @@
         function deleteImage(image) {
             if (!!image) {
                 var id = image.id;
-                imageproductModel.inject(image);
-                return imageproductModel.destroy(id)
-                    .then(function() {
-                        $scope.product.images.forEach(function(img, i) {
-                            if (img.id == id) $scope.product.images.splice(i, 1);
+                if (id) {
+                    imageproductModel.inject(image);
+                    return imageproductModel.destroy(id)
+                        .then(function() {
+                            $scope.product.images.forEach(function(img, i) {
+                                if (img.id == id) $scope.product.images.splice(i, 1);
+                            })
+                            var product = productModel.get($scope.product.id);
+                            if (!!product) product.images.forEach(function(img, i) {
+                                if (img.id == id) product.images.splice(i, 1);
+                            })
+                            $scope.alert = {
+                                type: "success",
+                                text: "Immagine eliminata con successo"
+                            };
                         })
-                        var product = productModel.get($scope.product.id);
-                        if (!!product) product.images.forEach(function(img, i) {
-                            if (img.id == id) product.images.splice(i, 1);
-                        })
-                        $scope.alert = {
-                            type: "success",
-                            text: "Immagine eliminata con successo"
-                        };
-                    })
+                }
             }
         }
 
@@ -193,18 +195,19 @@
                         text: "Prodotto salvato con successo"
                     };
                 })
-                .catch(function(err){
-                            $scope.alert = {
-                                type: "error",
-                                text: "Errore salvando le modifiche:"
-                            };
-                            initialize();
-                        })
+                .catch(function(err) {
+                    $scope.alert = {
+                        type: "error",
+                        text: "Errore salvando le modifiche:"
+                    };
+                    initialize();
+                })
 
         }
 
         function handleFileSelect(evt) {
 
+            $scope.imageEdited = false;
             $scope.myImage = '';
             var file = evt.currentTarget.files[0];
             var reader = new FileReader();
@@ -263,9 +266,9 @@
             }
 
             $scope.saveLabelObj = {
-            text: 'Salva Cambiamenti',
-            disable: false
-        };
+                text: 'Salva Cambiamenti',
+                disable: false
+            };
 
             console.log('product=' + $scope.product.brand);
 

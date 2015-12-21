@@ -56,7 +56,7 @@
         }
 
         function handleFileSelect(evt) {
-
+            $scope.imageEdited = false;
             var file = evt.currentTarget.files[0];
             var reader = new FileReader();
             reader.onload = function(evt) {
@@ -126,7 +126,6 @@
                                 text: "Errore salvando le modifiche:"
                             };
                             initialize();
-                            selectNews(newsDetail);
                         })
                 } else {
                     //update
@@ -136,6 +135,11 @@
                         .then(saveImages)
                         .then(deleteImages)
                         .then(function() {
+                            return newsModel.find($scope.newsDetailObj.id, {
+                                bypassCache: true
+                            });
+                        })
+                        .then(function(newsDetail) {
                             initialize();
                             selectNews(newsDetail);
                             $scope.alert = {
@@ -187,7 +191,11 @@
                 $scope.imagesToDelete = []; // support array to keep track of images to delete (already saved on db)
                 $scope.imagesToSave = []; // support array to keep track of new images to save on db
                 // $scope.initialStateNews = angular.copy($scope.newsDetailObj);
-                delete $scope.myImage
+                delete $scope.myImage;
+                $scope.saveLabelObj = {
+                    text: 'Salva Cambiamenti',
+                    disable: false
+                };
                 angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
 
             }
@@ -210,21 +218,23 @@
         function deleteImage(image) {
             if (!!image) {
                 var id = image.id;
-                imagenewsModel.inject(image);
-                return imagenewsModel.destroy(id)
-                    .then(function() {
-                        $scope.newsDetailObj.images.forEach(function(img, i) {
-                            if (img.id == id) $scope.newsDetailObj.images.splice(i, 1);
+                if (id) {
+                    imagenewsModel.inject(image);
+                    return imagenewsModel.destroy(id)
+                        .then(function() {
+                            $scope.newsDetailObj.images.forEach(function(img, i) {
+                                if (img.id == id) $scope.newsDetailObj.images.splice(i, 1);
+                            })
+                            var news = newsModel.get($scope.newsDetailObj.id);
+                            if (!!news) news.images.forEach(function(img, i) {
+                                if (img.id == id) news.images.splice(i, 1);
+                            })
+                            $scope.alert = {
+                                type: "success",
+                                text: "Immagine eliminata con successo"
+                            };
                         })
-                        var news = newsModel.get($scope.newsDetailObj.id);
-                        if (!!news) news.images.forEach(function(img, i) {
-                            if (img.id == id) news.images.splice(i, 1);
-                        })
-                        $scope.alert = {
-                            type: "success",
-                            text: "Immagine eliminata con successo"
-                        };
-                    })
+                }
             }
         }
 
