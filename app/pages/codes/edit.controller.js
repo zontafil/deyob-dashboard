@@ -16,10 +16,11 @@
         "codeblockModel",
         "Upload",
         "productModel",
-        "lodash"
+        "lodash",
+        "security"
     ];
 
-    function CodesEdit($scope, $location, codeModel, campaignModel, userModel, security, $q, $http, config, codeblockModel, Upload, productModel, _) {
+    function CodesEdit($scope, $location, codeModel, campaignModel, userModel, security, $q, $http, config, codeblockModel, Upload, productModel, _, security) {
 
 
         $scope.deleteSelected = deleteSelected;
@@ -43,6 +44,7 @@
         $scope.codeParams = {};
         $scope.codeFilter = {};
         $scope.assignBlocks = assignBlocks;
+        $scope.deleteBlock = deleteBlock;
         $scope.saveBlock = saveBlock;
         $scope.selectAssignedFilter = selectAssignedFilter;
         $scope.config = config;
@@ -189,7 +191,31 @@
             }
         }
 
+        function deleteBlock(codeParams, id) {
+            console.log('Block to delete='+id);
+
+            if (codeParams && id) {
+
+                $http.delete(config.API.baseUrl + 'codeblock/delete/'+id)
+                    .success(function(data, status) {
+                        console.log('Block delete status='+status);
+                        if (status == 200) $scope.alert = {
+                            type: 'success',
+                            text: codeParams.range + ' codici eliminati con successo'
+                        };
+                        else $scope.alert = {
+                            type: 'danger',
+                            text: "Errore: Impossibile eliminare i codici"
+                        };
+                        initialize();
+                    })
+
+                
+            }
+        }
+
         function selectBlock(block) {
+
             if (block) {
                 var currentBlock = angular.copy(block);
 
