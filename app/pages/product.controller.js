@@ -199,7 +199,6 @@
                                 text: "Errore salvando le modifiche:"
                             };
                             initialize();
-                            selectNews(newsDetail);
                         })
 
         }
