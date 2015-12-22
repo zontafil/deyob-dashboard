@@ -45,8 +45,8 @@
       .nonassigned-actions(ng-show="currentBlock.assigned")
         file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='campaign-{{currentBlock.campaign}}.csv')
         button.btn.btn-success(ng-click='saveBlock(currentBlock)' ng-disabled="formAssigned.$invalid") Salva
-      //- .assigned-actions(ng-show="!currentBlock.assigned")
-      //-   input.btn.btn-danger(type="submit", ng-enabled="security.isAuthorized(['admin']) && !currentBlock.assigned && currentBlock", ng-click='deleteBlock(codeParams,currentBlock.id)', value="Elimina")
+      .assigned-actions(ng-show="!currentBlock.assigned")
+        input.btn.btn-danger(type="submit", ng-enabled="security.isAuthorized(['admin']) && !currentBlock.assigned && currentBlock", ng-click='deleteBlock(codeParams,currentBlock.id)', value="Elimina")
       .assigned-actions(ng-show="!currentBlock.assigned")
         input.btn.btn-success(type="submit", ng-disabled="!formEmpty.$valid", ng-click='assignBlocks(codeParams)', value="Assegna") 
 
