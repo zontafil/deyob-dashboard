@@ -216,6 +216,7 @@
         function selectBlock(block) {
 
             if (block) {
+
                 var currentBlock = angular.copy(block);
 
                 //delete relations from object
