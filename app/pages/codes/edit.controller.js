@@ -195,7 +195,7 @@
 
             if (codeParams && id) {
 
-                $http.delete(config.API.baseUrl + 'codeblock/delete/'+id)
+                $http.delete(config.API.baseUrl + 'codeblock/'+id)
                     .success(function(data, status) {
                         console.log('Block delete status='+status);
                         if (status == 200) $scope.alert = {

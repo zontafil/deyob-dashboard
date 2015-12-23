@@ -5,7 +5,9 @@
     i.glyphicon.glyphicon-tags
     select.form-control.m-b.range-select(ng-change="filterChanged('brand')", ng-options='brand.id as brand.name for brand in brands', ng-model='filter.brand')
     i.glyphicon.glyphicon-filter
-    select.form-control.m-b.range-select(ng-change="filterChanged('campaign')", ng-options='campaign.id as campaign.name for campaign in campaigns', ng-model='filter.campaign')
+    select.form-control.m-b.range-select(ng-change="filterChanged('campaign')", ng-options='campaign.id as campaign.name for campaign in campaigns', ng-model='filter.campaign', ng-select='campaign.id="all"')
+    i.glyphicon.glyphicon-qrcode
+    select.form-control.m-b.range-select(ng-change="filterChanged('codeblock')", ng-options='codeblock.id as codeblock.description+" "+codeblock.begin+"-"+codeblock.end for codeblock in codeblocks', ng-model='filter.codeblock')
     i.glyphicon.glyphicon-list(ng-class="{'collapsed': !filter.lastCodes}")
     select.form-control.m-b.range-select(ng-class="{'collapsed': !filter.lastCodes}", ng-change="filterChanged('lastCodes')", ng-options='last.value as last.name for last in lastCodesMenu', ng-model='filter.lastCodes')
     i.glyphicon.glyphicon-calendar(ng-class="{'collapsed': rangeCollapsed}")
