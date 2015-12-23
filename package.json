@@ -1,6 +1,6 @@
 {
   "name": "deyob",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "dependencies": {
     "grunt-contrib-jade": "^0.15.0",
     "grunt-contrib-less": "~1.0.1",
