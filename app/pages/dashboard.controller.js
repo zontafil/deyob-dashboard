@@ -285,7 +285,7 @@
                 campaignModel.bindAll($scope, 'campaigns');
             } else if (value == "campaign") {
                 if ($scope.filter.campaign) {
-                    var filter = ($scope.filter.codeblock == "all") ? {} : {
+                    var filter = ($scope.filter.campaign == "all") ? {} : {
                         campaign: $scope.filter.campaign
                     };
                     codeblockModel.ejectAll();
