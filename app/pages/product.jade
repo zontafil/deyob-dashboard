@@ -71,6 +71,6 @@
         .form-group.submit-buttons.row
           .col-sm-4.col-sm-offset-2.pull-right
             button.btn.btn-default(type='button',ng-click='cancel()') Annulla
-            button.btn.btn-primary(type='submit') Salva Cambiamenti
+            button.btn.btn-primary(type='submit',ng-disabled="saveLabelObj.disable") {{saveLabelObj.text}}
 alert-message(message='logService.lastMessage')
 alert-message(message='alert')

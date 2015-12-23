@@ -30,6 +30,7 @@
 
 
 
+
         initialize();
 
         function initialize() {
@@ -38,11 +39,24 @@
 
             addNews();
 
+
+            $scope.imagesToSave = [];
+            $scope.imagesToDelete = [];
+            $scope.dataImage = {};
+            $scope.myImag = '';
+            $scope.myCroppedImage = '';
+            $scope.saveLabelObj = {
+                text: 'Salva Cambiamenti',
+                disable: false
+            };
+
+            $scope.imageEdited = false;
+
             angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
         }
 
         function handleFileSelect(evt) {
-
+            $scope.imageEdited = false;
             var file = evt.currentTarget.files[0];
             var reader = new FileReader();
             reader.onload = function(evt) {
@@ -51,45 +65,23 @@
                     $scope.myImage = evt.target.result;
                 });
             };
-            console.log($scope.myImage)
             reader.readAsDataURL(file);
 
         };
 
         function saveImages() {
 
-            q.all($scope.imagesToSave.map(function(image) {
-                    return addImage(image);
-                }))
-                .then(function() {
-                    return newsModel.find($scope.newsDetailObj.id, {
-                        bypassCache: true
-                    });
-                })
-                .then(function(news) {
-                    $scope.newsDetailObj = angular.copy(news);
-                })
-
-            delete $scope.imagesToSave;
-
+            return q.all($scope.imagesToSave.map(function(image) {
+                return addImage(image);
+            }))
         }
 
         function deleteImages() {
 
-            q.all($scope.imagesToDelete.map(function(image) {
-                    return deleteImage(image);
-                }))
-                .then(function() {
-                    return newsModel.find($scope.newsDetailObj.id, {
-                        bypassCache: true
-                    });
-                })
-                .then(function(news) {
-                    $scope.newsDetailObj = angular.copy(news);
-                })
+            return q.all($scope.imagesToDelete.map(function(image) {
+                return deleteImage(image);
+            }))
 
-
-            delete $scope.imagesToDelete;
         }
 
         function save(valid) {
@@ -102,6 +94,9 @@
             }
 
             if (valid) {
+
+                $scope.saveLabelObj.disable = true;
+                $scope.saveLabelObj.text = 'Salvando...';
 
                 if (!$scope.newsDetailObj.id) {
                     //create new news
@@ -117,30 +112,51 @@
                             });
                         })
                         .then(function(newsDetail) {
+                            initialize();
                             selectNews(newsDetail);
                             $scope.alert = {
                                 type: "success",
                                 text: "Notizia salvata con successo"
                             }
                         })
-                        .then(newsModel.findAll);
+                        .then(newsModel.findAll)
+                        .catch(function(err) {
+                            $scope.alert = {
+                                type: "error",
+                                text: "Errore salvando le modifiche:"
+                            };
+                            initialize();
+                        })
+                } else {
+                    //update
+                    var news = angular.copy($scope.newsDetailObj);
+                    delete news.images;
+                    newsModel.update(news.id, news)
+                        .then(saveImages)
+                        .then(deleteImages)
+                        .then(function() {
+                            return newsModel.find($scope.newsDetailObj.id, {
+                                bypassCache: true
+                            });
+                        })
+                        .then(function(newsDetail) {
+                            initialize();
+                            selectNews(newsDetail);
+                            $scope.alert = {
+                                type: "success",
+                                text: "Notizia salvata con successo"
+                            };
+                        })
+                        .then(newsModel.findAll)
+                        .catch(function(err) {
+                            $scope.alert = {
+                                type: "error",
+                                text: "Errore salvando le modifiche:"
+                            };
+                            initialize();
+                        })
                 }
 
-            } else {
-                //update
-                var news = angular.copy($scope.newsDetailObj);
-                delete news.images;
-                newsModel.update(news.id, news)
-                    .then(saveImages)
-                    .then(deleteImages)
-                    .then(function() {
-
-                        $scope.alert = {
-                            type: "success",
-                            text: "Notizia salvata con successo"
-                        };
-                    })
-                    .then(newsModel.findAll);
             }
         }
 
@@ -175,7 +191,13 @@
                 $scope.imagesToDelete = []; // support array to keep track of images to delete (already saved on db)
                 $scope.imagesToSave = []; // support array to keep track of new images to save on db
                 // $scope.initialStateNews = angular.copy($scope.newsDetailObj);
-                delete $scope.myImage
+                delete $scope.myImage;
+                $scope.saveLabelObj = {
+                    text: 'Salva Cambiamenti',
+                    disable: false
+                };
+                angular.element(document.querySelector('#fileInput')).on('change', handleFileSelect);
+
             }
         }
 
@@ -196,21 +218,23 @@
         function deleteImage(image) {
             if (!!image) {
                 var id = image.id;
-                imagenewsModel.inject(image);
-                imagenewsModel.destroy(id)
-                    .then(function() {
-                        $scope.newsDetailObj.images.forEach(function(img, i) {
-                            if (img.id == id) $scope.newsDetailObj.images.splice(i, 1);
+                if (id) {
+                    imagenewsModel.inject(image);
+                    return imagenewsModel.destroy(id)
+                        .then(function() {
+                            $scope.newsDetailObj.images.forEach(function(img, i) {
+                                if (img.id == id) $scope.newsDetailObj.images.splice(i, 1);
+                            })
+                            var news = newsModel.get($scope.newsDetailObj.id);
+                            if (!!news) news.images.forEach(function(img, i) {
+                                if (img.id == id) news.images.splice(i, 1);
+                            })
+                            $scope.alert = {
+                                type: "success",
+                                text: "Immagine eliminata con successo"
+                            };
                         })
-                        var news = newsModel.get($scope.newsDetailObj.id);
-                        if (!!news) news.images.forEach(function(img, i) {
-                            if (img.id == id) news.images.splice(i, 1);
-                        })
-                        $scope.alert = {
-                            type: "success",
-                            text: "Immagine eliminata con successo"
-                        };
-                    })
+                }
             }
         }
 
@@ -229,8 +253,8 @@
 
         function addImage(imageToSaveURI) {
             if (imageToSaveURI) {
-                var blob = dataURItoBlob($scope.myCroppedImage)
-                Upload.upload({
+                var blob = dataURItoBlob(imageToSaveURI)
+                return Upload.upload({
                     url: config.API.baseUrl + 'imagenews', // upload.php script, node.js route, or servlet url
                     method: 'POST',
                     headers: {
@@ -244,26 +268,6 @@
                     if ((status == 200) || (status == 201)) {
                         var news = newsModel.get($scope.newsDetailObj.id);
                         if (!!news) news.images.push(data);
-
-                        // $scope.newsDetailObj.images.forEach(function(image, i) {
-                        //     if ($data.path == image.path){
-                        //     	delete $scope.newsDetailObj.images[i];
-                        //     	$scope.newsDetailObj.images.push(data);
-                        //     } 
-                        // })
-
-                        // selectNews(news);
-
-                        // $scope.newsList.forEach(function(newsDomain, i) {
-                        //     if (newsDomain.id == $scope.newsDetailObj.id) newsDomain.images.push(data);
-                        // })
-
-
-
-                        // $scope.alert = {
-                        //     type: "success",
-                        //     text: "Immagine aggiunta con successo"
-                        // };
                     }
                 });
             }
@@ -273,6 +277,8 @@
         function addImageLocal() {
             if ($scope.myCroppedImage) {
                 var blob = dataURItoBlob($scope.myCroppedImage);
+
+                $scope.imageEdited = false;
 
                 console.log('blob: ' + blob);
 
@@ -286,7 +292,6 @@
                 // Add image to temp array of images to save at the end
                 $scope.imagesToSave.push($scope.myCroppedImage);
 
-                $scope.imageEdited = false;
                 $scope.myCroppedImage = '';
                 $scope.dataImage = {};
 

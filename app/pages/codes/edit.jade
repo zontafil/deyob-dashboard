@@ -19,13 +19,13 @@
         i.glyphicon.glyphicon-filter(ng-class="{'active':codeFilter.campaign}")
         select.col-md-4.form-control.m-b.range-select(ng-change="formatFilterCampaign()",ng-options='campaign as campaign.name for campaign in filterCampaigns', ng-model='codeFilter.campaign')
           option(value="")
-      //- .col-md-4.filter
-      //-   i.glyphicon.glyphicon-calendar(ng-class="{'active':codeFilter.range}")
-      //-   input.col-md-4.form-control.date-picker(date-range-picker='', type='text', ng-model='codeFilter.range', ng-change="formatFilterRange(codeFilter.range)", options='datePickerOptions')
+      .col-md-4.filter
+        i.glyphicon.glyphicon-calendar(ng-class="{'active':codeFilter.range}")
+        input.col-md-4.form-control.date-picker(date-range-picker='', type='text', ng-model='codeFilter.range', ng-change="formatFilterRange(codeFilter.range)", options='datePickerOptions')
 
     // blocks
     .item-list
-      .item(ng-if="assignedFilter==block.assigned", ng-click='selectBlock(block)', ng-repeat='block in blocks | block: codeFilter | orderBy:"createdAt":true', ng-class="{'active': currentBlock.id == block.id }")
+      .item(ng-if="assignedFilter==block.assigned", ng-click='selectBlock(block); formAssigned.$setPristine();', ng-repeat='block in blocks | block: codeFilter | orderBy:"createdAt":true', ng-class="{'active': currentBlock.id == block.id }")
         span.description {{block.description}}
         .block-fields
           .brand(ng-class="{'active':block.brand.id==codeFilter.brand.id}") {{block.brand.name}}
@@ -44,7 +44,9 @@
     .right.actions(ng-show="currentBlock")
       .nonassigned-actions(ng-show="currentBlock.assigned")
         file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='campaign-{{currentBlock.campaign}}.csv')
-        button.btn.btn-success(ng-click='saveBlock(currentBlock)' ng-disabled="formAssigned.$invalid") Salva
+        button.btn.btn-success(ng-click='saveBlock(currentBlock)' ng-disabled="formAssigned.$invalid || formAssigned.$pristine") Salva
+      .assigned-actions(ng-show="!currentBlock.assigned")
+        input.btn.btn-danger(type="submit", ng-enabled="security.isAuthorized(['admin']) && !currentBlock.assigned && currentBlock", ng-click='deleteBlock(codeParams,currentBlock.id)', value="Elimina")
       .assigned-actions(ng-show="!currentBlock.assigned")
         input.btn.btn-success(type="submit", ng-disabled="!formEmpty.$valid", ng-click='assignBlocks(codeParams)', value="Assegna") 
 
