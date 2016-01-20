@@ -63,7 +63,7 @@
                 if (type.type == $scope.campaign.type) $scope.campaign.typeName = type.typeName;
             })
 
-            if ($scope.campaign.link.substring(0, 7) != 'http://') {
+            if ($scope.campaign.link.substring(0, 7) != 'http://' && $scope.campaign.link.length>0) {
                 $scope.campaign.link = 'http://' + $scope.campaign.link;
             }
 
