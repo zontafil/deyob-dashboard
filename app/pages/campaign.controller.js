@@ -14,7 +14,7 @@
         $scope.dtStop = new Date();
         $scope.campaign = {
             type: 1,
-            visible: 1
+            visible: true
         };
         $scope.save = save;
         $scope.campaignTypes = config.campaignTypes;
