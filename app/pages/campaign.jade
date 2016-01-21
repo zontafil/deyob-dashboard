@@ -49,6 +49,14 @@
           label.col-sm-2.control-label Brand
           .col-sm-10
             select.form-control.m-b(ng-options='brand.id as brand.name for brand in brands', ng-model='campaign.brand', ng-required='true')
+
+        // VISIBLE
+        .line.line-dashed.b-b.line-lg.pull-in
+        .form-group
+          label.col-sm-2.control-label Visibile
+          .col-sm-10
+            input.form-control(type='checkbox',ng-model='campaign.visible',ng-true-value='1',ng-false-value='0')
+
         // IMAGE
         .line.line-dashed.b-b.line-lg.pull-in
         .form-group
