@@ -13,7 +13,8 @@
         $scope.dtStart = new Date();
         $scope.dtStop = new Date();
         $scope.campaign = {
-            type: 1
+            type: 1,
+            visible: true
         };
         $scope.save = save;
         $scope.campaignTypes = config.campaignTypes;
@@ -63,10 +64,11 @@
                 if (type.type == $scope.campaign.type) $scope.campaign.typeName = type.typeName;
             })
 
-            if ($scope.campaign.link.substring(0, 7) != 'http://') {
-                $scope.campaign.link = 'http://' + $scope.campaign.link;
-            }
-
+            if($scope.campaign.link){
+                if ($scope.campaign.link.substring(0, 7) != 'http://') {
+                    $scope.campaign.link = 'http://' + $scope.campaign.link;
+                }
+            }   
             if (id != 'new') {
                 campaignModel.save($scope.campaign)
                     .then(postSave);

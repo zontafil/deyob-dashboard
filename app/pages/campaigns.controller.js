@@ -45,7 +45,7 @@
 				$scope.campaignTypesIndex = _.indexBy(config.campaignTypes,"type");
 
 				campaignModel.ejectAll();
-				campaignModel.findAll({showexpired:true})
+				campaignModel.findAll({showexpired:true,showAll:true})
 				.then(function(campaigns){
 					$scope.gridOptions.data = campaigns;
 
