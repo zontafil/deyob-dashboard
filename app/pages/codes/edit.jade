@@ -44,7 +44,7 @@
     .right.actions(ng-show="currentBlock")
       .nonassigned-actions(ng-show="currentBlock.assigned")
         file-download(auth-download='', url='{{baseUrl}}code/export/{{currentBlock.begin}}/{{currentBlock.end}}', filename='campaign-{{currentBlock.campaign}}.csv')
-        button.btn.btn-success(ng-click='saveBlock(currentBlock)' ng-disabled="formAssigned.$invalid || formAssigned.$pristine") Salva
+        button.btn.btn-success(ng-click='saveBlock(currentBlock)' ng-disabled="formAssigned.$invalid || formAssigned.$pristine || (!currentBlock.campaign && !currentBlock.product)") Salva
       .assigned-actions(ng-show="!currentBlock.assigned")
         input.btn.btn-danger(type="submit", ng-enabled="security.isAuthorized(['admin']) && !currentBlock.assigned && currentBlock", ng-click='deleteBlock(codeParams,currentBlock.id)', value="Elimina")
       .assigned-actions(ng-show="!currentBlock.assigned")
@@ -101,7 +101,8 @@
           .form-group
             label.col-sm-2.control-label Campagna
             .col-sm-10
-              select.form-control.m-b(required, ng-options='campaign.id as campaign.fullName for campaign in campaigns', ng-model='currentBlock.campaign', ng-change="selectCampaign(currentBlock)")
+              select.form-control.m-b(ng-options='campaign.id as campaign.fullName for campaign in campaigns', ng-model='currentBlock.campaign', ng-change="selectCampaign(currentBlock)")
+                option(value="")
           // PRODOTTO
           .form-group
             label.col-sm-2.control-label Prodotto
